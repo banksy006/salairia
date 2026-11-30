@@ -189,7 +189,7 @@ function smicDecembre2026Decret(email: string): Mail {
 
   const corps = `
       <tr><td style="padding:0 32px 8px;">
-        <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#334155;">Comme promis le 11&nbsp;novembre, voici le montant officiel&nbsp;: le décret est paru au Journal officiel du 26&nbsp;novembre. Il confirme au centime près les montants que nous t'avions annoncés.</p>
+        <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#334155;">Comme promis, voici le montant officiel&nbsp;: le décret est paru au Journal officiel du 26&nbsp;novembre. Il confirme au centime près les montants que nous t'avions annoncés.</p>
       </td></tr>
       <tr><td style="padding:0 32px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#1E40AF;border-radius:12px;">
@@ -239,7 +239,7 @@ function smicDecembre2026Decret(email: string): Mail {
 
   const texte = `SMIC : le décret est paru, ${e2(apres.horaire)} de l'heure dès le 1er décembre
 
-Comme promis le 11 novembre, voici le montant officiel : le décret est paru au Journal officiel du 26 novembre. Il confirme au centime près les montants que nous t'avions annoncés.
+Comme promis, voici le montant officiel : le décret est paru au Journal officiel du 26 novembre. Il confirme au centime près les montants que nous t'avions annoncés.
 
 Temps plein, 35 heures :
 - Brut de l'heure : ${e2(avant.horaire)} jusqu'au 30 novembre, ${e2(apres.horaire)} dès le 1er décembre
