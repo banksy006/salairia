@@ -3,9 +3,12 @@ import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
 import { IconBadge, GraduationCapIcon, CalculatorIcon, CalendarIcon, PercentIcon, InfoIcon } from "@/components/icons";
 import { SALAIRE_2026 } from "@/lib/calculators/salaire-brut-net";
+import { smicJuin2026 } from "@/lib/smic-annonce";
 
-// Grille légale (C. trav. D6222-26), en % du SMIC. Les montants 2026 sont
-// dérivés du SMIC du simulateur (1 867,02 € depuis le 1er juin 2026).
+// Grille légale (C. trav. D6222-26), en % du SMIC. Les montants sont dérivés
+// du SMIC du simulateur (1 897,35 € depuis le 1er décembre 2026, décret
+// n° 2026-1082) ; l'ancien SMIC (1 867,02 € depuis le 1er juin) sert à
+// afficher la hausse.
 const SMIC = SALAIRE_2026.SMIC_MENSUEL_BRUT;
 const GRILLE = [
   { age: "16 – 17 ans", pct: [27, 39, 55] },
@@ -15,24 +18,19 @@ const GRILLE = [
 ];
 // Exonération de cotisations salariales jusqu'à 50 % du SMIC (LFSS 2025).
 const SEUIL_EXO = 0.5;
-// Hypothèses de revalorisation du SMIC au 1er janvier 2027, à titre
-// d'illustration : +1 %, +1,5 %, +2 %. Depuis l'annonce du 9 novembre 2026
-// (+1,6 % au 1er décembre, décret attendu), le scénario réel se situe entre
-// +1,5 % et +2 % ; les textes de la page le signalent.
-const SCENARIOS = [1, 1.5, 2];
+const SMIC_JUIN = smicJuin2026.mensuel;
 
 const EUR = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const EUR2 = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 2 });
-const PCT1 = (x: number) => x.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 const meta: GuideMeta = {
   slug: "salaire-apprenti-2027",
   titre: "Salaire d'un apprenti en 2027 : ce qui va changer au 1er janvier",
   sousTitre: `Une grille en pourcentage du SMIC — donc mécaniquement revalorisée avec lui — de ${EUR.format(SMIC * 0.27)} à ${EUR.format(SMIC)} bruts aujourd'hui`,
-  chapo: `Le salaire d'un apprenti ne se négocie pas : c'est un pourcentage du SMIC, fixé par une grille légale selon l'âge et l'année de contrat. Chaque revalorisation du SMIC se répercute donc automatiquement, au premier jour, sur toutes les cases de la grille. Le gouvernement a annoncé le 9 novembre 2026 une hausse du SMIC de 1,6 % dès le 1er décembre 2026, en avance sur la revalorisation de janvier (décret attendu) : voici la grille en vigueur en euros, ce que chaque point de hausse du SMIC représente case par case, et les trois autres paramètres — cotisations, impôt, aides — qui peuvent bouger au 1er janvier.`,
+  chapo: `Le salaire d'un apprenti ne se négocie pas : c'est un pourcentage du SMIC, fixé par une grille légale selon l'âge et l'année de contrat. Chaque revalorisation du SMIC se répercute donc automatiquement, au premier jour, sur toutes les cases de la grille. Le SMIC a été relevé de 1,6 % au 1er décembre 2026 par le décret du 25 novembre, en avance sur la revalorisation de janvier : voici la grille en vigueur en euros, ce que cette hausse représente case par case, et les trois autres paramètres — cotisations, impôt, aides — qui peuvent bouger au 1er janvier.`,
   filAriane: "Salaire apprenti 2027",
   datePublished: "2026-09-19",
-  dateModified: "2026-11-11",
+  dateModified: "2026-11-30",
   tocItems: [
     { id: "grille", label: "La grille en vigueur" },
     { id: "2027", label: "Ce qu'une hausse du SMIC change" },
@@ -42,11 +40,11 @@ const meta: GuideMeta = {
   faq: [
     {
       q: "Quel sera le salaire d'un apprenti en 2027 ?",
-      r: `Il sera égal aux mêmes pourcentages du SMIC qu'aujourd'hui — 27 % à 100 % selon l'âge et l'année — appliqués au nouveau SMIC. Une hausse de 1,6 % a été annoncée le 9 novembre 2026 pour le 1er décembre 2026, en avance sur la revalorisation de janvier ; son décret est attendu. Sur le SMIC actuel (${EUR2.format(SMIC)}), un apprenti de 18 à 20 ans en première année touche ${EUR.format(SMIC * 0.43)} bruts ; chaque hausse de 1 % du SMIC lui apporte environ ${EUR2.format(SMIC * 0.43 * 0.01)} de plus par mois. La grille légale elle-même n'a pas été modifiée depuis 2019 et aucun projet de réforme n'est annoncé pour 2027 : c'est le SMIC, et lui seul, qui fera bouger les montants.`,
+      r: `Il sera égal aux mêmes pourcentages du SMIC qu'aujourd'hui — 27 % à 100 % selon l'âge et l'année — appliqués au nouveau SMIC. Le SMIC est passé à ${EUR2.format(SMIC)} bruts par mois le 1er décembre 2026 (+1,6 %, décret du 25 novembre), en avance sur la revalorisation de janvier : sauf nouvelle hausse au 1er janvier, c'est la base de 2027. Un apprenti de 18 à 20 ans en première année touche ${EUR.format(SMIC * 0.43)} bruts, contre ${EUR.format(SMIC_JUIN * 0.43)} avant le 1er décembre. La grille légale elle-même n'a pas été modifiée depuis 2019 et aucun projet de réforme n'est annoncé pour 2027 : c'est le SMIC, et lui seul, qui fera bouger les montants.`,
     },
     {
       q: "Le nouveau SMIC s'applique-t-il immédiatement aux contrats en cours ?",
-      r: "Oui, dès la paie de janvier 2027, sans avenant ni démarche. La rémunération d'un apprenti est définie par référence au SMIC en vigueur, pas par un montant figé au moment de la signature : quand le SMIC est revalorisé, la nouvelle base s'applique à tous les contrats, en cours comme nouveaux. Si le contrat prévoit un pourcentage supérieur au minimum légal (ce que font de nombreuses conventions collectives), ce pourcentage s'applique lui aussi au nouveau SMIC.",
+      r: "Oui, dès les heures travaillées à partir de la date de la hausse — le 1er décembre 2026 pour la dernière —, sans avenant ni démarche. La rémunération d'un apprenti est définie par référence au SMIC en vigueur, pas par un montant figé au moment de la signature : quand le SMIC est revalorisé, la nouvelle base s'applique à tous les contrats, en cours comme nouveaux. Si le contrat prévoit un pourcentage supérieur au minimum légal (ce que font de nombreuses conventions collectives), ce pourcentage s'applique lui aussi au nouveau SMIC.",
     },
     {
       q: "Pourquoi certains apprentis touchent-ils plus que la grille ?",
@@ -54,7 +52,7 @@ const meta: GuideMeta = {
     },
     {
       q: "Un apprenti paie-t-il des cotisations et des impôts en 2027 ?",
-      r: `Sur la partie de sa rémunération inférieure à 50 % du SMIC, aucune cotisation salariale : son net est égal à son brut. Au-delà — ce qui concerne les 21-25 ans dès la deuxième année et tous les apprentis de 26 ans et plus — la fraction excédentaire supporte les cotisations de droit commun, et depuis 2025 la CSG et la CRDS. Côté impôt, les salaires d'apprenti sont exonérés jusqu'au SMIC annuel (${EUR.format(SMIC * 12)} en 2026, seuil revalorisé avec le SMIC 2027). Ces règles ne changent pas au 1er janvier 2027, sauf disposition nouvelle de la loi de financement de la Sécurité sociale.`,
+      r: `Sur la partie de sa rémunération inférieure à 50 % du SMIC, aucune cotisation salariale : son net est égal à son brut. Au-delà — ce qui concerne les 21-25 ans dès la deuxième année et tous les apprentis de 26 ans et plus — la fraction excédentaire supporte les cotisations de droit commun, et depuis 2025 la CSG et la CRDS. Côté impôt, les salaires d'apprenti sont exonérés jusqu'au SMIC annuel (seuil calculé sur le SMIC annuel ; ${EUR.format(SMIC * 12)} sur la base du SMIC de décembre 2026). Ces règles ne changent pas au 1er janvier 2027, sauf disposition nouvelle de la loi de financement de la Sécurité sociale.`,
     },
     {
       q: "Les aides à l'embauche d'apprentis changent-elles en 2027 ?",
@@ -62,6 +60,7 @@ const meta: GuideMeta = {
     },
   ],
   sources: [
+    { label: "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance, JO du 26 novembre 2026 (Légifrance)", href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987" },
     { label: "Code du travail, art. D6222-26 — rémunération des apprentis (Légifrance)", href: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038025782" },
     { label: "service-public.fr — salaire d'un apprenti", href: "https://www.service-public.fr/particuliers/vosdroits/F2918" },
     { label: "URSSAF — contrat d'apprentissage : cotisations et exonérations", href: "https://www.urssaf.fr/accueil/employeur/embaucher-gerer-salaries/statuts-particuliers/apprenti.html" },
@@ -90,7 +89,7 @@ export default function Page() {
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Montants bruts mensuels pour un temps plein, calculés sur le SMIC de{" "}
-          {EUR2.format(SMIC)} (1er juin 2026). Le pourcentage dépend de
+          {EUR2.format(SMIC)} (1er décembre 2026). Le pourcentage dépend de
           l&apos;âge de l&apos;apprenti et de l&apos;année d&apos;exécution du
           contrat ; à 26 ans et plus, c&apos;est le SMIC entier — ou le minimum
           conventionnel du poste s&apos;il est supérieur.
@@ -138,25 +137,23 @@ export default function Page() {
           Ce qu&apos;une hausse du SMIC change, case par case
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Le montant du SMIC 2027 n&apos;est pas connu — il résultera de la
-          formule légale (inflation des ménages modestes plus la moitié du gain
-          de pouvoir d&apos;achat du salaire ouvrier), détaillée dans notre page{" "}
+          Le SMIC a été relevé de 1,6 % au 1er décembre 2026 par le décret
+          n° 2026-1082 du 25 novembre, en avance sur la revalorisation de
+          janvier ; le détail est dans notre page{" "}
           <Link href="/guides/smic-2027" className="text-primary underline-offset-4 hover:underline">
             SMIC 2027
           </Link>
-          . Mais l&apos;effet d&apos;une hausse sur la grille, lui, se calcule
-          d&apos;avance. Trois hypothèses, à titre d&apos;illustration, pour les
+          . La hausse se répercute le même jour sur toute la grille. Pour les
           cases les plus courantes :
         </p>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-white shadow-md">
-          <table className="w-full min-w-[38rem] text-left text-sm">
+          <table className="w-full min-w-[34rem] text-left text-sm">
             <thead className="bg-muted/60 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th className="px-5 py-4">Profil</th>
-                <th className="px-5 py-4 text-right">2026</th>
-                {SCENARIOS.map((s) => (
-                  <th key={s} className="px-5 py-4 text-right">SMIC +{PCT1(s)} %</th>
-                ))}
+                <th className="px-5 py-4 text-right">Jusqu&apos;au 30 novembre</th>
+                <th className="px-5 py-4 text-right">Depuis le 1er décembre</th>
+                <th className="px-5 py-4 text-right">Écart</th>
               </tr>
             </thead>
             <tbody>
@@ -173,13 +170,9 @@ export default function Page() {
                     {r.l}
                     <span className="block text-xs font-normal text-muted-foreground">{r.p} % du SMIC</span>
                   </td>
+                  <td className="px-5 py-3 text-right tabular-nums text-muted-foreground">{EUR.format(SMIC_JUIN * (r.p / 100))}</td>
                   <td className="px-5 py-3 text-right font-bold tabular-nums text-primary">{EUR.format(SMIC * (r.p / 100))}</td>
-                  {SCENARIOS.map((s) => (
-                    <td key={s} className="px-5 py-3 text-right tabular-nums text-foreground/80">
-                      {EUR.format(SMIC * (1 + s / 100) * (r.p / 100))}
-                      <span className="block text-xs text-accent">+{EUR2.format(SMIC * (s / 100) * (r.p / 100))}</span>
-                    </td>
-                  ))}
+                  <td className="px-5 py-3 text-right tabular-nums text-accent">+{EUR2.format((SMIC - SMIC_JUIN) * (r.p / 100))}</td>
                 </tr>
               ))}
             </tbody>
@@ -189,14 +182,13 @@ export default function Page() {
           <p className="flex items-start gap-3 text-sm leading-relaxed">
             <InfoIcon className="mt-0.5 h-5 w-5 flex-shrink-0" />
             <span>
-              Les colonnes +1 %, +1,5 % et +2 % sont des <strong>hypothèses
-              de calcul</strong>, pas des prévisions. Elles montrent l&apos;ordre
-              de grandeur : pour un apprenti en première année, une
-              revalorisation du SMIC se traduit par quelques euros à une
-              dizaine d&apos;euros par mois. Depuis l&apos;annonce du 9 novembre
-              2026, la hausse attendue est de 1,6 % dès le 1er décembre 2026 :
-              la réalité se situe entre les colonnes +1,5 % et +2 %. Les
-              montants exacts seront publiés ici le jour du décret.
+              Montants bruts mensuels pour un temps plein, calculés sur le
+              SMIC officiel ({EUR2.format(SMIC_JUIN)}{" "}puis{" "}
+              {EUR2.format(SMIC)}). Une seconde hausse au 1er janvier 2027
+              n&apos;est pas attendue : la notice du décret présente celle de
+              décembre comme l&apos;application anticipée de la revalorisation
+              annuelle. Votre convention collective peut prévoir des
+              pourcentages plus élevés.
             </span>
           </p>
         </div>

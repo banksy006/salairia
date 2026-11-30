@@ -7,9 +7,9 @@ import SondageProfil from "@/components/SondageProfil";
 import { IconBadge, CalendarIcon, CalculatorIcon, PercentIcon, InfoIcon, BarChartIcon, TargetIcon, ScaleIcon, CompassIcon, AlertTriangleIcon, ReceiptIcon } from "@/components/icons";
 import { SMIC_DEC_2026, smicJanvier2026, smicEnVigueur, smicDecembre2026, gainSmicDecembre } from "@/lib/smic-annonce";
 
-// Tous les montants « au 1er décembre » viennent de src/lib/smic-annonce.ts :
-// taux horaire en vigueur × 1,016, puis notre simulateur brut/net. Ils restent
-// des estimations tant que le décret n'est pas publié.
+// Montants « au 1er décembre » : décret n° 2026-1082 du 25 novembre 2026 (voir
+// src/lib/smic-annonce.ts). Horaire et mensuel officiels ; nets calculés par
+// notre simulateur brut/net.
 const avant = smicEnVigueur;
 const apres = smicDecembre2026;
 const gain = gainSmicDecembre;
@@ -28,11 +28,11 @@ const PCT_APPRENTI = 0.43;
 const meta: GuideMeta = {
   slug: "smic-2027",
   titre: `SMIC 2027 : ${EUR2.format(apres.horaire)} brut de l'heure, ${EUR.format(apres.net)} net par mois`,
-  sousTitre: `Les montants du SMIC au 1er décembre 2026 et en 2027, après la hausse de ${HAUSSE} % annoncée le 9 novembre : horaire, mensuel, annuel, brut et net`,
-  chapo: `Le SMIC passe à ${EUR2.format(apres.horaire)} brut de l'heure au 1er décembre 2026, soit ${EUR2.format(apres.mensuel)} brut par mois pour 35 heures et environ ${EUR.format(apres.net)} net. Ce montant vaut aussi pour le début de 2027 : la revalorisation attendue pour le 1er janvier arrive un mois plus tôt. Le ministre du Travail a annoncé le 9 novembre 2026 une hausse du SMIC de ${HAUSSE} % au 1er décembre 2026. Le salaire minimum passerait de ${EUR2.format(avant.mensuel)} à environ ${EUR2.format(apres.mensuel)} bruts par mois, soit près de ${EUR.format(apres.net)} nets : le SMIC franchit pour la première fois les 1 500 € nets. Le décret n'est pas encore paru au Journal officiel : les montants ci-dessous sont calculés à partir du taux annoncé, et cette page sera corrigée au centime près le jour de sa publication.`,
+  sousTitre: `Les montants du SMIC au 1er décembre 2026 et en 2027, fixés par le décret du 25 novembre (+${HAUSSE} %) : horaire, mensuel, annuel, brut et net`,
+  chapo: `Le SMIC passe à ${EUR2.format(apres.horaire)} brut de l'heure au 1er décembre 2026, soit ${EUR2.format(apres.mensuel)} brut par mois pour 35 heures et environ ${EUR.format(apres.net)} net. Ce montant vaut aussi pour le début de 2027 : la revalorisation attendue pour le 1er janvier arrive un mois plus tôt. Annoncée le 9 novembre, la hausse de ${HAUSSE} % a été fixée par le décret n° 2026-1082 du 25 novembre 2026, publié au Journal officiel le 26 novembre. Le salaire minimum passe de ${EUR2.format(avant.mensuel)} à ${EUR2.format(apres.mensuel)} bruts par mois, soit près de ${EUR.format(apres.net)} nets : le SMIC franchit pour la première fois les 1 500 € nets.`,
   filAriane: "SMIC 2027",
   datePublished: "2026-08-23",
-  dateModified: "2026-11-20",
+  dateModified: "2026-11-30",
   tocItems: [
     { id: "montants", label: "Les nouveaux montants" },
     { id: "officiel", label: "Ce qui est officiel" },
@@ -45,11 +45,11 @@ const meta: GuideMeta = {
   faq: [
     {
       q: "Quel est le montant du SMIC au 1er décembre 2026 ?",
-      r: `Le gouvernement a annoncé le 9 novembre 2026 une hausse de ${HAUSSE} % au 1er décembre. Appliquée au taux en vigueur (${EUR2.format(avant.horaire)} de l'heure), elle donne ${EUR2.format(apres.horaire)} bruts de l'heure, soit ${EUR2.format(apres.mensuel)} bruts par mois pour 35 heures et environ ${EUR.format(apres.net)} nets avant impôt d'après notre simulateur. Ces montants sont calculés : le taux horaire officiel sera celui du décret, pas encore publié au Journal officiel le 20 novembre 2026.`,
+      r: `${EUR2.format(apres.horaire)} bruts de l'heure en métropole, soit ${EUR2.format(apres.mensuel)} bruts par mois pour 35 heures, selon le décret n° 2026-1082 du 25 novembre 2026 publié au Journal officiel le 26 novembre. C'est une hausse de ${HAUSSE} % par rapport au taux de ${EUR2.format(avant.horaire)} en vigueur depuis le 1er juin. En net, cela représente environ ${EUR.format(apres.net)} par mois avant impôt d'après notre simulateur. À Mayotte, le SMIC passe à ${EUR2.format(SMIC_DEC_2026.HORAIRE_MAYOTTE)} de l'heure.`,
     },
     {
       q: "Quel sera le SMIC au 1er janvier 2027 ?",
-      r: `Sauf décision contraire, le même qu'au 1er décembre 2026 : le gouvernement présente cette hausse comme l'anticipation de la revalorisation annuelle du 1er janvier. Le Code du travail continue toutefois d'imposer un minimum légal à cette date (inflation des ménages modestes et moitié du gain de pouvoir d'achat du salaire ouvrier). Si ce calcul donnait plus que le niveau atteint en décembre, un complément serait dû en janvier. Le rapport du groupe d'experts, attendu fin novembre, donnera le chiffre.`,
+      r: `Sauf décision contraire, le même qu'au 1er décembre 2026 : le gouvernement présente cette hausse comme l'anticipation de la revalorisation annuelle du 1er janvier. Le Code du travail continue toutefois d'imposer un minimum légal à cette date (inflation des ménages modestes et moitié du gain de pouvoir d'achat du salaire ouvrier). Le décret du 25 novembre précise d'ailleurs que la hausse de décembre résulte de l'application anticipée de cette formule, complétée d'un coup de pouce : une seconde hausse au 1er janvier est donc peu probable.`,
     },
     {
       q: "Combien gagne-t-on en plus avec la hausse du SMIC de décembre 2026 ?",
@@ -65,26 +65,26 @@ const meta: GuideMeta = {
     },
     {
       q: "S'agit-il d'un coup de pouce du gouvernement ?",
-      r: `En partie, d'après la presse : la hausse de ${HAUSSE} % regrouperait la revalorisation automatique attendue en janvier et un complément décidé par le gouvernement. La répartition exacte n'a pas été publiée et ne sera connue qu'avec le décret et le rapport du groupe d'experts sur le SMIC. Si un complément est confirmé, ce serait le premier coup de pouce depuis juillet 2012.`,
+      r: `En partie, oui. La notice du décret du 25 novembre 2026 indique que le relèvement de ${HAUSSE} % résulte de l'application anticipée de la formule de revalorisation annuelle, sur la base de l'inflation prévue pour la fin d'année, et de l'application d'un coup de pouce. Elle ne chiffre pas la part de chacun. C'est le premier coup de pouce depuis juillet 2012.`,
     },
   ],
   sources: [
+    { label: "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance, JO du 26 novembre 2026 (Légifrance)", href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987" },
     { label: "franceinfo — SMIC : une hausse à 1 502 euros net dès le 1er décembre (9 novembre 2026)", href: "https://www.franceinfo.fr/economie/pouvoir-achat/smic-une-hausse-a-1-502-euros-net-des-le-1er-decembre-les-syndicats-reclament-davantage_8274533.html" },
     { label: "Business France — Revalorisation du Smic au 1er décembre 2026", href: "https://welcome.businessfrance.fr/actualites/19339/" },
     { label: "Service-Public.fr — SMIC : montants en vigueur (vérifié le 1er juin 2026)", href: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300" },
     { label: "Arrêté du 22 mai 2026 portant relèvement du SMIC (Légifrance)", href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054126589" },
     { label: "Code du travail, art. L3231-4 à L3231-12 — modalités de fixation du SMIC (Légifrance)", href: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000006177908/" },
-    { label: "Journal officiel — pour vérifier la parution du décret", href: "https://www.journal-officiel.gouv.fr/pages/accueil/" },
   ],
 };
 
 export const metadata: Metadata = {
   title: `SMIC 2027 : ${EUR2.format(apres.horaire)} brut de l'heure, ${EUR.format(apres.net)} net (dès décembre 2026)`,
-  description: `SMIC au 1er décembre 2026 et en 2027 : ${EUR2.format(apres.horaire)} brut de l'heure, ${EUR2.format(apres.mensuel)} brut par mois, environ ${EUR.format(apres.net)} net, après la hausse de ${HAUSSE} % annoncée le 9 novembre. Montants horaire, mensuel et annuel, paie de décembre, et ce qui attend encore le décret.`,
+  description: `SMIC au 1er décembre 2026 et en 2027 : ${EUR2.format(apres.horaire)} brut de l'heure, ${EUR2.format(apres.mensuel)} brut par mois, environ ${EUR.format(apres.net)} net, après la hausse de ${HAUSSE} % fixée par décret, annoncée le 9 novembre. Montants horaire, mensuel et annuel, paie de décembre, et ce qui attend encore le décret.`,
   alternates: { canonical: `/guides/${meta.slug}` },
   openGraph: {
     title: `SMIC 2027 : ${EUR2.format(apres.horaire)} brut de l'heure, ${EUR.format(apres.net)} net par mois`,
-    description: "Les nouveaux montants calculés, la paie de décembre, et ce qui reste à confirmer par décret.",
+    description: "Les montants officiels du décret, le net, et la paie de décembre.",
     url: `/guides/${meta.slug}`,
   },
 };
@@ -94,7 +94,7 @@ export default function Page() {
     <GuideShell meta={meta}>
       <GuideCta
         titre="Et dans ta situation ?"
-        intro="Le SMIC est un plancher. Trois outils pour passer du chiffre annoncé à ta fiche de paie."
+        intro="Le SMIC est un plancher. Trois outils pour passer du chiffre officiel à ta fiche de paie."
         liens={[
           { href: "/simulateurs/salaire-brut-net", label: "Ton brut en net", desc: "Cotisations détaillées, cadre ou non-cadre", icon: <CalculatorIcon className="h-4 w-4" /> },
           { href: "/simulateurs/ou-se-situe-mon-salaire", label: "Où se situe ton salaire ?", desc: "Ton percentile parmi les salariés français", icon: <BarChartIcon className="h-4 w-4" /> },
@@ -127,7 +127,7 @@ export default function Page() {
               <tr>
                 <th className="px-5 py-4">SMIC, temps plein</th>
                 <th className="px-5 py-4 text-right">Jusqu&apos;au 30 novembre</th>
-                <th className="px-5 py-4 text-right">Au 1er décembre 2026*</th>
+                <th className="px-5 py-4 text-right">Au 1er décembre 2026</th>
                 <th className="px-5 py-4 text-right">Écart</th>
               </tr>
             </thead>
@@ -150,11 +150,9 @@ export default function Page() {
           </table>
         </div>
         <p className="mt-3 text-xs italic text-muted-foreground">
-          * Montants calculés par Salairia : taux horaire en vigueur
-          ({EUR2.format(avant.horaire)}) majoré de {HAUSSE} % et arrondi au
-          centime, mensualisé sur 35 heures ; net obtenu avec notre simulateur
-          brut/net, pour un salarié non cadre. Le taux horaire officiel sera
-          celui du décret.
+          Horaire et mensuel bruts : décret n° 2026-1082 du 25 novembre 2026.
+          Les nets sont calculés avec notre simulateur brut/net, pour un
+          salarié non cadre à temps plein.
         </p>
       </section>
 
@@ -163,7 +161,7 @@ export default function Page() {
       <section id="officiel" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">
           <IconBadge><InfoIcon className="w-4 h-4" /></IconBadge>
-          Ce qui est officiel, ce qui ne l&apos;est pas encore
+          Ce que dit le décret
         </h2>
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
@@ -178,35 +176,34 @@ export default function Page() {
           <ul className="mt-5 space-y-3 text-base text-foreground/80">
             <li className="flex gap-3">
               <span aria-hidden className="text-accent">✅</span>
-              <span><strong>Annoncé par le gouvernement</strong> : le taux de {HAUSSE} % et la date d&apos;effet, le 1er décembre 2026.</span>
+              <span><strong>Métropole et outre-mer (hors Mayotte)</strong> : {EUR2.format(apres.horaire)}{" "}bruts de l&apos;heure, soit {EUR2.format(apres.mensuel)}{" "}bruts par mois pour 35 heures, à compter du 1er décembre 2026.</span>
+            </li>
+            <li className="flex gap-3">
+              <span aria-hidden className="text-accent">✅</span>
+              <span><strong>Mayotte</strong> : {EUR2.format(SMIC_DEC_2026.HORAIRE_MAYOTTE)}{" "}de l&apos;heure, soit {EUR2.format(SMIC_DEC_2026.MENSUEL_MAYOTTE)}{" "}par mois. <strong>Minimum garanti</strong> : {EUR2.format(SMIC_DEC_2026.MINIMUM_GARANTI)}.</span>
             </li>
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">→</span>
-              <span><strong>Calculé, pas encore officiel</strong> : le taux horaire de {EUR2.format(apres.horaire)}, le mensuel de {EUR2.format(apres.mensuel)}{" "}et le net d&apos;environ {EUR.format(apres.net)}. Les médias donnent entre 1 501 et 1 502 € nets selon leur méthode d&apos;arrondi.</span>
-            </li>
-            <li className="flex gap-3">
-              <span aria-hidden className="text-primary">→</span>
-              <span><strong>Pas encore connu</strong> : la part de revalorisation automatique et la part de coup de pouce dans ces {HAUSSE} %, le montant applicable à Mayotte et le nouveau minimum garanti.</span>
+              <span><strong>Calculé par Salairia</strong> : le net d&apos;environ {EUR.format(apres.net)}{" "}par mois, qui dépend des cotisations ; le décret ne fixe que le brut. La notice indique que la hausse combine l&apos;application anticipée de la formule annuelle et un coup de pouce, sans chiffrer la part de chacun.</span>
             </li>
           </ul>
         </div>
         <div className="mt-4 flex gap-3 rounded-r-lg border-l-4 border-amber-500 bg-amber-50 p-4 text-sm text-amber-900">
           <AlertTriangleIcon className="mt-0.5 h-5 w-5 shrink-0" />
           <p>
-            <strong>Le décret n&apos;est pas paru.</strong>{" "}Au 20 novembre 2026,
-            aucun texte n&apos;a été publié au Journal officiel et la fiche
-            SMIC de Service-Public.fr affiche toujours{" "}
-            {EUR2.format(avant.horaire)}{" "}de l&apos;heure. Une annonce ne modifie
-            pas le droit : c&apos;est le décret qui fixera le taux horaire au
-            centime. Calculs indicatifs, à ne pas utiliser pour établir un
-            bulletin de paie avant sa publication.
+            <strong>Le décret est paru</strong>{" "}au Journal officiel du
+            26 novembre 2026 (décret n° 2026-1082 du 25 novembre). Le nouveau
+            taux s&apos;applique aux heures travaillées à partir du 1er
+            décembre 2026. Les nets affichés sur cette page restent des
+            estimations : votre net réel dépend de votre mutuelle, de votre
+            convention collective et de votre taux de prélèvement à la source.
           </p>
         </div>
         <div className="mt-6">
           <NewsletterForm
             categorie="smic"
-            titre="Reçois le montant officiel le jour du décret"
-            texte="Le taux horaire publié au Journal officiel, le net calculé par notre simulateur et le lien vers le texte, dans ta boîte mail le jour même."
+            titre="Reçois la prochaine hausse du SMIC par mail"
+            texte="Le taux horaire publié au Journal officiel, le net calculé par notre simulateur et le lien vers le texte, le jour même de la prochaine revalorisation."
             page="/guides/smic-2027"
           />
         </div>
@@ -227,12 +224,15 @@ export default function Page() {
             décembre 2026.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
-            Une réserve, tout de même. Le Code du travail fixe un minimum légal
-            pour la revalorisation de janvier, calculé par une formule (voir
-            plus bas). Si ce calcul aboutissait à un niveau supérieur à celui
-            atteint en décembre, le complément serait dû au 1er janvier. Le
-            rapport du groupe d&apos;experts sur le SMIC, attendu fin novembre,
-            publiera le chiffre de cette revalorisation mécanique.
+            Le décret le confirme : la hausse de décembre résulte de
+            l&apos;application anticipée de la formule de revalorisation
+            annuelle, sur la base de l&apos;inflation prévue pour la fin
+            d&apos;année, à laquelle s&apos;ajoute un coup de pouce. Une
+            réserve, tout de même : le Code du travail fixe un minimum légal
+            pour le 1er janvier (voir la formule plus bas). Si l&apos;inflation
+            réelle de fin d&apos;année dépassait la prévision au point de
+            porter ce minimum au-dessus du niveau de décembre, un complément
+            serait dû.
           </p>
         </div>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-white shadow-md">
@@ -240,8 +240,8 @@ export default function Page() {
             <tbody>
               {[
                 ["9 novembre 2026", `Annonce de la hausse de ${HAUSSE} % à l'issue de la conférence sociale.`],
-                ["Novembre 2026", "Publication attendue du décret au Journal officiel : le taux horaire devient officiel. Cette page est corrigée ce jour-là."],
-                ["Fin novembre 2026", "Rapport annuel du groupe d'experts sur le SMIC : chiffrage de la revalorisation mécanique du 1er janvier."],
+                ["26 novembre 2026 ✓", "Décret n° 2026-1082 du 25 novembre publié au Journal officiel : 12,51 € de l'heure, 1 897,35 € par mois."],
+                ["Fin novembre 2026", "Rapport annuel du groupe d'experts sur le SMIC."],
                 ["1er décembre 2026", "Entrée en vigueur du nouveau SMIC, répercussion immédiate sur la grille des apprentis."],
                 ["1er janvier 2027", "Pas de nouvelle hausse attendue, sauf si le minimum légal dépasse le niveau de décembre."],
               ].map(([d, t]) => (
@@ -285,7 +285,7 @@ export default function Page() {
             <p className="mt-2 text-base leading-relaxed text-foreground/80">
               Votre rémunération est un pourcentage du SMIC : elle suit le même
               jour. À 43 % du SMIC (18 à 20 ans, première année), on passe de{" "}
-              {EUR.format(avant.mensuel * PCT_APPRENTI)}{" "}à environ{" "}
+              {EUR.format(avant.mensuel * PCT_APPRENTI)}{" "}à{" "}
               {EUR.format(apres.mensuel * PCT_APPRENTI)}{" "}bruts. La grille
               complète est dans notre{" "}
               <Link href="/guides/salaire-apprenti-2027" className="text-primary underline-offset-4 hover:underline">guide du salaire apprenti</Link>.
@@ -327,12 +327,12 @@ export default function Page() {
               {[
                 { d: "1er janvier 2026", n: smicJanvier2026, o: "Revalorisation annuelle", est: false },
                 { d: "1er juin 2026", n: avant, o: "Hausse automatique (inflation supérieure à 2 %)", est: false },
-                { d: "1er décembre 2026", n: apres, o: `Hausse annoncée de ${HAUSSE} %, décret attendu`, est: true },
+                { d: "1er décembre 2026", n: apres, o: `Hausse de ${HAUSSE} %, décret du 25 novembre 2026`, est: true },
               ].map((r) => (
                 <tr key={r.d} className={`border-b border-border last:border-b-0 ${r.est ? "bg-accent/5" : ""}`}>
                   <td className={`px-5 py-3 font-semibold text-foreground whitespace-nowrap ${r.est ? "border-l-4 border-accent" : ""}`}>{r.d}</td>
-                  <td className="px-5 py-3 text-right tabular-nums">{EUR2.format(r.n.horaire)}{r.est ? "*" : ""}</td>
-                  <td className="px-5 py-3 text-right tabular-nums">{EUR2.format(r.n.mensuel)}{r.est ? "*" : ""}</td>
+                  <td className="px-5 py-3 text-right tabular-nums">{EUR2.format(r.n.horaire)}</td>
+                  <td className="px-5 py-3 text-right tabular-nums">{EUR2.format(r.n.mensuel)}</td>
                   <td className="px-5 py-3 text-right font-bold tabular-nums">≈ {EUR.format(r.n.net)}</td>
                   <td className="px-5 py-3 text-foreground/80">{r.o}</td>
                 </tr>
@@ -341,7 +341,7 @@ export default function Page() {
           </table>
         </div>
         <p className="mt-3 text-xs italic text-muted-foreground">
-          * Calculé à partir du taux annoncé. Nets avant impôt estimés par
+          Bruts officiels. Nets avant impôt estimés par
           notre simulateur avec les taux de cotisations 2026, pour un salarié
           non cadre à temps plein.
         </p>
@@ -378,7 +378,8 @@ export default function Page() {
             janvier 2027 se calcule depuis juin, pas depuis janvier 2026.
             C&apos;est ce qui explique que plusieurs médias situent la part
             automatique autour de 1 %, le reste des {HAUSSE} % relevant de la
-            décision du gouvernement. Cette répartition reste à confirmer.
+            décision du gouvernement. Le décret confirme ce mélange de
+            formule anticipée et de coup de pouce, sans publier la répartition.
           </p>
         </div>
       </section>

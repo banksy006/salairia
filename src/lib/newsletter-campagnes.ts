@@ -165,8 +165,104 @@ Tu reçois ce mail parce que tu t'es inscrit sur salairia.com pour recevoir le S
   };
 }
 
+// Second mail promis aux abonnés « smic » le 11 novembre : le décret est paru.
+function smicDecembre2026Decret(email: string): Mail {
+  const avant = smicEnVigueur;
+  const apres = smicDecembre2026;
+  const gain = gainSmicDecembre;
+  const hausse = (SMIC_DEC_2026.HAUSSE * 100).toLocaleString("fr-FR", { minimumFractionDigits: 1 });
+  const page = `${SITE_URL}/guides/smic-2027`;
+  const simulateur = `${SITE_URL}/simulateurs/salaire-brut-net`;
+  const jo = SMIC_DEC_2026.URL_DECRET;
+
+  const ligne = (l: string, a: string, b: string, dernier = false) => {
+    const bord = dernier ? "" : "border-bottom:1px solid #E2E8F0;";
+    return `<tr>
+      <td style="padding:12px 16px;font-size:14px;line-height:20px;color:#334155;${bord}">${l}</td>
+      <td align="right" style="padding:12px 16px;font-size:14px;line-height:20px;color:#64748B;white-space:nowrap;${bord}">${a}</td>
+      <td align="right" style="padding:12px 16px;font-size:15px;line-height:20px;font-weight:700;color:#0F172A;white-space:nowrap;${bord}">${b}</td>
+    </tr>`;
+  };
+  const entete = "padding:10px 16px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#64748B;background:#F1F5F9;";
+
+  const corps = `
+      <tr><td style="padding:0 32px 8px;">
+        <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#334155;">Comme promis, le second et dernier mail&nbsp;: le décret est paru au Journal officiel du 26&nbsp;novembre. Il confirme au centime près les montants que nous t'avions envoyés.</p>
+      </td></tr>
+      <tr><td style="padding:0 32px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#1E40AF;border-radius:12px;">
+          <tr><td style="padding:22px 24px;">
+            <p style="margin:0 0 6px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#BFDBFE;">SMIC brut de l'heure, dès le 1er décembre 2026</p>
+            <p style="margin:0;font-size:36px;line-height:42px;font-weight:700;color:#FFFFFF;">${e2(apres.horaire)}</p>
+            <p style="margin:6px 0 0;font-size:14px;line-height:20px;color:#DBEAFE;">soit ${e2(apres.mensuel)} bruts et environ ${e0(apres.net)} nets par mois pour 35&nbsp;heures</p>
+          </td></tr>
+        </table>
+      </td></tr>
+      <tr><td style="padding:20px 32px 0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #E2E8F0;border-radius:12px;">
+          <tr>
+            <td style="${entete}border-radius:12px 0 0 0;">Temps plein, 35 h</td>
+            <td align="right" style="${entete}">Jusqu'au 30 nov.</td>
+            <td align="right" style="${entete}border-radius:0 12px 0 0;">Dès le 1er déc.</td>
+          </tr>
+          ${ligne("Brut de l'heure", e2(avant.horaire), e2(apres.horaire))}
+          ${ligne("Brut par mois", e2(avant.mensuel), e2(apres.mensuel))}
+          ${ligne("Net par mois, avant impôt", `≈&nbsp;${e0(avant.net)}`, `≈&nbsp;${e0(apres.net)}`, true)}
+        </table>
+        <p style="margin:10px 0 0;font-size:13px;line-height:19px;color:#64748B;">Bruts fixés par le décret n°&nbsp;2026-1082 du 25&nbsp;novembre 2026. Nets estimés par notre simulateur, pour un salarié non cadre&nbsp;: ton net réel dépend de ta mutuelle et de ta convention collective. À Mayotte, le SMIC passe à ${e2(SMIC_DEC_2026.HORAIRE_MAYOTTE)} de l'heure.</p>
+      </td></tr>
+      <tr><td style="padding:24px 32px 8px;">
+        <p style="margin:0 0 12px;font-size:16px;line-height:24px;color:#334155;">Concrètement, c'est environ <strong>${e0(gain.netMensuel)} nets de plus par mois</strong> à temps plein, à partir de la paie de décembre. Rien à demander&nbsp;: l'employeur doit appliquer le nouveau taux aux heures travaillées depuis le 1er&nbsp;décembre. Le décret présente cette hausse comme l'application anticipée de la revalorisation de janvier, avec un coup de pouce&nbsp;: pas de seconde hausse attendue au 1er&nbsp;janvier 2027.</p>
+      </td></tr>
+      <tr><td style="padding:8px 32px 8px;">
+        <a href="${page}" style="display:inline-block;padding:14px 22px;background:#059669;color:#FFFFFF;border-radius:12px;font-size:15px;line-height:20px;font-weight:600;text-decoration:none;">Tout le détail sur Salairia →</a>
+      </td></tr>
+      <tr><td style="padding:8px 32px 32px;">
+        <p style="margin:0 0 8px;font-size:14px;line-height:21px;color:#475569;">Le texte officiel&nbsp;: <a href="${jo}" style="color:#1E40AF;">décret du 25 novembre 2026 sur Légifrance</a>. Ton salaire n'est pas au SMIC&nbsp;? <a href="${simulateur}" style="color:#1E40AF;">Calcule ton net à partir de ton brut</a>.</p>
+        <p style="margin:0;font-size:14px;line-height:21px;color:#475569;">Merci de nous avoir suivis sur ce dossier. Tu restes inscrit pour la prochaine revalorisation du SMIC, et tu peux te désinscrire en un clic en bas de ce mail.</p>
+      </td></tr>`;
+
+  const texte = `SMIC : le décret est paru, ${e2(apres.horaire)} de l'heure dès le 1er décembre
+
+Comme promis, le second et dernier mail : le décret est paru au Journal officiel du 26 novembre. Il confirme au centime près les montants que nous t'avions envoyés.
+
+Temps plein, 35 heures :
+- Brut de l'heure : ${e2(avant.horaire)} jusqu'au 30 novembre, ${e2(apres.horaire)} dès le 1er décembre
+- Brut par mois : ${e2(avant.mensuel)} jusqu'au 30 novembre, ${e2(apres.mensuel)} dès le 1er décembre
+- Net par mois avant impôt : environ ${e0(avant.net)}, puis environ ${e0(apres.net)}
+
+Bruts fixés par le décret n° 2026-1082 du 25 novembre 2026 (+${hausse} %). Nets estimés par notre simulateur, pour un salarié non cadre. À Mayotte : ${e2(SMIC_DEC_2026.HORAIRE_MAYOTTE)} de l'heure.
+
+Concrètement, c'est environ ${e0(gain.netMensuel)} nets de plus par mois à temps plein, à partir de la paie de décembre. Rien à demander. Pas de seconde hausse attendue au 1er janvier 2027.
+
+Tout le détail : ${page}
+Le texte officiel : ${jo}
+Calculer ton net à partir de ton brut : ${simulateur}
+
+Merci de nous avoir suivis sur ce dossier. Tu restes inscrit pour la prochaine revalorisation du SMIC.
+
+Salairia — Votre rémunération, sans zone d'ombre
+${SITE_URL}
+
+Tu reçois ce mail parce que tu t'es inscrit sur salairia.com pour recevoir le SMIC. Te désinscrire : ${lienDesinscription(email)}`;
+
+  return {
+    sujet: `SMIC officiel : ${e2(apres.horaire)} de l'heure dès le 1er décembre`,
+    texte: propre(texte),
+    html: coque({
+      titre: "SMIC : le décret du 1er décembre 2026 est paru",
+      apercu: `${e2(apres.mensuel)} bruts, environ ${e0(apres.net)} nets par mois : le décret confirme les montants.`,
+      surtitre: "Journal officiel du 26 novembre 2026",
+      h1: "C'est officiel : le SMIC passe à " + e2(apres.horaire),
+      corps,
+      email,
+    }),
+  };
+}
+
 export const CAMPAGNES = {
   "smic-decembre-2026-annonce": { categorie: "smic", construire: smicDecembre2026Annonce },
+  "smic-decembre-2026-decret": { categorie: "smic", construire: smicDecembre2026Decret },
 } as const;
 
 export type Campagne = keyof typeof CAMPAGNES;

@@ -3,7 +3,7 @@
  *
  * Sources : URSSAF, AGIRC-ARRCO (circulaire paramètres 2026), BOSS.
  * Revalidés le 27 juillet 2026 : PASS et taux de cotisations inchangés,
- * SMIC revalorisé au 1er juin 2026.
+ * SMIC revalorisé au 1er juin puis au 1er décembre 2026.
  *
  * Attention : les taux utilisés sont des références moyennes 2026.
  * Le montant exact dépend de votre convention collective, mutuelle
@@ -13,10 +13,12 @@
 export const SALAIRE_2026 = {
   PASS_ANNUEL: 48_060,
   PASS_MENSUEL: 4_005,
-  // SMIC revalorisé au 1er juin 2026 : 12,31 €/h × 151,67 h = 1 867,02 € brut/mois.
-  // Source : arrêté du 22 mai 2026 (JORF), relayé par urssaf.fr et travail-emploi.gouv.fr.
-  // (Valeur au 1er janvier 2026 : 12,02 €/h soit 1 823,03 €.)
-  SMIC_MENSUEL_BRUT: 1_867.02,
+  // SMIC au 1er décembre 2026 : 12,51 €/h, soit 1 897,35 € brut/mois pour 35 h.
+  // Source : décret n° 2026-1082 du 25 novembre 2026, JORF du 26 novembre 2026
+  // (lu sur Légifrance le 30 novembre 2026). Valeurs antérieures : 12,31 €/h
+  // soit 1 867,02 € au 1er juin 2026 (arrêté du 22 mai 2026) ; 12,02 €/h soit
+  // 1 823,03 € au 1er janvier 2026.
+  SMIC_MENSUEL_BRUT: 1_897.35,
 
   // Cotisations salariales
   SAL_VIEILLESSE_PLAFONNEE: 0.069,

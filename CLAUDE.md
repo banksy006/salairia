@@ -165,7 +165,7 @@ Objectif : transformer les lecteurs des pages « chiffre 2027 » (SMIC, PASS, ba
 
 Le 9 novembre 2026, le ministre du Travail a annoncé +1,6 % au 1er décembre 2026, en avance sur la revalorisation de janvier. **Le décret n'était pas paru le 11 novembre** : seul le taux est annoncé. Tous les montants « au 1er décembre » du site (12,51 €/h, 1 897,35 € bruts, environ 1 502 € nets) sont **calculés** dans `src/lib/smic-annonce.ts` et présentés comme tels. `SALAIRE_2026.SMIC_MENSUEL_BRUT` n'a pas été touché : il reste le SMIC en vigueur jusqu'au 30 novembre.
 
-**À la parution du décret** : passer `DECRET_PUBLIE` à `true` et remplacer le taux calculé par le taux officiel dans `smic-annonce.ts`, mettre à jour `SALAIRE_2026` (source en commentaire), retirer les mentions « calculé / décret attendu » de smic-2027, ce-qui-change-1er-janvier-2027 et salaire-apprenti-2027, puis envoyer le second mail promis aux abonnés `smic` (nouvelle campagne dans `newsletter-campagnes.ts`).
+**Décret paru le 26 novembre 2026** (n° 2026-1082 du 25 novembre, lu sur Légifrance le 30 novembre) : 12,51 €/h et 1 897,35 €, identiques au calcul. `DECRET_PUBLIE` est à `true`, `SALAIRE_2026.SMIC_MENSUEL_BRUT` vaut 1 897,35 €, les pages smic-2027, ce-qui-change, salaire-apprenti-2027 et pension-de-reversion-2027 citent le décret. Campagne `smic-decembre-2026-decret` prête (second mail promis), à envoyer après validation d'un mail de test. Le SMIC de juin reste disponible sous `smicJuin2026` (alias `smicEnVigueur`) pour les comparaisons.
 
 ## Campagnes newsletter (11 novembre 2026)
 

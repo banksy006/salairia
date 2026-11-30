@@ -10,7 +10,7 @@ import {
   InfoIcon,
 } from "@/components/icons";
 import BarChart, { type BarDatum } from "@/components/charts/BarChart";
-import { SALAIRE_2026, calculerBrutVersNet } from "@/lib/calculators/salaire-brut-net";
+import { calculerBrutVersNet } from "@/lib/calculators/salaire-brut-net";
 import { getTauxNeutre } from "@/lib/calculators/net-apres-impot";
 import data from "@/data/actualites.json";
 
@@ -36,7 +36,9 @@ export const metadata: Metadata = {
 // Tous les montants ci-dessous sortent des calculateurs, jamais d'une saisie
 // manuelle : le SMIC janvier est conservé en local pour la comparaison.
 const SMIC_BRUT_JANVIER = 1_823.03;
-const SMIC_BRUT_JUIN = SALAIRE_2026.SMIC_MENSUEL_BRUT;
+// SMIC au 1er juin 2026 (arrêté du 22 mai 2026), figé : la constante du
+// simulateur suit désormais le SMIC en vigueur.
+const SMIC_BRUT_JUIN = 1_867.02;
 
 const netFor = (brut: number) =>
   calculerBrutVersNet({

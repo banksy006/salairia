@@ -1,3 +1,4 @@
+import { SMIC_DEC_2026 } from "@/lib/smic-annonce";
 import type { Metadata } from "next";
 import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
@@ -16,8 +17,9 @@ const r = calculerPortage({
   tauxPAS: 0,
 });
 const BRUT_ANNUEL = r.salaireBrut * 12;
-// Un trimestre de retraite se valide sur 150 h de SMIC horaire (CSS D351-2).
-const SMIC_HORAIRE = SALAIRE_2026.SMIC_MENSUEL_BRUT / 151.67;
+// Un trimestre de retraite se valide sur 150 h de SMIC horaire en vigueur au
+// 1er janvier de l'année (12,02 € en 2026), pas sur le SMIC du moment.
+const SMIC_HORAIRE = SMIC_DEC_2026.HORAIRE_JANVIER_2026;
 const BRUT_TRIMESTRE = SMIC_HORAIRE * 150;
 
 const EUR = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -150,7 +152,7 @@ export default function Page() {
             </table>
           </div>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
-            Le SMIC horaire de 2026 étant de {EUR2.format(SMIC_HORAIRE)}, un
+            Le SMIC horaire au 1er janvier 2026 étant de {EUR2.format(SMIC_HORAIRE)}, un
             trimestre se valide à environ {EUR.format(BRUT_TRIMESTRE)} de brut.
             La colonne « CA à facturer » applique le ratio observé en portage :
             le brut représente grossièrement la moitié du chiffre

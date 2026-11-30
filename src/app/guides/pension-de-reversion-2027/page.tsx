@@ -19,8 +19,8 @@ const plafond = (smicHoraire: number) => {
   return { seul, menage: centime(seul * COEF_MENAGE), seulTrim: centime(seul / 4), menageTrim: centime((seul * COEF_MENAGE) / 4) };
 };
 const PLAFOND_2026 = plafond(SMIC_DEC_2026.HORAIRE_JANVIER_2026);
-// Hypothèse 2027 : SMIC horaire du 1er décembre 2026 (annoncé, calculé dans
-// smic-annonce.ts) encore en vigueur au 1er janvier 2027.
+// Hypothèse 2027 : SMIC horaire du 1er décembre 2026 (décret n° 2026-1082)
+// encore en vigueur au 1er janvier 2027.
 const PLAFOND_2027 = plafond(smicDecembre2026.horaire);
 
 // Montants 2026. Sources : Service-Public, fiche F13104 (vérifiée le
@@ -67,11 +67,11 @@ const hausseplafond = PLAFOND_2027.seul - PLAFOND_2026.seul;
 const meta: GuideMeta = {
   slug: "pension-de-reversion-2027",
   titre: "Pension de réversion 2027 : plafond de ressources, montants et démarches",
-  sousTitre: `${EUR2.format(PLAFOND_2026.seul)} de ressources par an aujourd'hui, ${EUR2.format(PLAFOND_2027.seul)} au 1er janvier 2027 si la hausse du SMIC annoncée est confirmée`,
-  chapo: `La pension de réversion du régime général représente ${PCT(REV_2026.TAUX)} % de la retraite de base du conjoint décédé, mais elle n'est versée que si vos ressources restent sous un plafond. Ce plafond vaut ${HEURES_PLAFOND.toLocaleString("fr-FR")} fois le SMIC horaire en vigueur au 1er janvier : ${EUR2.format(PLAFOND_2026.seul)} par an pour une personne seule en 2026. La hausse du SMIC du 1er juin 2026 ne l'a pas modifié, et celle annoncée pour le 1er décembre ne le modifiera pas non plus avant le 1er janvier 2027. À cette date, il passerait à ${EUR2.format(PLAFOND_2027.seul)} si le SMIC horaire est alors de ${EUR2.format(smicDecembre2026.horaire)} : c'est un calcul, le décret n'étant pas paru. Ce guide détaille le plafond, les montants minimum et maximum, les règles des régimes complémentaires et de la fonction publique, et la demande.`,
+  sousTitre: `${EUR2.format(PLAFOND_2026.seul)} de ressources par an aujourd'hui, ${EUR2.format(PLAFOND_2027.seul)} au 1er janvier 2027 si le SMIC n'est pas relevé une nouvelle fois d'ici là`,
+  chapo: `La pension de réversion du régime général représente ${PCT(REV_2026.TAUX)} % de la retraite de base du conjoint décédé, mais elle n'est versée que si vos ressources restent sous un plafond. Ce plafond vaut ${HEURES_PLAFOND.toLocaleString("fr-FR")} fois le SMIC horaire en vigueur au 1er janvier : ${EUR2.format(PLAFOND_2026.seul)} par an pour une personne seule en 2026. La hausse du SMIC du 1er juin 2026 ne l'a pas modifié, et celle du 1er décembre ne le modifiera pas non plus avant le 1er janvier 2027. À cette date, il passera à ${EUR2.format(PLAFOND_2027.seul)} si le SMIC horaire est toujours de ${EUR2.format(smicDecembre2026.horaire)}, son montant depuis le 1er décembre : c'est notre calcul, en attendant la circulaire de la Cnav. Ce guide détaille le plafond, les montants minimum et maximum, les règles des régimes complémentaires et de la fonction publique, et la demande.`,
   filAriane: "Pension de réversion 2027",
   datePublished: "2026-11-25",
-  dateModified: "2026-11-25",
+  dateModified: "2026-11-30",
   tocItems: [
     { id: "plafond", label: "Le plafond de ressources" },
     { id: "montant", label: "Montant, minimum, maximum" },
@@ -82,7 +82,7 @@ const meta: GuideMeta = {
   faq: [
     {
       q: "Quel est le plafond de ressources de la pension de réversion en 2027 ?",
-      r: `Il n'est pas encore officiel. Le plafond vaut ${HEURES_PLAFOND.toLocaleString("fr-FR")} fois le SMIC horaire en vigueur au 1er janvier. Si le SMIC horaire est de ${EUR2.format(smicDecembre2026.horaire)} au 1er janvier 2027, comme le donne la hausse de 1,6 % annoncée pour le 1er décembre 2026, le plafond sera de ${EUR2.format(PLAFOND_2027.seul)} par an pour une personne seule et de ${EUR2.format(PLAFOND_2027.menage)} pour un couple. En 2026, il est de ${EUR2.format(PLAFOND_2026.seul)} et de ${EUR2.format(PLAFOND_2026.menage)}.`,
+      r: `Il n'est pas encore officiel. Le plafond vaut ${HEURES_PLAFOND.toLocaleString("fr-FR")} fois le SMIC horaire en vigueur au 1er janvier. Si le SMIC horaire est de ${EUR2.format(smicDecembre2026.horaire)} au 1er janvier 2027, son montant depuis le 1er décembre 2026 (décret du 25 novembre), le plafond sera de ${EUR2.format(PLAFOND_2027.seul)} par an pour une personne seule et de ${EUR2.format(PLAFOND_2027.menage)} pour un couple. En 2026, il est de ${EUR2.format(PLAFOND_2026.seul)} et de ${EUR2.format(PLAFOND_2026.menage)}.`,
     },
     {
       q: "La hausse du SMIC au 1er décembre 2026 change-t-elle le plafond tout de suite ?",
@@ -106,6 +106,7 @@ const meta: GuideMeta = {
     },
   ],
   sources: [
+    { label: "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du SMIC, JO du 26 novembre 2026 (Légifrance)", href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987" },
     { label: "Service-Public — pension de réversion du régime général (fiche F13104, vérifiée le 1er janvier 2026)", href: "https://www.service-public.gouv.fr/particuliers/vosdroits/F13104" },
     { label: "Cnav — circulaire 2025-33 du 23 décembre 2025 : plafonds de ressources au 1er janvier 2026 (PDF)", href: "https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2025_33_23122025.pdf" },
     { label: "Cnav — circulaire 2026-16 du 12 juin 2026 : SMIC au 1er juin 2026, valeurs inchangées (PDF)", href: "https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2026_16_12062026.pdf" },
@@ -115,13 +116,12 @@ const meta: GuideMeta = {
     { label: "Agirc-Arrco — valeur de service du point au 1er novembre 2026", href: "https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes-1/valeur-de-service-du-point-agirc-arrco.html" },
     { label: "Retraites de l'État — la réversion : veuve, veuf et ex-conjoints", href: "https://retraitesdeletat.gouv.fr/deces/la-reversion-les-droits/la-veuve-le-veuf-et-les-ex-conjoints" },
     { label: "L'Assurance retraite — demander sa retraite de réversion", href: "https://www.lassuranceretraite.fr/portail-info/hors-menu/annexe/services-en-ligne/demande-retraite-reversion.html" },
-    { label: "Code du travail numérique — SMIC : une augmentation au 1er décembre 2026 (17 novembre 2026)", href: "https://code.travail.gouv.fr/actualite/smic-une-augmentation-au-1er-decembre-2026-quelles-consequences-sur-les-salaires" },
   ],
 };
 
 export const metadata: Metadata = {
   title: "Pension de réversion 2027 : plafond de ressources, montants, démarches",
-  description: `Plafond de ressources de la réversion : ${EUR2.format(PLAFOND_2026.seul)} par an en 2026, ${EUR2.format(PLAFOND_2027.seul)} calculés pour 2027 avec le SMIC annoncé. Taux de ${PCT(REV_2026.TAUX)} %, minimum, maximum, majorations, Agirc-Arrco, fonction publique et démarches.`,
+  description: `Plafond de ressources de la réversion : ${EUR2.format(PLAFOND_2026.seul)} par an en 2026, ${EUR2.format(PLAFOND_2027.seul)} calculés pour 2027 avec le SMIC de décembre 2026. Taux de ${PCT(REV_2026.TAUX)} %, minimum, maximum, majorations, Agirc-Arrco, fonction publique et démarches.`,
   alternates: { canonical: `/guides/${meta.slug}` },
   openGraph: {
     title: "Pension de réversion 2027 : plafond de ressources et montants",
@@ -163,7 +163,7 @@ export default function Page() {
             </thead>
             <tbody>
               {[
-                ["SMIC horaire au 1er janvier", EUR2.format(SMIC_DEC_2026.HORAIRE_JANVIER_2026), `${EUR2.format(smicDecembre2026.horaire)} (annoncé)`],
+                ["SMIC horaire au 1er janvier", EUR2.format(SMIC_DEC_2026.HORAIRE_JANVIER_2026), `${EUR2.format(smicDecembre2026.horaire)} (depuis le 1er décembre)`],
                 ["Personne seule, par an", EUR2.format(PLAFOND_2026.seul), EUR2.format(PLAFOND_2027.seul)],
                 ["Personne seule, par trimestre", EUR2.format(PLAFOND_2026.seulTrim), EUR2.format(PLAFOND_2027.seulTrim)],
                 ["Couple, par an", EUR2.format(PLAFOND_2026.menage), EUR2.format(PLAFOND_2027.menage)],
@@ -184,10 +184,9 @@ export default function Page() {
             La colonne 2027 est un <strong>calcul Salairia</strong>, pas un
             montant officiel. Elle suppose que le SMIC horaire sera de{" "}
             {EUR2.format(smicDecembre2026.horaire)}{" "}au 1er janvier 2027,
-            c&apos;est-à-dire que la hausse de 1,6 % annoncée pour le
-            1er décembre 2026 sera confirmée par décret et qu&apos;aucune
-            autre revalorisation n&apos;interviendra au 1er janvier. Le
-            décret n&apos;était pas publié le 25 novembre 2026. Les montants
+            son montant depuis le 1er décembre 2026 (décret n° 2026-1082
+            du 25 novembre), c&apos;est-à-dire qu&apos;aucune autre
+            revalorisation n&apos;interviendra au 1er janvier. Les montants
             officiels figureront dans la circulaire de la Cnav, habituellement
             publiée fin décembre.
           </p>
@@ -208,9 +207,9 @@ export default function Page() {
             plafond est fixé une fois pour l&apos;année, sur le SMIC du
             1er janvier. Quand le SMIC est passé de{" "}
             {EUR2.format(SMIC_DEC_2026.HORAIRE_JANVIER_2026)}{" "}à{" "}
-            {EUR2.format(SMIC_DEC_2026.HORAIRE_EN_VIGUEUR)}{" "}au 1er juin
+            {EUR2.format(SMIC_DEC_2026.HORAIRE_JUIN)}{" "}au 1er juin
             2026, la Cnav a précisé que les valeurs du plafond restaient
-            inchangées. La hausse annoncée pour le 1er décembre 2026 suivra
+            inchangées. La hausse du 1er décembre 2026 suit
             la même règle : elle ne relèvera le plafond qu&apos;au
             1er janvier 2027, de {EUR2.format(hausseplafond)}{" "}par an pour
             une personne seule si le calcul ci-dessus se confirme.
