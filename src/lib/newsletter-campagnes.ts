@@ -21,7 +21,7 @@ const propre = (s: string) => s.replace(/ /g, " ");
 const e0 = (n: number) => propre(EUR.format(n));
 const e2 = (n: number) => propre(EUR2.format(n));
 
-function coque(o: { titre: string; apercu: string; surtitre: string; h1: string; corps: string; email: string }): string {
+function coque(o: { titre: string; apercu: string; surtitre: string; h1: string; corps: string; email: string; motif?: string }): string {
   return `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(o.titre)}</title></head>
 <body style="margin:0;padding:0;background:#F1F5F9;">
@@ -49,7 +49,7 @@ function coque(o: { titre: string; apercu: string; surtitre: string; h1: string;
   </td></tr>
   <tr><td style="padding:20px 8px 0;font-size:12px;line-height:18px;color:#64748B;text-align:center;">
     <p style="margin:0 0 6px;"><strong style="color:#1E40AF;">Salairia</strong> · Votre rémunération, sans zone d'ombre · <a href="${SITE_URL}" style="color:#1E40AF;text-decoration:none;">salairia.com</a></p>
-    <p style="margin:0;">Tu reçois ce mail parce que tu t'es inscrit sur salairia.com pour recevoir le SMIC. <a href="${lienDesinscription(o.email)}" style="color:#64748B;text-decoration:underline;">Te désinscrire</a> en un clic.</p>
+    <p style="margin:0;">Tu reçois ce mail parce que tu t'es inscrit sur salairia.com pour recevoir ${o.motif ?? "le SMIC"}. <a href="${lienDesinscription(o.email)}" style="color:#64748B;text-decoration:underline;">Te désinscrire</a> en un clic.</p>
   </td></tr>
 </table>
 </td></tr>
@@ -166,7 +166,9 @@ Tu reçois ce mail parce que tu t'es inscrit sur salairia.com pour recevoir le S
 }
 
 // Second mail promis aux abonnés « smic » le 11 novembre : le décret est paru.
-function smicDecembre2026Decret(email: string): Mail {
+// `general` : abonnés « ce qui change pour ton argent », à qui la promesse
+// d'inscription annonce un mail le jour des grandes publications officielles.
+function smicDecembre2026Decret(email: string, general = false): Mail {
   const avant = smicEnVigueur;
   const apres = smicDecembre2026;
   const gain = gainSmicDecembre;
@@ -189,7 +191,7 @@ function smicDecembre2026Decret(email: string): Mail {
 
   const corps = `
       <tr><td style="padding:0 32px 8px;">
-        <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#334155;">Comme promis, voici le montant officiel&nbsp;: le décret est paru au Journal officiel du 26&nbsp;novembre. Il confirme au centime près les montants que nous t'avions annoncés.</p>
+        <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#334155;">${general ? "Une publication officielle importante pour ta paie" : "Comme promis, voici le montant officiel"}&nbsp;: le décret est paru au Journal officiel du 26&nbsp;novembre. ${general ? "Il fixe le nouveau SMIC à compter du 1er&nbsp;décembre." : "Il confirme au centime près les montants que nous t'avions annoncés."}</p>
       </td></tr>
       <tr><td style="padding:0 32px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#1E40AF;border-radius:12px;">
@@ -234,12 +236,12 @@ function smicDecembre2026Decret(email: string): Mail {
       </td></tr>
       <tr><td style="padding:24px 32px 32px;">
         <p style="margin:0 0 12px;font-size:15px;line-height:23px;color:#334155;"><strong>Une question pour toi.</strong> Tu suis le SMIC en tant que salarié, employeur, gestionnaire de paie, ou autre&nbsp;? Réponds juste à ce mail, même en un mot&nbsp;: ça nous aide à choisir les prochains sujets.</p>
-        <p style="margin:0;font-size:14px;line-height:21px;color:#475569;">Tu restes inscrit&nbsp;: on t'écrira à la prochaine revalorisation du SMIC, et pas avant. Tu peux te désinscrire en un clic en bas de ce mail.</p>
+        <p style="margin:0;font-size:14px;line-height:21px;color:#475569;">${general ? "Tu restes inscrit&nbsp;: on t'écrira le jour des prochaines grandes publications officielles, comme le barème de l'impôt ou les retraites de janvier. Tu peux te désinscrire en un clic en bas de ce mail." : "Tu restes inscrit&nbsp;: on t'écrira à la prochaine revalorisation du SMIC, et pas avant. Tu peux te désinscrire en un clic en bas de ce mail."}</p>
       </td></tr>`;
 
   const texte = `SMIC : le décret est paru, ${e2(apres.horaire)} de l'heure dès le 1er décembre
 
-Comme promis, voici le montant officiel : le décret est paru au Journal officiel du 26 novembre. Il confirme au centime près les montants que nous t'avions annoncés.
+${general ? "Une publication officielle importante pour ta paie : le décret est paru au Journal officiel du 26 novembre. Il fixe le nouveau SMIC à compter du 1er décembre." : "Comme promis, voici le montant officiel : le décret est paru au Journal officiel du 26 novembre. Il confirme au centime près les montants que nous t'avions annoncés."}
 
 Temps plein, 35 heures :
 - Brut de l'heure : ${e2(avant.horaire)} jusqu'au 30 novembre, ${e2(apres.horaire)} dès le 1er décembre
@@ -260,12 +262,12 @@ Et maintenant ? Ce qui arrive d'ici janvier :
 
 Une question pour toi : tu suis le SMIC en tant que salarié, employeur, gestionnaire de paie, ou autre ? Réponds juste à ce mail, même en un mot : ça nous aide à choisir les prochains sujets.
 
-Tu restes inscrit : on t'écrira à la prochaine revalorisation du SMIC, et pas avant.
+${general ? "Tu restes inscrit : on t'écrira le jour des prochaines grandes publications officielles, comme le barème de l'impôt ou les retraites de janvier." : "Tu restes inscrit : on t'écrira à la prochaine revalorisation du SMIC, et pas avant."}
 
 Salairia — Votre rémunération, sans zone d'ombre
 ${SITE_URL}
 
-Tu reçois ce mail parce que tu t'es inscrit sur salairia.com pour recevoir le SMIC. Te désinscrire : ${lienDesinscription(email)}`;
+Tu reçois ce mail parce que tu t'es inscrit sur salairia.com pour recevoir ${general ? "l'actualité de ta rémunération" : "le SMIC"}. Te désinscrire : ${lienDesinscription(email)}`;
 
   return {
     sujet: `SMIC officiel : ${e2(apres.horaire)} de l'heure dès le 1er décembre`,
@@ -277,13 +279,15 @@ Tu reçois ce mail parce que tu t'es inscrit sur salairia.com pour recevoir le S
       h1: "C'est officiel : le SMIC passe à " + e2(apres.horaire),
       corps,
       email,
+      ...(general ? { motif: "l'actualité de ta rémunération" } : {}),
     }),
   };
 }
 
 export const CAMPAGNES = {
   "smic-decembre-2026-annonce": { categorie: "smic", construire: smicDecembre2026Annonce },
-  "smic-decembre-2026-decret": { categorie: "smic", construire: smicDecembre2026Decret },
+  "smic-decembre-2026-decret": { categorie: "smic", construire: (email: string) => smicDecembre2026Decret(email) },
+  "smic-decembre-2026-decret-general": { categorie: "general", construire: (email: string) => smicDecembre2026Decret(email, true) },
 } as const;
 
 export type Campagne = keyof typeof CAMPAGNES;
