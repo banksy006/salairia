@@ -139,7 +139,7 @@ export const esc = (s: string) =>
 
 // Envoi unitaire, commun au mail de bienvenue et aux campagnes. Chaque mail
 // porte la désinscription en un clic (List-Unsubscribe + corps du message).
-export async function envoyerMail(m: { email: string; sujet: string; texte: string; html: string }) {
+export async function envoyerMail(m: { email: string; sujet: string; texte: string; html: string; programmeLe?: string }) {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error("RESEND_API_KEY manquant");
   const from = process.env.NEWSLETTER_FROM ?? "Salairia <newsletter@salairia.com>";
@@ -154,6 +154,8 @@ export async function envoyerMail(m: { email: string; sujet: string; texte: stri
       subject: m.sujet,
       text: m.texte,
       html: m.html,
+      // Date ISO 8601 : Resend garde le mail et l'envoie à cette heure-là.
+      ...(m.programmeLe ? { scheduled_at: m.programmeLe } : {}),
       headers: {
         "List-Unsubscribe": `<${desinscription}>, <mailto:contact@salairia.com?subject=desinscription>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",

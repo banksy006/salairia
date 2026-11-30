@@ -49,8 +49,10 @@ const base = drapeau("--local") ? "http://localhost:3000" : "https://salairia.co
 const url = `${base}/api/newsletter/envoyer`;
 const entetes = { Authorization: `Bearer ${jeton}`, "Content-Type": "application/json" };
 
+// --le 2026-11-30T10:00:00+01:00 : Resend garde les mails et les envoie à cette heure.
+const programmeLe = option("--le");
 async function poster(destinataires, reel) {
-  const res = await fetch(url, { method: "POST", headers: entetes, body: JSON.stringify({ campagne, destinataires, reel }) });
+  const res = await fetch(url, { method: "POST", headers: entetes, body: JSON.stringify({ campagne, destinataires, reel, ...(programmeLe ? { programmeLe } : {}) }) });
   if (res.status === 404) throw new Error("404 : jeton refusé, ou route pas encore déployée.");
   const json = await res.json();
   if (!res.ok) throw new Error(json.erreur ?? `HTTP ${res.status}`);
@@ -107,5 +109,5 @@ for (let i = 0; i < aEnvoyer.length; i += LOT) {
   echecs = echecs.concat(r.echecs);
   console.log(`Lot ${i / LOT + 1} : ${r.envoyes.length} envoyés, ${r.echecs.length} échecs.`);
 }
-console.log(`Terminé : ${dejaServis.size} servis au total, ${echecs.length} échecs.`);
+console.log(`Terminé : ${dejaServis.size} servis au total, ${echecs.length} échecs.${programmeLe ? ` Envoi programmé chez Resend pour ${programmeLe}.` : ""}`);
 for (const e of echecs) console.log(`  échec ${e.email} : ${e.erreur}`);

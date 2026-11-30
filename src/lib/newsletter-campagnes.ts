@@ -184,10 +184,12 @@ function smicDecembre2026Decret(email: string): Mail {
     </tr>`;
   };
   const entete = "padding:10px 16px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#64748B;background:#F1F5F9;";
+  const suite = (titre: string, texte: string) =>
+    `<tr><td valign="top" style="padding:0 10px 10px 0;color:#1E40AF;font-weight:700;">→</td><td style="padding:0 0 10px;"><strong>${titre}</strong> ${texte}</td></tr>`;
 
   const corps = `
       <tr><td style="padding:0 32px 8px;">
-        <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#334155;">Comme promis, le second et dernier mail&nbsp;: le décret est paru au Journal officiel du 26&nbsp;novembre. Il confirme au centime près les montants que nous t'avions envoyés.</p>
+        <p style="margin:0 0 16px;font-size:16px;line-height:24px;color:#334155;">Comme promis le 11&nbsp;novembre, voici le montant officiel&nbsp;: le décret est paru au Journal officiel du 26&nbsp;novembre. Il confirme au centime près les montants que nous t'avions annoncés.</p>
       </td></tr>
       <tr><td style="padding:0 32px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#1E40AF;border-radius:12px;">
@@ -216,15 +218,28 @@ function smicDecembre2026Decret(email: string): Mail {
       </td></tr>
       <tr><td style="padding:8px 32px 8px;">
         <a href="${page}" style="display:inline-block;padding:14px 22px;background:#059669;color:#FFFFFF;border-radius:12px;font-size:15px;line-height:20px;font-weight:600;text-decoration:none;">Tout le détail sur Salairia →</a>
+        <p style="margin:12px 0 0;font-size:14px;line-height:21px;color:#475569;">Le texte officiel&nbsp;: <a href="${jo}" style="color:#1E40AF;">décret du 25 novembre 2026 sur Légifrance</a>.</p>
       </td></tr>
-      <tr><td style="padding:8px 32px 32px;">
-        <p style="margin:0 0 8px;font-size:14px;line-height:21px;color:#475569;">Le texte officiel&nbsp;: <a href="${jo}" style="color:#1E40AF;">décret du 25 novembre 2026 sur Légifrance</a>. Ton salaire n'est pas au SMIC&nbsp;? <a href="${simulateur}" style="color:#1E40AF;">Calcule ton net à partir de ton brut</a>.</p>
-        <p style="margin:0;font-size:14px;line-height:21px;color:#475569;">Merci de nous avoir suivis sur ce dossier. Tu restes inscrit pour la prochaine revalorisation du SMIC, et tu peux te désinscrire en un clic en bas de ce mail.</p>
+      <tr><td style="padding:24px 32px 0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F1F5F9;border-radius:12px;">
+          <tr><td style="padding:20px 22px;">
+            <p style="margin:0 0 12px;font-size:16px;line-height:24px;font-weight:600;color:#0F172A;">Et maintenant&nbsp;? Ce qui arrive d'ici janvier</p>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-size:15px;line-height:22px;color:#334155;">
+              ${suite("Ta paie de décembre.", `Vérifie que le nouveau taux y figure&nbsp;: <a href="${simulateur}" style="color:#1E40AF;">ton brut en net, ligne par ligne</a>.`)}
+              ${suite("La prime d'activité.", `Au SMIC, elle peut s'ajouter à ton salaire. Le budget 2027 prévoit de ne pas la revaloriser en avril&nbsp;: <a href="${SITE_URL}/guides/prime-activite-2027" style="color:#1E40AF;">qui y a droit et combien</a>.`)}
+              ${suite("Le 1er janvier 2027.", `Impôt, retraites, plafond de la Sécurité sociale&nbsp;: <a href="${SITE_URL}/guides/ce-qui-change-1er-janvier-2027" style="color:#1E40AF;">tout ce qui change, au même endroit</a>.`)}
+            </table>
+          </td></tr>
+        </table>
+      </td></tr>
+      <tr><td style="padding:24px 32px 32px;">
+        <p style="margin:0 0 12px;font-size:15px;line-height:23px;color:#334155;"><strong>Une question pour toi.</strong> Tu suis le SMIC en tant que salarié, employeur, gestionnaire de paie, ou autre&nbsp;? Réponds juste à ce mail, même en un mot&nbsp;: ça nous aide à choisir les prochains sujets.</p>
+        <p style="margin:0;font-size:14px;line-height:21px;color:#475569;">Tu restes inscrit&nbsp;: on t'écrira à la prochaine revalorisation du SMIC, et pas avant. Tu peux te désinscrire en un clic en bas de ce mail.</p>
       </td></tr>`;
 
   const texte = `SMIC : le décret est paru, ${e2(apres.horaire)} de l'heure dès le 1er décembre
 
-Comme promis, le second et dernier mail : le décret est paru au Journal officiel du 26 novembre. Il confirme au centime près les montants que nous t'avions envoyés.
+Comme promis le 11 novembre, voici le montant officiel : le décret est paru au Journal officiel du 26 novembre. Il confirme au centime près les montants que nous t'avions annoncés.
 
 Temps plein, 35 heures :
 - Brut de l'heure : ${e2(avant.horaire)} jusqu'au 30 novembre, ${e2(apres.horaire)} dès le 1er décembre
@@ -237,9 +252,15 @@ Concrètement, c'est environ ${e0(gain.netMensuel)} nets de plus par mois à tem
 
 Tout le détail : ${page}
 Le texte officiel : ${jo}
-Calculer ton net à partir de ton brut : ${simulateur}
 
-Merci de nous avoir suivis sur ce dossier. Tu restes inscrit pour la prochaine revalorisation du SMIC.
+Et maintenant ? Ce qui arrive d'ici janvier :
+- Ta paie de décembre : vérifie que le nouveau taux y figure, ton brut en net ligne par ligne → ${simulateur}
+- La prime d'activité : au SMIC, elle peut s'ajouter à ton salaire, et le budget 2027 prévoit de ne pas la revaloriser en avril → ${SITE_URL}/guides/prime-activite-2027
+- Le 1er janvier 2027 : impôt, retraites, plafond de la Sécurité sociale, tout ce qui change → ${SITE_URL}/guides/ce-qui-change-1er-janvier-2027
+
+Une question pour toi : tu suis le SMIC en tant que salarié, employeur, gestionnaire de paie, ou autre ? Réponds juste à ce mail, même en un mot : ça nous aide à choisir les prochains sujets.
+
+Tu restes inscrit : on t'écrira à la prochaine revalorisation du SMIC, et pas avant.
 
 Salairia — Votre rémunération, sans zone d'ombre
 ${SITE_URL}

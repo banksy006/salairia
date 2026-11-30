@@ -45,6 +45,15 @@ export async function POST(req: Request) {
   }
   if (!isCampagne(body.campagne)) return NextResponse.json({ erreur: "Campagne inconnue." }, { status: 400 });
   const reel = body.reel === true;
+  // Envoi programmé : date ISO avec fuseau, dans le futur et à moins de 72 h.
+  let programmeLe: string | undefined;
+  if (body.programmeLe !== undefined) {
+    const t = typeof body.programmeLe === "string" ? Date.parse(body.programmeLe) : NaN;
+    if (!Number.isFinite(t) || t < Date.now() + 60_000 || t > Date.now() + 72 * 3600_000) {
+      return NextResponse.json({ erreur: "programmeLe : date ISO invalide, passée ou à plus de 72 h." }, { status: 400 });
+    }
+    programmeLe = new Date(t).toISOString();
+  }
   const brut = Array.isArray(body.destinataires) ? body.destinataires : [];
   const destinataires = [...new Set(brut.map(normaliserEmail).filter((e): e is string => e !== null))];
   const max = reel ? MAX_REEL : MAX_TEST;
@@ -59,12 +68,12 @@ export async function POST(req: Request) {
     if (i > 0) await new Promise((r) => setTimeout(r, PAUSE_MS));
     try {
       const mail = construire(email);
-      await envoyerMail({ email, ...mail, sujet: reel ? mail.sujet : `[TEST] ${mail.sujet}` });
+      await envoyerMail({ email, ...mail, sujet: reel ? mail.sujet : `[TEST] ${mail.sujet}`, programmeLe });
       envoyes.push(email);
     } catch (e) {
       console.error("[newsletter/envoyer]", email, e);
       echecs.push({ email, erreur: e instanceof Error ? e.message : "erreur inconnue" });
     }
   }
-  return NextResponse.json({ campagne: body.campagne, reel, envoyes, echecs });
+  return NextResponse.json({ campagne: body.campagne, reel, programmeLe: programmeLe ?? null, envoyes, echecs });
 }
