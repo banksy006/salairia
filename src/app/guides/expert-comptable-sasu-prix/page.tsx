@@ -145,6 +145,14 @@ export default function Page() {
             <li className="flex gap-3"><span aria-hidden className="text-primary">6.</span><span><strong>conserver les pièces</strong> au moins dix ans à compter de la clôture.</span></li>
           </ul>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
+            Ce sont les obligations comptables. Dès le premier salarié
+            s&apos;ajoutent des obligations d&apos;employeur, à commencer par
+            le document unique d&apos;évaluation des risques : il est possible
+            de{" "}
+            <a href="https://creer-mon-duerp.fr/" className="text-primary underline-offset-4 hover:underline">faire son DUERP en ligne</a>
+            .
+          </p>
+          <p className="mt-4 text-base leading-relaxed text-foreground/80">
             C&apos;est cette liste, et non une obligation légale, qui pousse la
             grande majorité des présidents de SASU vers un cabinet. La question
             n&apos;est pas « suis-je obligé ? » mais « combien vaut mon temps sur

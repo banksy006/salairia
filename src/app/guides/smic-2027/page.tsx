@@ -393,7 +393,7 @@ export default function Page() {
           <ul className="space-y-3 text-base text-foreground/80">
             <li className="flex gap-3">
               <span aria-hidden className="text-accent">✅</span>
-              <span><strong>Relèvement automatique</strong> des salaires inférieurs au nouveau minimum, de la <Link href="/guides/salaire-apprenti" className="text-primary underline-offset-4 hover:underline">grille des apprentis</Link> (pourcentages du SMIC) et des seuils exprimés en multiples du SMIC.</span>
+              <span><strong>Relèvement automatique</strong> des salaires inférieurs au nouveau minimum, de la <Link href="/guides/salaire-apprenti" className="text-primary underline-offset-4 hover:underline">grille des apprentis</Link> (pourcentages du SMIC) et des seuils exprimés en multiples du SMIC. Côté employeur, la paie n&apos;est pas la seule obligation : dès le premier salarié, il faut aussi tenir à jour <a href="https://creer-mon-duerp.fr/obligation-duerp" className="text-primary underline-offset-4 hover:underline">le document unique d&apos;évaluation des risques (DUERP)</a>.</span>
             </li>
             <li className="flex gap-3">
               <span aria-hidden className="text-destructive">❌</span>

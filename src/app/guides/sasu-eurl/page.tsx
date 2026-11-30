@@ -517,7 +517,14 @@ export default function GuideSasuEurlPage() {
                 En EURL, il est fortement recommandé de souscrire un contrat Madelin
                 (prévoyance + retraite complémentaire) pour compléter la couverture TNS.
                 Ce surcoût réduit l&apos;écart de charges avec la SASU, mais offre plus
-                de flexibilité dans le choix des garanties.
+                de flexibilité dans le choix des garanties. Dans les deux statuts, tout
+                change dès le premier salarié : la société doit lui proposer une mutuelle
+                d&apos;entreprise et établir son document unique d&apos;évaluation des
+                risques. Sur ce second point, voir{" "}
+                <a href="https://creer-mon-duerp.fr/guides/duerp-moins-de-11-salaries" className="text-primary underline-offset-4 hover:underline">
+                  le DUERP dans une entreprise de moins de 11 salariés
+                </a>
+                .
               </p>
             </section>
 
