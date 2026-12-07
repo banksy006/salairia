@@ -34,6 +34,15 @@ export const CATEGORIES = {
     lien: "/guides/calendrier-paiement-retraite-2027",
     lienLabel: "Voir les dates de virement 2027",
   },
+  // Liste d'attente de l'offre payante « veille paie » (test d'intérêt du
+  // 7 décembre 2026) : rien n'est vendu tant que l'offre n'est pas ouverte.
+  paie: {
+    promesse: "Sois prévenu à l'ouverture de la veille paie",
+    quand: "à l'ouverture de l'offre, avec son prix définitif et un mois d'essai",
+    sujet: "lancement de la veille paie Salairia",
+    lien: "/guides/ce-qui-change-1er-janvier-2027",
+    lienLabel: "Ce qui change pour la paie au 1er janvier",
+  },
   general: {
     promesse: "Ce qui change pour ton argent, une fois par mois",
     quand: "une fois par mois, et le jour des grandes publications officielles",
@@ -170,14 +179,19 @@ export async function envoyerBienvenue(email: string, categorie: Categorie) {
   const desinscription = lienDesinscription(email);
   const lien = `${SITE_URL}${cat.lien}`;
   const general = categorie === "general";
+  const attente = categorie === "paie";
 
   const texte = `C'est noté !
 
-${general
+${attente
+    ? "Tu es sur la liste d'attente de la veille paie. Tu recevras un seul mail, à l'ouverture de l'offre, avec son prix définitif et un mois d'essai. Aucun paiement ne t'est demandé d'ici là, et tu n'es engagé à rien."
+    : general
     ? "Tu recevras un récapitulatif une fois par mois, et un mail le jour où un chiffre important devient officiel."
     : `Tu recevras le ${cat.sujet} dès qu'il sera officiel : ${cat.quand}.`}
 
-Ce que contiendra le mail : le montant officiel, ce qu'il change concrètement, et le lien vers la source au Journal officiel. Rien d'autre : pas de publicité, pas de relance.
+${attente
+    ? "Pas de publicité, pas de relance, pas de revente de ton adresse."
+    : "Ce que contiendra le mail : le montant officiel, ce qu'il change concrètement, et le lien vers la source au Journal officiel. Rien d'autre : pas de publicité, pas de relance."}
 
 En attendant : ${cat.lienLabel} → ${lien}
 
@@ -189,7 +203,7 @@ Tu reçois ce mail parce que tu t'es inscrit sur salairia.com. Te désinscrire :
   const html = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Bienvenue sur Salairia</title></head>
 <body style="margin:0;padding:0;background:#F1F5F9;">
-<div style="display:none;max-height:0;overflow:hidden;">${esc(general ? "Les chiffres officiels de ta rémunération, le jour J." : `Le ${cat.sujet}, dès qu'il sera officiel.`)}</div>
+<div style="display:none;max-height:0;overflow:hidden;">${esc(attente ? "Tu es sur la liste d'attente de la veille paie." : general ? "Les chiffres officiels de ta rémunération, le jour J." : `Le ${cat.sujet}, dès qu'il sera officiel.`)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F1F5F9;">
 <tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;font-family:Inter,Arial,Helvetica,sans-serif;color:#0F172A;">
@@ -207,7 +221,9 @@ Tu reçois ce mail parce que tu t'es inscrit sur salairia.com. Te désinscrire :
       <tr><td style="padding:32px 32px 8px;">
         <p style="margin:0 0 8px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#059669;">Inscription confirmée</p>
         <h1 style="margin:0 0 16px;font-size:26px;line-height:32px;font-weight:700;color:#0F172A;">C'est noté&nbsp;!</h1>
-        <p style="margin:0 0 24px;font-size:16px;line-height:24px;color:#334155;">${esc(general
+        <p style="margin:0 0 24px;font-size:16px;line-height:24px;color:#334155;">${esc(attente
+          ? "Tu es sur la liste d'attente de la veille paie. Tu recevras un seul mail, à l'ouverture de l'offre. Aucun paiement ne t'est demandé d'ici là, et tu n'es engagé à rien."
+          : general
           ? "Tu recevras un récapitulatif une fois par mois, et un mail le jour où un chiffre important pour ta rémunération devient officiel."
           : `Tu recevras le ${cat.sujet} dès qu'il sera officiel. C'est tout ce que tu as demandé, et c'est tout ce qu'on t'enverra.`)}</p>
       </td></tr>
@@ -220,11 +236,12 @@ Tu reçois ce mail parce que tu t'es inscrit sur salairia.com. Te désinscrire :
         </table>
       </td></tr>
       <tr><td style="padding:24px 32px 8px;">
-        <p style="margin:0 0 12px;font-size:16px;line-height:24px;font-weight:600;color:#0F172A;">Ce que contiendra le mail</p>
+        <p style="margin:0 0 12px;font-size:16px;line-height:24px;font-weight:600;color:#0F172A;">${attente ? "Ce que contiendra la veille paie" : "Ce que contiendra le mail"}</p>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-size:15px;line-height:22px;color:#334155;">
-          <tr><td valign="top" style="padding:0 10px 8px 0;color:#059669;font-weight:700;">✓</td><td style="padding:0 0 8px;">le montant officiel, en brut et en net quand c'est utile&nbsp;;</td></tr>
-          <tr><td valign="top" style="padding:0 10px 8px 0;color:#059669;font-weight:700;">✓</td><td style="padding:0 0 8px;">ce qu'il change concrètement pour toi&nbsp;;</td></tr>
-          <tr><td valign="top" style="padding:0 10px 8px 0;color:#059669;font-weight:700;">✓</td><td style="padding:0 0 8px;">le lien vers la source au Journal officiel.</td></tr>
+${(attente
+          ? ["chaque changement qui touche la paie, le jour de sa publication&nbsp;;", "ce qu'il faut modifier sur la fiche de paie, ligne par ligne&nbsp;;", "le texte officiel et les montants recalculés."]
+          : ["le montant officiel, en brut et en net quand c'est utile&nbsp;;", "ce qu'il change concrètement pour toi&nbsp;;", "le lien vers la source au Journal officiel."]
+        ).map((l) => `          <tr><td valign="top" style="padding:0 10px 8px 0;color:#059669;font-weight:700;">✓</td><td style="padding:0 0 8px;">${l}</td></tr>`).join("\n")}
         </table>
         <p style="margin:8px 0 0;font-size:14px;line-height:20px;color:#475569;">Pas de publicité, pas de relance, pas de revente de ton adresse.</p>
       </td></tr>
@@ -245,7 +262,7 @@ Tu reçois ce mail parce que tu t'es inscrit sur salairia.com. Te désinscrire :
 
   await envoyerMail({
     email,
-    sujet: general ? "Bienvenue : les chiffres officiels, le jour J" : `C'est noté : le ${cat.sujet} dès sa publication`,
+    sujet: attente ? "C'est noté : tu es sur la liste d'attente de la veille paie" : general ? "Bienvenue : les chiffres officiels, le jour J" : `C'est noté : le ${cat.sujet} dès sa publication`,
     texte,
     html,
   });

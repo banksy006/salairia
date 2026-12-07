@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
+import VeillePaieBouton from "@/components/VeillePaieBouton";
 import { IconBadge, CalendarIcon, EuroIcon, CompassIcon, InfoIcon } from "@/components/icons";
 import { SALAIRE_2026 } from "@/lib/calculators/salaire-brut-net";
 import { smicDecembre2026 } from "@/lib/smic-annonce";
@@ -200,6 +201,8 @@ export default function Page() {
           },
         ]} />
       </section>
+
+      <VeillePaieBouton texte="Employeur ou gestionnaire de paie ?" />
 
       <section id="independants" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">

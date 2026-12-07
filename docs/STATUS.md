@@ -7,8 +7,8 @@
 
 | | |
 |---|---|
-| Routes publiées | 180 |
-| URLs au sitemap | 173 |
+| Routes publiées | 181 |
+| URLs au sitemap | 174 |
 | Calculateurs | 11 |
 | Domaine | `salairia.com` (le `.fr` renvoie une erreur Vercel 436, non traité) |
 | Analytics | Plausible, sans cookie |
@@ -113,6 +113,8 @@ Déclenché par une anomalie GSC : le site est en **position 1** sur des dizaine
 Règle produit : sous le plafond de la Sécurité sociale, le net cadre est identique au non-cadre (seule l'APEC à 0,024 % les sépare). La page bascule alors sur une carte unique avec mention explicite — afficher deux montants identiques laisserait croire à un bug, et les FAQ affirmaient un écart inexistant.
 
 ### Guides — 56
+
+Test d'intérêt **/veille-paie** du 7 décembre 2026 : offre payante annoncée (prix prévu 9 € HT/mois), liste d'attente via la catégorie newsletter `paie` (contrainte SQL élargie, voir `docs/newsletter.sql`), boutons `VeillePaieBouton` sur smic-2027, plafond-securite-sociale-2027 et ce-qui-change-1er-janvier-2027, suggestion dans `SondageProfil` pour les profils employeur et RH/paie. Seuil de décision : ~30 inscrits en janvier 2027.
 
 Batch « dates de paiement » du 7 décembre 2026, sur le modèle du calendrier retraites (2e page du site) : **calendrier-paiement-caf-2027** (13 dates officielles reprises du calendrier Cnaf relayé par service-public A19160, aucune calculée) · **calendrier-paiement-france-travail-2027** (date officielle du 4 janvier 2027 ; dates 2027 **estimées** au premier jour ouvré, régularité vérifiée sur les 13 dates officielles 2026, à remplacer par le calendrier officiel dès parution).
 

@@ -57,6 +57,7 @@ const ressourcesLinks = [
   { label: "À propos", href: "/a-propos" },
   { label: "Méthodologie", href: "/methodologie" },
   { label: "Newsletter", href: "/newsletter" },
+  { label: "Veille paie", href: "/veille-paie" },
   { label: "Contact", href: "/contact" },
 ];
 

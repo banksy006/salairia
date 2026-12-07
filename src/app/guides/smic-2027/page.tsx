@@ -4,6 +4,7 @@ import GuideShell, { type GuideMeta } from "@/components/GuideShell";
 import GuideCta from "@/components/guides/GuideCta";
 import NewsletterForm from "@/components/NewsletterForm";
 import SondageProfil from "@/components/SondageProfil";
+import VeillePaieBouton from "@/components/VeillePaieBouton";
 import { IconBadge, CalendarIcon, CalculatorIcon, PercentIcon, InfoIcon, BarChartIcon, TargetIcon, ScaleIcon, CompassIcon, AlertTriangleIcon, ReceiptIcon } from "@/components/icons";
 import { SMIC_DEC_2026, smicJanvier2026, smicEnVigueur, smicDecembre2026, gainSmicDecembre } from "@/lib/smic-annonce";
 
@@ -254,6 +255,8 @@ export default function Page() {
           </table>
         </div>
       </section>
+
+      <VeillePaieBouton texte="Tu fais la paie de salariés au SMIC ?" />
 
       <section id="paie" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">

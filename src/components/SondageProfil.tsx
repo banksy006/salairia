@@ -6,7 +6,7 @@ import Link from "next/link";
 // Question en un clic pour savoir QUI lit une page, puis deux liens adaptés au
 // profil choisi. Pas de redirection : le lecteur reste sur la page qu'il est
 // venu lire, et choisit s'il veut aller plus loin.
-// Mesure : événement Plausible « Profil lecteur » (props profil, page), anonyme,
+// Mesure : événements Plausible « Profil lecteur » et « Profil : <profil> », anonymes,
 // sans cookie ni stockage navigateur. Les clics sur les suggestions se lisent
 // dans Plausible comme des pages vues ordinaires.
 type Suggestion = { href: string; label: string };
@@ -22,15 +22,15 @@ const PROFILS: { profil: string; suggestions: Suggestion[] }[] = [
   {
     profil: "Employeur ou dirigeant",
     suggestions: [
+      { href: "/veille-paie", label: "Recevoir chaque changement de paie le jour J" },
       { href: "/simulateurs/salaire-brut-net", label: "Calculer le coût employeur d'un salaire" },
-      { href: "/guides/ce-qui-change-1er-janvier-2027", label: "Ce qui change pour la paie au 1er janvier" },
     ],
   },
   {
     profil: "RH ou paie",
     suggestions: [
+      { href: "/veille-paie", label: "Recevoir chaque changement de paie le jour J" },
       { href: "/guides/ce-qui-change-1er-janvier-2027", label: "Tous les changements du 1er janvier 2027" },
-      { href: "/guides/plafond-securite-sociale-2027", label: "Le plafond de la Sécurité sociale 2027" },
     ],
   },
   {
@@ -68,6 +68,9 @@ export default function SondageProfil({ page, question }: { page: string; questi
 
   function repondre(p: (typeof PROFILS)[number]) {
     window.plausible?.("Profil lecteur", { props: { profil: p.profil, page } });
+    // Les propriétés personnalisées ne sont pas lisibles sur l'offre Plausible
+    // actuelle : un événement par profil se compte avec un simple objectif.
+    window.plausible?.(`Profil : ${p.profil}`, { props: { page } });
     setChoix(p);
   }
 

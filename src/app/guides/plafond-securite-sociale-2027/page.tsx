@@ -3,6 +3,7 @@ import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
 import GuideCta from "@/components/guides/GuideCta";
 import NewsletterForm from "@/components/NewsletterForm";
+import VeillePaieBouton from "@/components/VeillePaieBouton";
 import { IconBadge, ShieldIcon, CalculatorIcon, CalendarIcon, InfoIcon, BriefcaseIcon, BuildingIcon, ScaleIcon, TargetIcon, RocketIcon } from "@/components/icons";
 import { SALAIRE_2026 } from "@/lib/calculators/salaire-brut-net";
 import { salaireMinimumMensuel } from "@/lib/calculators/portage";
@@ -243,6 +244,8 @@ export default function Page() {
           </ul>
         </div>
       </section>
+      <VeillePaieBouton />
+
       <GuideCta
         titre="Tu factures en indépendant ?"
         accent
