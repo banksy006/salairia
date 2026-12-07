@@ -20,10 +20,10 @@ const meta: GuideMeta = {
   slug: "prime-de-noel-2026",
   titre: "Prime de Noël 2026 : montant, bénéficiaires, date de versement",
   sousTitre: `${EUR2.format(BASE)} de base, versée mi-décembre — automatiquement, et pas pour tout le monde`,
-  chapo: `Chaque décembre depuis 1998, l'État verse une prime de Noël aux foyers bénéficiaires de certains minima sociaux — 2,2 millions de ménages l'an dernier. Le montant de base n'a jamais bougé : ${EUR2.format(BASE)}, majorés selon la famille pour les allocataires du RSA. Qui la touche, qui ne la touche pas (les retraités et les salariés modestes en sont exclus), et le calendrier attendu pour 2026.`,
+  chapo: `Chaque décembre depuis 1998, l'État verse une prime de Noël aux foyers bénéficiaires de certains minima sociaux — 2,2 millions de ménages l'an dernier. Le montant de base n'a jamais bougé : ${EUR2.format(BASE)}, majorés selon la famille pour les allocataires du RSA. Qui la touche, qui ne la touche pas (les retraités et les salariés modestes en sont exclus), et le calendrier annoncé pour 2026.`,
   filAriane: "Prime de Noël 2026",
   datePublished: "2026-08-25",
-  dateModified: "2026-10-30",
+  dateModified: "2026-12-07",
   tocItems: [
     { id: "qui", label: "Qui la touche" },
     { id: "montants", label: "Les montants" },
@@ -37,11 +37,11 @@ const meta: GuideMeta = {
     },
     {
       q: "Quel est le montant de la prime de Noël en 2026 ?",
-      r: `Le montant de base est de ${EUR2.format(BASE)} — inchangé depuis la création de la prime en 1998 (c'était 1 000 francs). Pour les bénéficiaires du RSA, il est majoré selon le foyer : ${EUR2.format(BASE * 1.5)} pour un couple sans enfant, ${EUR2.format(BASE * 2.1)} pour un couple avec deux enfants, par exemple. Pour l'ASS et l'AER, le montant reste forfaitaire — ${EUR2.format(BASE)} quelle que soit la famille. Les montants 2026 seront confirmés par le décret de décembre ; ils sont identiques d'année en année depuis plus de vingt-cinq ans.`,
+      r: `Le montant de base est de ${EUR2.format(BASE)} — inchangé depuis la création de la prime en 1998 (c'était 1 000 francs). Pour les bénéficiaires du RSA, il est majoré selon le foyer : ${EUR2.format(BASE * 1.5)} pour un couple sans enfant, ${EUR2.format(BASE * 2.1)} pour un couple avec deux enfants, par exemple. Pour l'ASS et l'AER, le montant reste forfaitaire — ${EUR2.format(BASE)} quelle que soit la famille. La CAF a publié pour 2026 un barème identique à celui de 2025. Le décret de décembre doit encore le confirmer, comme chaque année.`,
     },
     {
       q: "Quand la prime de Noël 2026 sera-t-elle versée ?",
-      r: "Le décret paraît généralement début décembre et le versement intervient à la mi-décembre — le 16 décembre en 2025. Comptez ensuite deux à cinq jours ouvrés selon les banques. Les personnes qui ouvrent un droit au RSA en décembre seulement sont payées en janvier, après le traitement de leur dossier. Cette page sera mise à jour dès la publication du décret 2026.",
+      r: "La CAF annonce un versement à partir du 15 décembre 2026, pour les foyers qui ont un droit au RSA, à l'ASS ou à l'AER en novembre. Ce versement reste soumis à la publication du décret 2026, qui n'était pas paru au Journal officiel le 7 décembre. Comptez ensuite deux à cinq jours ouvrés selon les banques. Les personnes dont le droit s'ouvre en décembre sont payées à partir de janvier 2027. Cette page sera mise à jour dès la publication du décret.",
     },
     {
       q: "La prime de Noël est-elle imposable ou saisissable ?",
@@ -54,6 +54,7 @@ const meta: GuideMeta = {
   ],
   sources: [
     { label: "info.gouv.fr — prime de Noël : montant, versement, bénéficiaires", href: "https://www.info.gouv.fr/actualite/prime-de-noel-2025-montant-date-de-versement-et-beneficiaires" },
+    { label: "CAF du Var — prime de Noël 2026 : dates et montants (30 novembre 2026)", href: "https://www.caf.fr/allocataires/caf-du-var/actualites-departementales/prime-de-noel-2026-etes-vous-concerne-decouvrez-les-dates-et-les-montants" },
     { label: "CAF — le versement de la prime de Noël", href: "https://www.caf.fr/allocataires/caf-du-nord/actualites-departementales/le-versement-de-la-prime-de-noel" },
     { label: "service-public.fr — prime de Noël", href: "https://www.service-public.fr/particuliers/vosdroits/F34952" },
     { label: "France Travail — allocations et aides", href: "https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati.html" },
@@ -144,9 +145,9 @@ export default function Page() {
           <table className="w-full min-w-[30rem] text-left text-sm">
             <tbody>
               {[
-                ["Début décembre 2026", "Publication du décret instituant la prime pour 2026 — c'est lui qui confirme montants et bénéficiaires. La prime est reconduite chaque année depuis 1998, mais elle reste juridiquement annuelle."],
-                ["Mi-décembre 2026", "Versement par la CAF, la MSA et France Travail (le 16 décembre en 2025). Deux à cinq jours ouvrés de délai bancaire ensuite."],
-                ["Janvier 2027", "Rattrapage pour les droits RSA ouverts en décembre et traités tardivement."],
+                ["D'ici mi-décembre 2026", "Publication du décret instituant la prime pour 2026. C'est lui qui confirme montants et bénéficiaires. Il n'était pas encore paru au Journal officiel le 7 décembre. La prime est reconduite chaque année depuis 1998, mais elle reste juridiquement annuelle."],
+                ["À partir du 15 décembre 2026", "Versement annoncé par la CAF, sous réserve du décret. La MSA et France Travail paient leurs allocataires à la même période (le 16 décembre en 2025). Deux à cinq jours ouvrés de délai bancaire ensuite."],
+                ["À partir de janvier 2027", "Versement pour les droits ouverts en décembre 2026."],
               ].map(([d, t]) => (
                 <tr key={d} className="border-b border-border last:border-b-0">
                   <td className="w-52 whitespace-nowrap px-5 py-3 font-semibold text-foreground">{d}</td>
