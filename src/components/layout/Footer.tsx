@@ -40,6 +40,8 @@ const guidesLinks = [
   { label: "TJM architecte logiciel", href: "/guides/tjm-architecte-logiciel" },
   { label: "Auto-entrepreneur", href: "/guides/auto-entrepreneur" },
   { label: "Compte bancaire auto-entrepreneur", href: "/guides/compte-bancaire-auto-entrepreneur" },
+  { label: "Calendrier CAF 2027", href: "/guides/calendrier-paiement-caf-2027" },
+  { label: "Paiement France Travail 2027", href: "/guides/calendrier-paiement-france-travail-2027" },
   { label: "Pension de réversion 2027", href: "/guides/pension-de-reversion-2027" },
   { label: "Mutuelle à la retraite", href: "/guides/mutuelle-retraite" },
   { label: "Frais bancaires : plafonds légaux", href: "/guides/frais-bancaires" },

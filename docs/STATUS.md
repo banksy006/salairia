@@ -1,14 +1,14 @@
 # STATUS — état du site
 
 > Référence factuelle de ce qui existe. À relire avant toute tâche qui touche la structure du site, et à mettre à jour à chaque ajout de route.
-> **Dernière mise à jour : 25 novembre 2026.**
+> **Dernière mise à jour : 7 décembre 2026.**
 
 ## En un coup d'œil
 
 | | |
 |---|---|
-| Routes publiées | 178 |
-| URLs au sitemap | 171 |
+| Routes publiées | 180 |
+| URLs au sitemap | 173 |
 | Calculateurs | 11 |
 | Domaine | `salairia.com` (le `.fr` renvoie une erreur Vercel 436, non traité) |
 | Analytics | Plausible, sans cookie |
@@ -112,7 +112,9 @@ Déclenché par une anomalie GSC : le site est en **position 1** sur des dizaine
 
 Règle produit : sous le plafond de la Sécurité sociale, le net cadre est identique au non-cadre (seule l'APEC à 0,024 % les sépare). La page bascule alors sur une carte unique avec mention explicite — afficher deux montants identiques laisserait croire à un bug, et les FAQ affirmaient un écart inexistant.
 
-### Guides — 54
+### Guides — 56
+
+Batch « dates de paiement » du 7 décembre 2026, sur le modèle du calendrier retraites (2e page du site) : **calendrier-paiement-caf-2027** (13 dates officielles reprises du calendrier Cnaf relayé par service-public A19160, aucune calculée) · **calendrier-paiement-france-travail-2027** (date officielle du 4 janvier 2027 ; dates 2027 **estimées** au premier jour ouvré, régularité vérifiée sur les 13 dates officielles 2026, à remplacer par le calendrier officiel dès parution).
 
 Liens partenaires du 25 novembre 2026 : Indy (validé le 13 novembre) et Keobiz dans le comparateur comptabilité, Legalstart (validé le 16 novembre) et Indy dans le comparateur création de société — champ `lienPartenaire` des JSON, bouton `rel="sponsored"` + mention sous chaque fiche, ordre inchangé. Les cartes « Découvrir Indy / Legalstart » du simulateur TJM renvoient désormais vers ces comparateurs. Affilae au 25 novembre : Pennylane refusé (18 novembre), Orus en attente, aucun programme mutuelle senior sur la plateforme.
 

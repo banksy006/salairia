@@ -386,6 +386,22 @@ const guides = [
     lecture: "6 min",
   },
   {
+    titre: "Calendrier de paiement CAF 2027",
+    desc:
+      "Les 13 dates officielles de versement de la Caf, publiées le 27 novembre 2026 : le 5 du mois, avancé au vendredi 4 ou reporté au lundi 6 en cas de week-end. RSA, prime d'activité, aides au logement, allocations familiales, la prime de Noël et les vérifications à faire quand le virement tarde.",
+    href: "/guides/calendrier-paiement-caf-2027",
+    audience: "Allocataires de la Caf",
+    lecture: "5 min",
+  },
+  {
+    titre: "Date de paiement France Travail 2027",
+    desc:
+      "Allocation de décembre 2026 versée à partir du lundi 4 janvier 2027. Actualisation du 28 au 15, virement en début de mois suivant, dates 2027 attendues en attendant le calendrier officiel, mensualisation sur 30 jours et causes d'un paiement bloqué.",
+    href: "/guides/calendrier-paiement-france-travail-2027",
+    audience: "Demandeurs d'emploi indemnisés",
+    lecture: "6 min",
+  },
+  {
     titre: "Augmentation de salaire 2027",
     desc:
       "Budgets entre 2 et 3 % selon WTW, Mercer et Michael Page, mais distribués à 97 % au mérite : 17 % d'augmentations générales contre 61 % l'année précédente. Le gain net calculé pour quatre profils, ce qu'il reste après 1,7 % d'inflation, et le calendrier pour peser sur l'enveloppe avant qu'elle soit répartie.",
