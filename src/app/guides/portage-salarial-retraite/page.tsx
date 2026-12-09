@@ -2,6 +2,7 @@ import { SMIC_DEC_2026 } from "@/lib/smic-annonce";
 import type { Metadata } from "next";
 import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
+import ServiceBouton from "@/components/services/ServiceBouton";
 import { IconBadge, ShieldIcon, CalculatorIcon, ScaleIcon, InfoIcon } from "@/components/icons";
 import { calculerPortage } from "@/lib/calculators/portage";
 import { SALAIRE_2026 } from "@/lib/calculators/salaire-brut-net";
@@ -255,6 +256,8 @@ export default function Page() {
           choisie.
         </p>
       </section>
+
+      <ServiceBouton service="verification-releve-de-carriere" question="Tes trimestres sont-ils tous comptés ?" texte="Repère gratuitement les périodes à contrôler, puis fais vérifier ton relevé année par année." />
     </GuideShell>
   );
 }

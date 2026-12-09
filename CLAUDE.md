@@ -70,6 +70,8 @@ Le **`Header` et le `Footer` sont rendus une seule fois** dans `src/app/layout.t
 
 Au 28 juillet 2026 : 28 routes, 9 simulateurs, 5 guides, 2 comparateurs, 1 rubrique actualités, 6 pages institutionnelles et légales.
 
+Une page d'offre (`/services/*`) s'ajoute à **cinq endroits** : `src/lib/services.ts`, `src/app/sitemap.ts`, le `Footer`, le hub `/services` (automatique via `SERVICES_LISTE`) et `docs/STATUS.md`.
+
 Toute nouvelle route doit être ajoutée à **quatre endroits** : `src/app/sitemap.ts`, le `Footer`, le hub de sa section, et `docs/STATUS.md`.
 
 ### Note stratégique — no-cookie + Plausible
@@ -189,6 +191,28 @@ Née d'un retard de deux jours sur l'annonce SMIC. `node scripts/veille.mjs` int
 Export Plausible du 12 novembre (91 jours) : 14 398 visiteurs, 93 % depuis les moteurs, 47 % sur smic-2027, 73 sur le comparateur portage, 7 visiteurs ayant cliqué un lien partenaire. L'audience réelle est faite de salariés, de retraités et de gestionnaires de paie, pas de freelances. Décision : l'affiliation se développe d'abord sur les pages SMIC et retraite, avec des offres pour particuliers. Candidatures Awin en attente au 12 novembre : BoursoBank FR et Hiscox FR. **Aucun lien d'affiliation n'est posé avant acceptation du programme**, et toujours avec `rel="sponsored"`, `data-partenaire` et la mention « lien partenaire ». Pas d'offre de crédit ni de placement risqué sur ces pages (public au SMIC, contenu YMYL).
 
 `src/components/SondageProfil.tsx` pose une question en un clic (« Tu consultes le SMIC en tant que… ») et envoie l'événement Plausible `Profil lecteur` (props `profil`, `page`). Anonyme, sans cookie ni stockage navigateur. Posé sur smic-2027 ; à déclarer comme objectif dans Plausible. Sert à choisir les offres : on ne propose pas la même chose à un salarié et à un service paie. On n'identifie jamais un abonné individuellement à partir de son adresse : la politique de confidentialité limite l'usage de l'email à l'envoi des alertes.
+
+## Offres payantes « /services » (9 décembre 2026)
+
+Constat Plausible du 12 novembre et du 7 décembre : l'audience lit un chiffre et repart, l'affiliation ne convertit pas (13 clics partenaires en 91 jours). Décision : vendre nos propres services, faits à la main tant qu'ils n'ont pas prouvé qu'ils se vendent. Trois offres, une par public : contrôle de fiche de paie (salariés, 19 €), veille paie par convention collective (employeurs, 9 € HT/mois), vérification du relevé de carrière (futurs retraités, 29 €).
+
+| Pièce | Fichier |
+|---|---|
+| Offres, prix, champs des questionnaires | `src/lib/services.ts` (importé client et serveur) |
+| Chrome commun des pages d'offre (hero + carte prix, déroulé, limites, formulaire, FAQ, sources, JSON-LD `Service`) | `src/components/services/ServiceShell.tsx` |
+| Questionnaire | `src/components/services/DemandeForm.tsx` |
+| Route | `POST /api/services/demande` — valide contre `SERVICES`, honeypot `site` |
+| Mails (demande à l'équipe, accusé au demandeur) | `src/lib/services-mail.ts` (`server-only`, Resend en `fetch`) |
+| Outils gratuits | `PreControlePaie` (`calculators/controle-paie.ts`) · `ReperageCarriere` (`calculators/releve-carriere.ts`) |
+| Encart dans les guides | `src/components/services/ServiceBouton.tsx`, un seul par page |
+
+**Aucune base de données** : la demande arrive par mail sur `SERVICES_TO` (défaut `contact@salairia.com`), expéditeur `SERVICES_FROM` (défaut `Salairia <contact@salairia.com>`). Répondre au mail interne écrit au demandeur. Le document (fiche de paie, relevé) est envoyé par le demandeur en réponse à l'accusé, numéro de Sécurité sociale masqué. **Paiement non branché** : `lienPaiement` est nul, la page dit « aucun paiement à la demande ». Avant d'encaisser : compte Stripe dédié, CGV, mention sur le droit de rétractation, et validation juridique ci-dessous.
+
+**Règle non négociable — pas de consultation juridique.** La loi du 31 décembre 1971 (art. 54 et suivants) réserve la consultation juridique rémunérée aux professions habilitées, et une clause « ceci n'est pas un conseil » ne protège pas (voir `docs/services-benchmark.md`). Les livrables restent donc un **calcul de cohérence documenté** : chiffres recalculés, écarts, source de chaque règle, modèle de courrier type. Jamais de « ton employeur te doit », jamais de préconisation de démarche, jamais de stratégie de départ en retraite. Chaque page porte une section « Ce que le service ne fait pas » qui renvoie vers les recours gratuits : ne pas la retirer. La veille paie est de l'information documentaire, c'est l'offre la moins exposée. À faire valider par un avocat avant le premier encaissement des offres 1 et 3.
+
+**Mesure** : événements Plausible `Demande service` (props `service`, `page`) et `Demande : <offre>`, à déclarer comme objectifs. **Maintenance annuelle** : `SALAIRE_UN_TRIMESTRE_2026` et les périodes SMIC de `controle-paie.ts` suivent le SMIC ; les deux fichiers sont listés dans `docs/veille/sujets.json`. Les deux âges de correction du relevé (55 ans selon service-public, 59 ans selon l'Assurance retraite) coexistent sur les sites officiels : on affiche les deux.
+
+**Piège JSX rencontré** : un texte JSX sur plusieurs lignes qui contient une entité (`&apos;`) perd son espace de tête après une balise ou une expression (`</strong> texte` rend `</strong>texte`). Écrire `{" "}` explicitement. Le défaut touche des pages plus anciennes.
 
 ## Blocs de redirection « GuideCta » (24 octobre 2026)
 

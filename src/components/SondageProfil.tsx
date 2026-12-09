@@ -16,20 +16,20 @@ const PROFILS: { profil: string; suggestions: Suggestion[] }[] = [
     profil: "Salarié",
     suggestions: [
       { href: "/simulateurs/salaire-brut-net", label: "Convertir ton brut en net" },
-      { href: "/simulateurs/ou-se-situe-mon-salaire", label: "Situer ton salaire parmi les Français" },
+      { href: "/services/controle-fiche-de-paie", label: "Vérifier ta fiche de paie gratuitement" },
     ],
   },
   {
     profil: "Employeur ou dirigeant",
     suggestions: [
-      { href: "/veille-paie", label: "Recevoir chaque changement de paie le jour J" },
+      { href: "/services/veille-paie", label: "Recevoir chaque changement de paie le jour J" },
       { href: "/simulateurs/salaire-brut-net", label: "Calculer le coût employeur d'un salaire" },
     ],
   },
   {
     profil: "RH ou paie",
     suggestions: [
-      { href: "/veille-paie", label: "Recevoir chaque changement de paie le jour J" },
+      { href: "/services/veille-paie", label: "Recevoir chaque changement de paie le jour J" },
       { href: "/guides/ce-qui-change-1er-janvier-2027", label: "Tous les changements du 1er janvier 2027" },
     ],
   },

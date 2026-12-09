@@ -57,8 +57,14 @@ const ressourcesLinks = [
   { label: "À propos", href: "/a-propos" },
   { label: "Méthodologie", href: "/methodologie" },
   { label: "Newsletter", href: "/newsletter" },
-  { label: "Veille paie", href: "/veille-paie" },
   { label: "Contact", href: "/contact" },
+];
+
+const servicesLinks = [
+  { label: "Contrôle de fiche de paie", href: "/services/controle-fiche-de-paie" },
+  { label: "Veille paie", href: "/services/veille-paie" },
+  { label: "Relevé de carrière", href: "/services/verification-releve-de-carriere" },
+  { label: "Tous les services", href: "/services" },
 ];
 
 const legalLinks = [
@@ -120,7 +126,10 @@ export default function Footer() {
           <FooterColumn title="Simulateurs" links={simulateursLinks} />
           <FooterColumn title="Comparateurs" links={comparateursLinks} />
           <FooterColumn title="Guides" links={guidesLinks} />
-          <FooterColumn title="Ressources" links={ressourcesLinks} />
+          <div className="space-y-10">
+            <FooterColumn title="Services" links={servicesLinks} />
+            <FooterColumn title="Ressources" links={ressourcesLinks} />
+          </div>
           <FooterColumn title="Légal" links={legalLinks} />
         </div>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
+import ServiceBouton from "@/components/services/ServiceBouton";
 import { IconBadge, CalculatorIcon, PercentIcon, InfoIcon, ScaleIcon } from "@/components/icons";
 
 // Prélèvements sociaux sur les pensions de retraite — taux 2026.
@@ -230,6 +231,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <ServiceBouton service="verification-releve-de-carriere" question="Pas encore à la retraite ?" texte="Repère gratuitement les périodes à contrôler, puis fais vérifier ton relevé année par année." />
     </GuideShell>
   );
 }

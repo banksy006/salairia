@@ -76,7 +76,7 @@ export default function PolitiqueConfidentialitePage() {
 
           <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-primary">
             <CalendarIcon className="w-3.5 h-3.5" />
-            Mis à jour novembre 2026
+            Mis à jour décembre 2026
           </span>
 
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
@@ -202,12 +202,41 @@ export default function PolitiqueConfidentialitePage() {
                 ces données à <MailLink />.
               </p>
 
+              <h3 id="services" className="scroll-mt-24 pt-2 text-lg font-semibold text-foreground">
+                4. Demandes de service
+              </h3>
+              <p>
+                Si vous demandez l&apos;un de nos services (contrôle de fiche de
+                paie, veille paie, vérification du relevé de carrière), nous
+                recevons votre adresse email, vos réponses au questionnaire et,
+                le cas échéant, le document que vous nous transmettez ensuite
+                par email (fiche de paie, relevé de carrière). Base légale :
+                les mesures précontractuelles prises à votre demande, puis
+                l&apos;exécution du service.
+              </p>
+              <p>
+                Ces données servent uniquement à traiter votre demande. Elles
+                ne sont enregistrées dans aucune base : la demande nous parvient
+                par email, via Resend, qui agit comme sous-traitant. Elles sont
+                supprimées une fois le service rendu, ou sous 30 jours si la
+                demande n&apos;aboutit pas ; pour la veille paie, elles sont
+                conservées pendant la durée de l&apos;abonnement. Votre adresse
+                n&apos;est inscrite à aucune liste de diffusion.
+              </p>
+              <p>
+                Nous vous demandons de masquer votre numéro de Sécurité sociale
+                avant tout envoi de document : il n&apos;est pas nécessaire à la
+                vérification. Vous pouvez demander la suppression immédiate de
+                votre demande à <MailLink />.
+              </p>
+
               <h3 className="pt-2 text-lg font-semibold text-foreground">
-                4. Données NON collectées
+                5. Données NON collectées
               </h3>
               <ul className="ml-6 list-disc space-y-1">
                 <li>
-                  Aucun nom, prénom, adresse postale, numéro de téléphone
+                  En dehors des demandes de service ci-dessus : aucun nom,
+                  prénom, adresse postale, numéro de téléphone
                 </li>
                 <li>Aucune donnée bancaire ni de paiement</li>
                 <li>
@@ -334,10 +363,11 @@ export default function PolitiqueConfidentialitePage() {
                   Données analytics hébergées en Europe (Plausible, Allemagne)
                 </li>
                 <li>
-                  La seule donnée personnelle stockée est l&apos;adresse email
-                  des abonnés à la newsletter, dans une base fermée accessible
-                  uniquement par nos fonctions d&apos;inscription, de
-                  confirmation et de désinscription
+                  La seule donnée personnelle stockée en base est l&apos;adresse
+                  email des abonnés à la newsletter, dans une base fermée
+                  accessible uniquement par nos fonctions d&apos;inscription, de
+                  confirmation et de désinscription ; les demandes de service
+                  ne transitent que par notre messagerie
                 </li>
               </ul>
             </Section>

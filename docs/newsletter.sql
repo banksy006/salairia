@@ -3,7 +3,7 @@
 create table if not exists public.abonnes (
   id uuid primary key default gen_random_uuid(),
   email text not null unique,
-  categorie text not null check (categorie in ('smic','pass','bareme','retraite','general','paie')),
+  categorie text not null check (categorie in ('smic','pass','bareme','retraite','general')),
   page text,
   cree_le timestamptz not null default now(),
   confirme_le timestamptz,
@@ -68,8 +68,3 @@ revoke all on function public.newsletter_desinscrire(text) from public;
 grant execute on function public.newsletter_inscrire(text, text, text) to anon;
 grant execute on function public.newsletter_confirmer(text) to anon;
 grant execute on function public.newsletter_desinscrire(text) to anon;
-
--- 7 décembre 2026 : liste d'attente « veille paie ». Sur une base existante :
--- alter table public.abonnes drop constraint abonnes_categorie_check;
--- alter table public.abonnes add constraint abonnes_categorie_check
---   check (categorie in ('smic','pass','bareme','retraite','general','paie'));

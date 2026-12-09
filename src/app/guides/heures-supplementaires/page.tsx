@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
+import ServiceBouton from "@/components/services/ServiceBouton";
 import { IconBadge, PercentIcon, CalculatorIcon, InfoIcon, ScaleIcon } from "@/components/icons";
 
 // Exemple fil rouge, dérivé des constantes du simulateur brut/net.
@@ -227,6 +228,8 @@ export default function Page() {
           </ul>
         </div>
       </section>
+
+      <ServiceBouton service="controle-fiche-de-paie" question="Un doute sur tes heures supplémentaires ?" texte="Fais le pré-contrôle gratuit en une minute, puis le contrôle complet selon ta convention." />
     </GuideShell>
   );
 }

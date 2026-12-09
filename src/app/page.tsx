@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import Temoignages from "@/components/Temoignages";
 import ActualitesTeaser from "@/components/ActualitesTeaser";
+import { SERVICES_LISTE } from "@/lib/services";
 import {
   IconBadge,
   CalendarIcon,
@@ -17,6 +18,7 @@ import {
   TargetIcon,
   BarChartIcon,
   MessageCircleIcon,
+  FileTextIcon,
 } from "@/components/icons";
 
 export const metadata: Metadata = {
@@ -406,6 +408,36 @@ export default function HomePage() {
               </li>
             );
           })}
+        </ul>
+      </section>
+
+      {/* Services */}
+      <section className="mx-auto w-full max-w-6xl px-6 py-16">
+        <div className="max-w-2xl">
+          <h2 className="flex items-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <IconBadge><FileTextIcon className="w-4 h-4" /></IconBadge>
+            Quand un simulateur ne suffit plus
+          </h2>
+          <p className="mt-3 text-lg text-muted-foreground">
+            Une personne reprend votre document et refait les calculs à partir
+            des textes officiels, à un prix affiché d&apos;avance.
+          </p>
+        </div>
+        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          {SERVICES_LISTE.map((s) => (
+            <li key={s.slug}>
+              <Link
+                href={`/services/${s.slug}`}
+                className="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-md transition hover:border-primary hover:shadow-lg"
+              >
+                <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{s.cible}</span>
+                <span className="mt-2 text-lg font-bold text-foreground group-hover:text-primary">{s.court}</span>
+                <span className="mt-3 text-2xl font-bold tabular-nums text-primary">{s.prix}</span>
+                <span className="text-sm text-muted-foreground">{s.prixMention}</span>
+                <span className="mt-4 text-sm font-semibold text-primary">Voir le détail&nbsp;<span aria-hidden>→</span></span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 

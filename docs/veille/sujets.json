@@ -15,7 +15,10 @@
         "/guides/ce-qui-change-1er-janvier-2027",
         "src/lib/smic-annonce.ts",
         "src/lib/calculators/salaire-brut-net.ts",
-        "/guides/pension-de-reversion-2027"
+        "/guides/pension-de-reversion-2027",
+        "/services/controle-fiche-de-paie",
+        "/services/veille-paie",
+        "src/lib/calculators/releve-carriere.ts"
       ]
     },
     {
@@ -68,7 +71,9 @@
         "/guides/calendrier-paiement-retraite-2027",
         "/guides/aspa-2027",
         "/guides/retraite-brut-net",
-        "/guides/pension-de-reversion-2027"
+        "/guides/pension-de-reversion-2027",
+        "/services/verification-releve-de-carriere",
+        "src/lib/calculators/releve-carriere.ts"
       ]
     },
     {

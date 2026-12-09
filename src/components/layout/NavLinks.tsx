@@ -7,6 +7,7 @@ const links = [
   { label: "Simulateurs", href: "/simulateurs" },
   { label: "Comparateurs", href: "/comparateurs" },
   { label: "Guides", href: "/guides" },
+  { label: "Services", href: "/services" },
   { label: "Actualités", href: "/actualites" },
 ];
 
@@ -16,7 +17,7 @@ export default function NavLinks() {
   return (
     <nav
       aria-label="Navigation principale"
-      // flex-wrap plutôt qu'overflow-x : avec 4 rubriques la barre déborde sous
+      // flex-wrap plutôt qu'overflow-x : avec 5 rubriques la barre déborde sous
       // 400 px, et un scroll horizontal masquerait la dernière sans le signaler.
       className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 sm:gap-x-2"
     >
