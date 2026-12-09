@@ -109,7 +109,7 @@ export default function Page() {
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">→</span>
               <span>
-                <strong>Le chemin dividendes</strong> : le bénéfice paie
+                <strong>Le chemin dividendes</strong>{" "}: le bénéfice paie
                 d&apos;abord l&apos;impôt sur les sociétés
                 ({Math.round(SASU_EURL_2026.IS_TAUX_REDUIT * 100)} % jusqu&apos;à{" "}
                 {EUR.format(SASU_EURL_2026.IS_SEUIL_REDUIT)}, {Math.round(SASU_EURL_2026.IS_TAUX_NORMAL * 100)} %
@@ -128,8 +128,8 @@ export default function Page() {
           Trois scénarios calculés
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Cas type calculé par notre simulateur : {EUR.format(CA)} de chiffre
-          d&apos;affaires, {EUR.format(CHARGES)} de charges d&apos;exploitation,
+          Cas type calculé par notre simulateur : {EUR.format(CA)}{" "}de chiffre
+          d&apos;affaires, {EUR.format(CHARGES)}{" "}de charges d&apos;exploitation,
           soit {EUR.format(CA - CHARGES)} de résultat à répartir. Montants avant
           impôt sur le revenu personnel (hors flat tax, déjà déduite des
           dividendes nets).
@@ -163,10 +163,10 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Lecture contre-intuitive : les totaux sont proches — quelques
-          milliers d&apos;euros d&apos;écart sur {EUR.format(CA - CHARGES)} de
+          milliers d&apos;euros d&apos;écart sur {EUR.format(CA - CHARGES)}{" "}de
           résultat. La vraie différence n&apos;est pas dans le montant
           immédiat, elle est dans ce que chaque scénario{" "}
-          <strong>achète en droits sociaux</strong> : le scénario 100 %
+          <strong>achète en droits sociaux</strong>{" "}: le scénario 100 %
           dividendes maximise parfois la poche de l&apos;année, mais laisse le
           président sans un trimestre de retraite ni couverture maladie digne
           de ce nom.

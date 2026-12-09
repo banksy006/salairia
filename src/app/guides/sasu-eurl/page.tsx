@@ -180,14 +180,14 @@ export default function GuideSasuEurlPage() {
               <div className="mt-4 space-y-4 text-base leading-relaxed text-foreground/80">
                 <p>
                   La <strong>SASU</strong> (Société par Actions Simplifiée Unipersonnelle) est
-                  la forme unipersonnelle de la SAS. Le dirigeant est appelé <strong>président</strong> et
+                  la forme unipersonnelle de la SAS. Le dirigeant est appelé <strong>président</strong>{" "}et
                   relève du régime général de la sécurité sociale en tant qu&apos;assimilé-salarié.
                   C&apos;est la structure préférée des startups et des freelances à forte valeur ajoutée.
                 </p>
                 <p>
                   L&apos;<strong>EURL</strong> (Entreprise Unipersonnelle à Responsabilité Limitée)
                   est la forme unipersonnelle de la SARL. Le dirigeant est appelé <strong>gérant
-                  majoritaire</strong> et relève du régime des travailleurs non salariés (TNS).
+                  majoritaire</strong>{" "}et relève du régime des travailleurs non salariés (TNS).
                   C&apos;est une structure historique, appréciée pour ses charges sociales plus faibles.
                 </p>
                 <p>
@@ -277,7 +277,7 @@ export default function GuideSasuEurlPage() {
               </h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-foreground/80">
                 <p>
-                  C&apos;est <strong>la différence la plus importante</strong> entre SASU et EURL.
+                  C&apos;est <strong>la différence la plus importante</strong>{" "}entre SASU et EURL.
                   Le président de SASU, assimilé-salarié, supporte des charges sociales d&apos;environ
                   62 % du salaire brut (42 % de cotisations patronales + 22 % de cotisations
                   salariales). Le gérant d&apos;EURL, en TNS, paie environ 45 % de cotisations
@@ -326,7 +326,7 @@ export default function GuideSasuEurlPage() {
                   Pour vous verser <strong>40 000 € net par an</strong>, votre société devra débourser
                   environ <strong className="text-primary">72 800 € en SASU</strong> (salaire brut
                   + charges patronales) contre <strong className="text-accent">58 000 € en EURL</strong> (rémunération
-                  + cotisations TNS). Soit un écart de <strong>14 800 €/an</strong> en faveur de
+                  + cotisations TNS). Soit un écart de <strong>14 800 €/an</strong>{" "}en faveur de
                   l&apos;EURL — à condition d&apos;accepter une protection sociale moindre.
                 </p>
               </div>
@@ -381,7 +381,7 @@ export default function GuideSasuEurlPage() {
                   en bénéficient.
                 </p>
                 <p>
-                  <strong>IS ou IR ?</strong> Les deux structures peuvent opter pour l&apos;impôt
+                  <strong>IS ou IR ?</strong>{" "}Les deux structures peuvent opter pour l&apos;impôt
                   sur le revenu (IR) pendant leurs 5 premières années d&apos;existence.
                   L&apos;option IR est intéressante si votre tranche marginale d&apos;imposition
                   est inférieure à 25 %, ou si vous souhaitez imputer les déficits de
@@ -411,7 +411,7 @@ export default function GuideSasuEurlPage() {
                 <div className="rounded-xl border-2 border-primary bg-white p-6 shadow-sm">
                   <p className="text-lg font-bold text-primary">SASU</p>
                   <p className="mt-2 text-sm leading-relaxed text-foreground/80">
-                    Les dividendes sont soumis uniquement à la <strong>flat tax de 30 %</strong> (12,8 %
+                    Les dividendes sont soumis uniquement à la <strong>flat tax de 30 %</strong>{" "}(12,8 %
                     d&apos;impôt sur le revenu + 17,2 % de prélèvements sociaux). <strong>Aucune
                     charge sociale supplémentaire</strong>, quel que soit le montant distribué.
                   </p>
@@ -504,7 +504,7 @@ export default function GuideSasuEurlPage() {
 
               <div className="mt-6 rounded-xl border-l-4 border-primary bg-primary/5 p-5">
                 <p className="text-sm text-primary">
-                  <strong>Ni SASU ni EURL ne donnent droit au chômage.</strong> Pour bénéficier de
+                  <strong>Ni SASU ni EURL ne donnent droit au chômage.</strong>{" "}Pour bénéficier de
                   l&apos;ARE, il faut se tourner vers le{" "}
                   <Link href="/comparateurs/portage-salarial" className="font-semibold underline hover:no-underline">
                     portage salarial
@@ -582,7 +582,7 @@ export default function GuideSasuEurlPage() {
 
               <div className="mt-6 rounded-xl border-l-4 border-primary bg-primary/5 p-5">
                 <p className="text-sm text-primary">
-                  <strong>Point clé :</strong> la SASU favorise une stratégie axée dividendes
+                  <strong>Point clé :</strong>{" "}la SASU favorise une stratégie axée dividendes
                   (flat tax sans charges sociales), tandis que l&apos;EURL favorise une stratégie
                   axée salaire (charges TNS plus faibles que le régime général). Choisissez
                   votre structure en fonction de votre stratégie de rémunération cible.

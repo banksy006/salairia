@@ -99,7 +99,7 @@ export default function Page() {
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Ces trois montants coexistent sur votre bulletin sans qu&apos;aucun ne
           se déduise simplement des autres. Le plus déroutant est le net
-          imposable : il est <strong>supérieur</strong> à ce que vous touchez,
+          imposable : il est <strong>supérieur</strong>{" "}à ce que vous touchez,
           ce qui donne l&apos;impression de déclarer de l&apos;argent jamais
           perçu. C&apos;est exact — et parfaitement légal.
         </p>
@@ -117,7 +117,7 @@ export default function Page() {
             l&apos;impôt : <strong>6,80 points sont déductibles</strong> du
             revenu imposable, tandis que <strong>2,40 points de CSG et 0,50
             point de CRDS ne le sont pas</strong>. Ces derniers sont retirés de
-            votre paie <em>et</em> réintégrés dans l&apos;assiette de
+            votre paie <em>et</em>{" "}réintégrés dans l&apos;assiette de
             l&apos;impôt.
           </p>
           <div className="mt-6 overflow-x-auto rounded-2xl border border-border">
@@ -144,7 +144,7 @@ export default function Page() {
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Sur {EUR.format(BRUT)} bruts, l&apos;écart atteint{" "}
             <strong>{EUR2.format(NON_DEDUCTIBLE)} par mois</strong>, soit
-            environ {EUR.format(NON_DEDUCTIBLE * 12)} sur l&apos;année. Vous
+            environ {EUR.format(NON_DEDUCTIBLE * 12)}{" "}sur l&apos;année. Vous
             déclarez donc chaque année un peu plus que ce que votre compte
             bancaire a vu passer. Le détail de chaque cotisation est expliqué
             dans notre{" "}

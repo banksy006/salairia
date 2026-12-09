@@ -84,7 +84,7 @@ export default function Page() {
         </div>
         <div className="mt-6 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
-            L&apos;obligation porte sur le <strong>socle obligatoire</strong> du
+            L&apos;obligation porte sur le <strong>socle obligatoire</strong>{" "}du
             contrat, c&apos;est-à-dire la couverture du seul salarié. Étendre
             la protection au conjoint et aux enfants, ou souscrire des options
             renforcées, reste à votre charge — sauf si votre convention
@@ -188,8 +188,8 @@ export default function Page() {
             déductible</strong> du revenu imposable, dans les limites prévues
             pour les contrats collectifs obligatoires. Le solde reste largement
             positif : une part patronale de {EUR.format(40)} par mois vous
-            coûte au maximum {EUR.format(40 * 12 * 0.3)} d&apos;impôt par an
-            pour {EUR.format(40 * 12)} de couverture financée. L&apos;avantage
+            coûte au maximum {EUR.format(40 * 12 * 0.3)}{" "}d&apos;impôt par an
+            pour {EUR.format(40 * 12)}{" "}de couverture financée. L&apos;avantage
             demeure — il est simplement moins net qu&apos;il n&apos;y paraît.
           </p>
         </div>

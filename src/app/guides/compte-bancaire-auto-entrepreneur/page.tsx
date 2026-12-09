@@ -116,7 +116,7 @@ export default function Page() {
             ainsi : l&apos;ouverture d&apos;un compte bancaire professionnel
             n&apos;est pas obligatoire en micro-entreprise, mais il est
             obligatoire d&apos;avoir <strong>un compte dédié à l&apos;activité
-            professionnelle</strong> si le chiffre d&apos;affaires annuel
+            professionnelle</strong>{" "}si le chiffre d&apos;affaires annuel
             dépasse {EUR.format(SEUIL_CA)}{" "}durant deux années consécutives.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">

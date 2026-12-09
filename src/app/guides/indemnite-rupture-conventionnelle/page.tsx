@@ -314,7 +314,7 @@ export default function Page() {
             La rupture conventionnelle ouvre droit à l&apos;ARE dans les mêmes
             conditions qu&apos;un licenciement. Mais le premier versement
             n&apos;est pas immédiat : au délai d&apos;attente de 7 jours
-            s&apos;ajoute un <strong>différé spécifique</strong> si vous avez
+            s&apos;ajoute un <strong>différé spécifique</strong>{" "}si vous avez
             négocié au-delà du minimum légal — environ un jour de carence par
             tranche de 107,9 € d&apos;indemnité supra-légale, plafonné à 150
             jours. Dix mille euros de supra-légal ≈ trois mois sans allocation.

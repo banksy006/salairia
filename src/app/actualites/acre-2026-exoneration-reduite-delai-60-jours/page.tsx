@@ -73,16 +73,16 @@ export default function ArticleAcre2026() {
         </h2>
         <p className="mt-4 text-base leading-relaxed text-foreground/80">
           L&apos;ACRE — aide aux créateurs et repreneurs d&apos;entreprise —
-          réduisait jusqu&apos;ici les cotisations de <strong>50 %</strong> en
+          réduisait jusqu&apos;ici les cotisations de <strong>50 %</strong>{" "}en
           début d&apos;activité. Depuis 2026, cette réduction est ramenée à{" "}
           <strong>25 %</strong> : le micro-entrepreneur cotise à 75 % du taux de
           droit commun au lieu de 50 %.
         </p>
         <p className="mt-4 text-base leading-relaxed text-foreground/80">
-          Pour un auto-entrepreneur en BNC réalisant {EUR.format(CA_EXEMPLE)} de
+          Pour un auto-entrepreneur en BNC réalisant {EUR.format(CA_EXEMPLE)}{" "}de
           chiffre d&apos;affaires, l&apos;économie passe de{" "}
           {EUR.format(economieAncienne)} à{" "}
-          <strong>{EUR.format(economieActuelle)}</strong> sur la période
+          <strong>{EUR.format(economieActuelle)}</strong>{" "}sur la période
           d&apos;exonération.
         </p>
 
@@ -124,7 +124,7 @@ export default function ArticleAcre2026() {
         </h2>
         <p className="mt-4 text-base leading-relaxed text-foreground/80">
           On lit partout « 12 mois ». C&apos;est une approximation. La règle
-          exacte est : <strong>jusqu&apos;à la fin du 3<sup>e</sup> trimestre
+          exacte est : <strong>jusqu&apos;à la fin du 3<sup>e</sup>{" "}trimestre
           civil suivant la date d&apos;immatriculation</strong>. Selon le moment
           où l&apos;activité démarre, la durée réelle varie donc entre 9 et
           12 mois.
@@ -132,9 +132,9 @@ export default function ArticleAcre2026() {
         <p className="mt-4 text-base leading-relaxed text-foreground/80">
           Concrètement, une immatriculation en début de trimestre offre presque
           une année pleine ; une immatriculation en fin de trimestre en offre
-          nettement moins. Sur {EUR.format(CA_EXEMPLE)} de CA annuel, trois mois
+          nettement moins. Sur {EUR.format(CA_EXEMPLE)}{" "}de CA annuel, trois mois
           d&apos;exonération en moins représentent environ{" "}
-          {EUR.format(economieActuelle / 4)} d&apos;écart.
+          {EUR.format(economieActuelle / 4)}{" "}d&apos;écart.
         </p>
       </section>
 
@@ -149,7 +149,7 @@ export default function ArticleAcre2026() {
           48 060 € (article D131-6-1 du Code de la sécurité sociale).
         </p>
         <p className="mt-4 text-base leading-relaxed text-foreground/80">
-          Ce mécanisme ne s&apos;applique <strong>pas</strong> au régime
+          Ce mécanisme ne s&apos;applique <strong>pas</strong>{" "}au régime
           micro-social. Le micro-entrepreneur conserve un taux réduit forfaitaire
           quel que soit son chiffre d&apos;affaires, tant qu&apos;il reste dans
           les plafonds du régime.

@@ -107,7 +107,7 @@ export default function Page() {
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           La seule comparaison honnête part de ce que l&apos;entreprise dépense.
           Un client qui paie {TJM} € par jour sur {JOURS} jours consacre{" "}
-          {EUR.format(budgetMensuel)} par mois à votre prestation — c&apos;est
+          {EUR.format(budgetMensuel)}{" "}par mois à votre prestation — c&apos;est
           aussi, à peu de chose près, le <strong>coût employeur</strong>{" "}
           qu&apos;il supporterait en vous embauchant. Voici où va cet argent
           dans chaque branche, calculé par nos simulateurs :
@@ -180,7 +180,7 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Certaines entreprises utilisent le portage pour occuper un{" "}
-            <strong>poste permanent</strong> sans embaucher : horaires imposés,
+            <strong>poste permanent</strong>{" "}sans embaucher : horaires imposés,
             manager direct, matériel fourni, présence obligatoire, mission
             reconduite indéfiniment. Ce montage est fragile — devant les
             prud&apos;hommes, un faisceau d&apos;indices de subordination peut
@@ -219,7 +219,7 @@ export default function Page() {
             <p className="mt-2 text-base leading-relaxed text-foreground/80">
               vous facturez au-dessus de 300 € par jour, vous avez — ou pouvez
               construire — un flux de missions, et l&apos;autonomie a de la
-              valeur pour vous. L&apos;écart de {EUR.format(ecart)} par mois
+              valeur pour vous. L&apos;écart de {EUR.format(ecart)}{" "}par mois
               s&apos;achète alors une liberté que vous utilisez réellement.
             </p>
           </div>

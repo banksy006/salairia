@@ -183,7 +183,7 @@ export default function Page() {
             rémunération brute pendant les 30 premiers jours, puis deux tiers
             pendant les 30 suivants, avec des durées qui s&apos;allongent avec
             l&apos;ancienneté. Ce maintien est calculé{" "}
-            <em>indemnités journalières déduites</em> : l&apos;employeur ne
+            <em>indemnités journalières déduites</em>{" "}: l&apos;employeur ne
             verse que la différence.
           </p>
           <ul className="mt-5 space-y-3 text-base text-foreground/80">

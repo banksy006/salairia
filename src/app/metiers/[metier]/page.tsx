@@ -249,7 +249,7 @@ export default async function Page({
                 Repère complémentaire pour les cadres : selon le baromètre APEC
                 2025 (enquête de juin 2025 auprès de 26 000 cadres du privé), la
                 rémunération médiane des cadres s&apos;établit à{" "}
-                {ANCRAGE_APEC.medianeCadresKEur} k€ bruts annuels, et 80 %
+                {ANCRAGE_APEC.medianeCadresKEur}{" "}k€ bruts annuels, et 80 %
                 d&apos;entre eux se situent entre{" "}
                 {ANCRAGE_APEC.fourchette80PctKEur[0]} et{" "}
                 {ANCRAGE_APEC.fourchette80PctKEur[1]} k€. Pour votre situation
@@ -269,7 +269,7 @@ export default async function Page({
             </h2>
             <div className="mt-4 rounded-2xl border border-primary/10 bg-gradient-to-br from-primary/5 to-accent/5 p-8 shadow-lg">
               <p className="text-base leading-relaxed text-foreground/80">
-                Question que se pose tout {m.label.toLowerCase()} en réflexion :
+                Question que se pose tout {m.label.toLowerCase()}{" "}en réflexion :
                 combien faut-il facturer en indépendant pour ne rien perdre ?
                 Nous l&apos;avons calculé par bissection, pour chaque niveau, en
                 portage salarial sur 18 jours facturés par mois :
@@ -330,10 +330,10 @@ export default async function Page({
             </h2>
             <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
               <p className="text-base leading-relaxed text-foreground/80">
-                Un poste de {m.label.toLowerCase()} confirmé coûte à
+                Un poste de {m.label.toLowerCase()}{" "}confirmé coûte à
                 l&apos;employeur environ{" "}
                 <strong>{EUR.format(coutEmployeurAnnuel(confirmeIdf))} par an</strong>,
-                charges patronales comprises, pour {KEUR(confirmeIdf)} de brut.
+                charges patronales comprises, pour {KEUR(confirmeIdf)}{" "}de brut.
                 Connaître ce chiffre change la conversation : vous ne demandez
                 pas « plus », vous discutez d&apos;une enveloppe dont vous
                 connaissez la taille.
@@ -413,7 +413,7 @@ export default async function Page({
               <p className="mt-6 text-xs italic text-muted-foreground">
                 Les fourchettes de brut sont des estimations de marché
                 recoupées, ancrées sur le baromètre APEC 2025 (médiane cadres{" "}
-                {ANCRAGE_APEC.medianeCadresKEur} k€) — ce ne sont pas des
+                {ANCRAGE_APEC.medianeCadresKEur}{" "}k€) — ce ne sont pas des
                 grilles APEC par métier, l&apos;APEC ne les publiant pas sous
                 une forme exploitable. Utilisez-les comme ordre de grandeur
                 avant une négociation, pas comme référentiel opposable à un

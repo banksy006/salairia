@@ -302,10 +302,10 @@ export default async function Page({
             ) : (
               <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
                 <p className="text-base leading-relaxed text-foreground/80">
-                  {s.nom} ne facture pas un pourcentage du chiffre d&apos;affaires
+                  {s.nom}{" "}ne facture pas un pourcentage du chiffre d&apos;affaires
                   mais un <strong>abonnement fixe de {abonnementMensuel} € HT
                   par mois</strong>. La logique s&apos;inverse : sur notre cas
-                  type de {EUR.format(CA_MENSUEL)} facturés, cela représente
+                  type de {EUR.format(CA_MENSUEL)}{" "}facturés, cela représente
                   l&apos;équivalent de{" "}
                   <strong>{PCT1(tauxEquivalent ?? 0)} % de commission</strong>,
                   très en dessous du marché — mais sur un CA de 3 000 € mensuels,
@@ -382,7 +382,7 @@ export default async function Page({
             <div className="mt-4 rounded-r-lg border-l-4 border-primary bg-muted p-4">
               <p className="text-sm leading-relaxed text-foreground/80">
                 <strong className="text-foreground">Sur la note de {s.avisNote}/5 :</strong>{" "}
-                elle est reprise de {s.avisPlateforme} ({s.avisNombre} avis), à
+                elle est reprise de {s.avisPlateforme} ({s.avisNombre}{" "}avis), à
                 la date de notre vérification. Salairia ne collecte ni ne publie
                 d&apos;avis clients — nous rapportons ceux des plateformes
                 tierces en les attribuant, sans les agréger en note maison.
@@ -489,7 +489,7 @@ export default async function Page({
               </ul>
               <p className="mt-6 text-xs italic text-muted-foreground">
                 Frais et informations relevés le{" "}
-                {new Date(s.dateVerification).toLocaleDateString("fr-FR")} sur le
+                {new Date(s.dateVerification).toLocaleDateString("fr-FR")}{" "}sur le
                 site de la société et les plateformes d&apos;avis citées. Les
                 grilles tarifaires évoluent sans préavis : vérifiez-les avant de
                 signer. Les nets sont calculés par notre simulateur avec des

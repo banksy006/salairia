@@ -77,10 +77,10 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             La prime d&apos;activité s&apos;adresse à{" "}
-            <strong>tous les travailleurs</strong> de 18 ans et plus aux
+            <strong>tous les travailleurs</strong>{" "}de 18 ans et plus aux
             revenus modestes : salariés du privé et du public, indépendants,
             micro-entrepreneurs, exploitants agricoles. Les critères
-            s&apos;apprécient au niveau du <strong>foyer</strong> — un
+            s&apos;apprécient au niveau du <strong>foyer</strong>{" "}— un
             célibataire au SMIC y a presque toujours droit, un couple avec
             deux salaires moyens rarement, mais la présence d&apos;enfants ou
             d&apos;un seul revenu déplace fortement les seuils.
@@ -163,7 +163,7 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           À noter : contrairement au SMIC ou au PASS, <strong>rien ne change
-          au 1er janvier</strong> pour la prime d&apos;activité — son
+          au 1er janvier</strong>{" "}pour la prime d&apos;activité — son
           rendez-vous annuel est en avril. Notre{" "}
           <Link href="/guides/ce-qui-change-1er-janvier-2027" className="text-primary underline-offset-4 hover:underline">
             récapitulatif du 1er janvier 2027

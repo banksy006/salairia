@@ -187,7 +187,7 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Les seuils s&apos;entendent <strong>par part de quotient
-          familial</strong> : le revenu imposable du foyer est divisé par le
+          familial</strong>{" "}: le revenu imposable du foyer est divisé par le
           nombre de parts avant d&apos;être confronté au barème, puis
           l&apos;impôt par part est remultiplié, avec un plafonnement de
           l&apos;avantage par demi-part — {EUR.format(DEMI_PART_2027)} dans le
@@ -219,7 +219,7 @@ export default function Page() {
           Quatre célibataires (1 part), dont le revenu imposable progresse en
           2026 exactement comme l&apos;inflation prévue (+2,1 %). Impôt calculé
           avec la décote et le seuil de recouvrement de{" "}
-          {SEUIL_RECOUVREMENT} €, arrondi à l&apos;euro :
+          {SEUIL_RECOUVREMENT}{" "}€, arrondi à l&apos;euro :
         </p>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-white shadow-md">
           <table className="w-full min-w-[42rem] text-left text-sm">
@@ -253,9 +253,9 @@ export default function Page() {
           comme le revenu — c&apos;est le but. La dernière colonne montre ce
           qu&apos;aurait coûté un gel du barème, scénario régulièrement évoqué
           dans les débats budgétaires : de {EUR.format(GEL_MIN)} à{" "}
-          {EUR.format(GEL_MAX)} de plus par an pour une personne seule, et
+          {EUR.format(GEL_MAX)}{" "}de plus par an pour une personne seule, et
           l&apos;effet est le plus fort, en proportion, pour les revenus
-          modestes — {Math.round(((CAS[0].gel - CAS[0].plf) / CAS[0].plf) * 100)} %
+          modestes — {Math.round(((CAS[0].gel - CAS[0].plf) / CAS[0].plf) * 100)}{" "}%
           d&apos;impôt en plus à {EUR.format(CAS[0].r)}, contre{" "}
           {Math.round(((CAS[3].gel - CAS[3].plf) / CAS[3].plf) * 100)} % à{" "}
           {EUR.format(CAS[3].r)}. Pour un couple ou une famille, notre guide sur
@@ -310,10 +310,10 @@ export default function Page() {
         </div>
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground/80">
           Côté prélèvement à la source, le texte relève aussi la grille du{" "}
-          <strong>taux neutre</strong> pour les revenus perçus à partir du 1er
+          <strong>taux neutre</strong>{" "}pour les revenus perçus à partir du 1er
           janvier 2027 : en métropole, aucun prélèvement jusqu&apos;à{" "}
           {EUR.format(SEUIL_TAUX_NEUTRE_2027 - 1)} de base mensuelle, contre{" "}
-          {EUR.format(SEUIL_TAUX_NEUTRE_2026 - 1)} aujourd&apos;hui. Seuls les
+          {EUR.format(SEUIL_TAUX_NEUTRE_2026 - 1)}{" "}aujourd&apos;hui. Seuls les
           salariés sans taux personnalisé transmis à l&apos;employeur sont
           concernés — nouvelle embauche, premier emploi. Le{" "}
           <Link href="/simulateurs/net-apres-impot" className="text-primary underline-offset-4 hover:underline">

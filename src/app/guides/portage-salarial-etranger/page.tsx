@@ -115,7 +115,7 @@ export default function Page() {
             Au sein de l&apos;Union européenne, de l&apos;Espace économique
             européen et de la Suisse, les règlements de coordination
             garantissent qu&apos;on ne cotise que dans un seul État. Le{" "}
-            <strong>certificat A1</strong> est le document qui l&apos;atteste :
+            <strong>certificat A1</strong>{" "}est le document qui l&apos;atteste :
             demandé par la société de portage à l&apos;URSSAF avant le départ,
             il prouve que vous restez affilié au régime français pendant la
             mission.
@@ -184,7 +184,7 @@ export default function Page() {
             <p className="flex gap-3 text-base leading-relaxed">
               <AlertTriangleIcon className="mt-0.5 h-5 w-5 shrink-0" />
               <span>
-                <strong>Le portage ne délivre aucun visa.</strong> Un contrat
+                <strong>Le portage ne délivre aucun visa.</strong>{" "}Un contrat
                 avec une société française n&apos;est ni un titre de séjour, ni
                 une autorisation de travail dans un pays tiers. Si vous devez
                 être physiquement présent chez le client, c&apos;est la

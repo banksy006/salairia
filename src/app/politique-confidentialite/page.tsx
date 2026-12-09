@@ -319,7 +319,7 @@ export default function PolitiqueConfidentialitePage() {
                   données inexactes
                 </li>
                 <li>
-                  <strong>Droit à l&apos;effacement</strong> (« droit à
+                  <strong>Droit à l&apos;effacement</strong>{" "}(« droit à
                   l&apos;oubli ») : demander la suppression de vos données
                 </li>
                 <li>

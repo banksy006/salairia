@@ -78,7 +78,7 @@ export default function MetiersHubPage() {
           Les fourchettes, en net — et le TJM pour gagner autant en freelance
         </p>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/80">
-          Pour chacun des {METIERS.length} métiers : la fourchette de brut
+          Pour chacun des {METIERS.length}{" "}métiers : la fourchette de brut
           annuel du junior à l&apos;expert, en Île-de-France et en province, la
           conversion en net mensuel calculée avec les cotisations cadres 2026,
           la position dans la distribution française des salaires, le coût

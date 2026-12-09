@@ -99,7 +99,7 @@ export default function Page() {
           Le net par TJM, de 300 à 800 €
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Hypothèses : {JOURS} jours facturés par mois, {FRAIS_GESTION} % de
+          Hypothèses : {JOURS} jours facturés par mois, {FRAIS_GESTION}{" "}% de
           frais de gestion — la valeur médiane du marché —, statut senior, sans
           frais professionnels. Chaque ligne sort de notre simulateur, pas
           d&apos;une règle de trois.
@@ -152,7 +152,7 @@ export default function Page() {
         </div>
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground/80">
           Deux points échappent souvent aux simulations rapides : les charges
-          patronales s&apos;appliquent <strong>après</strong> déduction des
+          patronales s&apos;appliquent <strong>après</strong>{" "}déduction des
           frais de gestion, et les charges salariales s&apos;appliquent au brut
           résultant — les pourcentages se composent, ils ne s&apos;additionnent
           pas. C&apos;est pourquoi « 8 % + 43 % + 22 % » ne donne pas 73 % de

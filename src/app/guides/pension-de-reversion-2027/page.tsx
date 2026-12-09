@@ -253,7 +253,7 @@ export default function Page() {
             <strong>{EUR2.format(REV_2026.MAJ_ENFANT_MOIS)}{" "}par mois</strong>{" "}est
             versée pour chaque enfant à charge. Enfin, une majoration de{" "}
             <strong>11,1 %</strong>{" "}est accordée à partir de{" "}
-            {REV_2026.AGE_MAJ_11} ans si l&apos;ensemble de vos retraites et
+            {REV_2026.AGE_MAJ_11}{" "}ans si l&apos;ensemble de vos retraites et
             réversions ne dépasse pas{" "}
             {EUR2.format(REV_2026.MAJ_11_PLAFOND_TRIM)}{" "}par trimestre, soit{" "}
             {EUR2.format(REV_2026.MAJ_11_PLAFOND_MOIS)}{" "}par mois.
@@ -266,7 +266,7 @@ export default function Page() {
             atteindrait {EUR2.format(maximum2027An)}{" "}par an, soit{" "}
             {EUR2.format(maximum2027An / 12)}{" "}par mois. Le minimum est
             revalorisé comme les pensions de base : si la règle légale
-            s&apos;applique, soit +{PCT(TAUX_REVALO_2027)} % selon notre
+            s&apos;applique, soit +{PCT(TAUX_REVALO_2027)}{" "}% selon notre
             calcul sur les indices de l&apos;INSEE, il passerait à{" "}
             {EUR2.format(minimum2027An)}{" "}par an, soit{" "}
             {EUR2.format(minimum2027An / 12)}{" "}par mois. Ces deux chiffres

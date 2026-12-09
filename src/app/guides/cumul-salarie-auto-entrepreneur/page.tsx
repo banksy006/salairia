@@ -94,7 +94,7 @@ export default function Page() {
             Aucun texte n&apos;interdit à un salarié — CDI, CDD, temps partiel —
             d&apos;immatriculer une micro-entreprise. Il n&apos;y a{" "}
             <strong>ni autorisation à demander, ni plafond de cumul de
-            revenus</strong> : les plafonds du régime micro (83 600 € de CA en
+            revenus</strong>{" "}: les plafonds du régime micro (83 600 € de CA en
             services et BNC) s&apos;apprécient indépendamment de votre salaire.
             L&apos;employeur n&apos;a pas non plus à être informé, sauf
             stipulation contractuelle contraire.
@@ -197,7 +197,7 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Montants avant impôt sur le revenu. Point d&apos;attention fiscal :
-          les revenus micro s&apos;ajoutent <em>au-dessus</em> de votre salaire
+          les revenus micro s&apos;ajoutent <em>au-dessus</em>{" "}de votre salaire
           dans le barème — ils sont donc taxés à votre tranche marginale. C&apos;est
           précisément le cas où le versement libératoire (2,2 % du CA en BNC)
           mérite un calcul, détaillé dans notre{" "}

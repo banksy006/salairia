@@ -126,7 +126,7 @@ export default function Page() {
           {EUR.format(PLAFOND_HORAIRE_SS)} font {EUR2.format(GRATIF_HORAIRE)}.
           Il n&apos;y a donc aucun lien avec le SMIC — un stagiaire à temps
           plein touche environ{" "}
-          {Math.round(((GRATIF_HORAIRE * 151.67) / SALAIRE_2026.SMIC_MENSUEL_BRUT) * 100)} % du
+          {Math.round(((GRATIF_HORAIRE * 151.67) / SALAIRE_2026.SMIC_MENSUEL_BRUT) * 100)}{" "}% du
           SMIC brut — ni avec l&apos;inflation directement : la gratification
           suit le plafond, qui suit lui-même le salaire moyen. Nous détaillons
           cette mécanique dans le guide du{" "}
@@ -153,7 +153,7 @@ export default function Page() {
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           La gratification est due pour les <strong>heures de présence
-          effective</strong> : elle varie donc d&apos;un mois à l&apos;autre avec
+          effective</strong>{" "}: elle varie donc d&apos;un mois à l&apos;autre avec
           le nombre de jours ouvrés, et elle est réduite au prorata en cas
           d&apos;absence non rémunérée. Sur la base de 7 heures par jour :
         </p>
@@ -187,7 +187,7 @@ export default function Page() {
           et {EUR.format(GRATIF_HORAIRE * HEURES_JOUR * 22 * 6)} au total.
         </p>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Ce montant est <strong>net</strong> : jusqu&apos;au minimum légal,
+          Ce montant est <strong>net</strong>{" "}: jusqu&apos;au minimum légal,
           aucune cotisation salariale n&apos;est prélevée, et la gratification
           n&apos;est pas soumise à la CSG. Le stagiaire perçoit donc exactement
           la somme calculée — à la différence d&apos;un{" "}
@@ -236,8 +236,8 @@ export default function Page() {
           Le plafond horaire de la Sécurité sociale est <strong>arrondi à
           l&apos;euro</strong>. Conséquence : la gratification n&apos;évolue pas
           continûment, elle saute par paliers de{" "}
-          {EUR2.format(TAUX_GRATIFICATION)} (15 % d&apos;un euro). En 2026, le
-          passage du plafond de 29 à {EUR.format(PLAFOND_HORAIRE_SS)} l&apos;a
+          {EUR2.format(TAUX_GRATIFICATION)}{" "}(15 % d&apos;un euro). En 2026, le
+          passage du plafond de 29 à {EUR.format(PLAFOND_HORAIRE_SS)}{" "}l&apos;a
           fait grimper de 4,35 à {EUR2.format(GRATIF_HORAIRE)}. En 2027, deux
           issues seulement :
         </p>
@@ -247,7 +247,7 @@ export default function Page() {
             <p className="mt-2 text-3xl font-bold tabular-nums text-primary">{EUR2.format(GRATIF_HORAIRE)}</p>
             <p className="mt-2 text-sm leading-relaxed text-foreground/80">
               Si le plafond annuel 2027 progresse de moins de {PCT1(HAUSSE_POUR_31)} %,
-              le plafond horaire reste arrondi à {EUR.format(PLAFOND_HORAIRE_SS)} et
+              le plafond horaire reste arrondi à {EUR.format(PLAFOND_HORAIRE_SS)}{" "}et
               la gratification ne bouge pas d&apos;un centime.
             </p>
           </div>
@@ -273,7 +273,7 @@ export default function Page() {
               seuil de bascule — {EUR.format(PASS_2027_ESTIME)} ÷ 1 607 heures
               = {(PASS_2027_ESTIME / HEURES_PAR_PLAFOND).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} €,
               arrondi à {EUR.format(PLAFOND_HORAIRE_ESTIME)}. Le scénario 1 est
-              donc le plus probable. Le seuil de {PCT1(HAUSSE_POUR_31)} % est une déduction arithmétique
+              donc le plus probable. Le seuil de {PCT1(HAUSSE_POUR_31)}{" "}% est une déduction arithmétique
               de la règle d&apos;arrondi, pas une prévision sur la revalorisation
               du plafond. Celle-ci suit l&apos;évolution du salaire moyen par
               tête et sera connue avec l&apos;arrêté de fin décembre 2026 —

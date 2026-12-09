@@ -133,7 +133,7 @@ export default function Page() {
           Ce calendrier est celui publié par la Caisse nationale des allocations
           familiales et relayé par service-public.gouv.fr le 27 novembre 2026.
           Les dates ne sont pas estimées : elles sont reprises telles quelles.
-          En 2027, {NB_DECALES} versements sur 13 bougent à cause d&apos;un
+          En 2027, {NB_DECALES}{" "}versements sur 13 bougent à cause d&apos;un
           week-end, et aucun à cause d&apos;un jour férié : le lundi de Pâques
           tombe le 29 mars, loin du 5 avril.
         </p>

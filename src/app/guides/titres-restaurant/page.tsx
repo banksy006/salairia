@@ -110,9 +110,9 @@ export default function Page() {
           <p className="text-base leading-relaxed text-foreground/80">
             L&apos;exonération maximale est atteinte quand la part patronale
             touche le plafond de {EUR2.format(PLAFOND_EXO)} : cela correspond
-            à un titre de <strong>{EUR2.format(TITRE_MAX_60)}</strong> si
+            à un titre de <strong>{EUR2.format(TITRE_MAX_60)}</strong>{" "}si
             l&apos;employeur finance 60 %, et de{" "}
-            <strong>{EUR2.format(TITRE_MAX_50)}</strong> s&apos;il finance
+            <strong>{EUR2.format(TITRE_MAX_50)}</strong>{" "}s&apos;il finance
             50 %. C&apos;est pourquoi tant d&apos;entreprises calent leur
             titre entre 12 et 14,50 € : en dessous, elles laissent de
             l&apos;exonération sur la table ; au-dessus, l&apos;excédent
@@ -142,7 +142,7 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border-l-4 border-amber-500 bg-amber-50 p-6 text-amber-900">
           <p className="text-base leading-relaxed">
             Depuis 2022, une dérogation permet de payer{" "}
-            <strong>tous les produits alimentaires</strong> en
+            <strong>tous les produits alimentaires</strong>{" "}en
             titres-restaurant — y compris pâtes, riz, œufs, conserves, farine,
             tout ce qui n&apos;est pas « directement consommable ». Prolongée
             en janvier 2025 <strong>jusqu&apos;au 31 décembre 2026</strong>,
@@ -155,7 +155,7 @@ export default function Page() {
           </p>
           <p className="mt-4 text-base leading-relaxed">
             Le texte qui doit l&apos;éviter a franchi la première étape : la{" "}
-            <strong>proposition de loi n° 2892</strong> a été adoptée par
+            <strong>proposition de loi n° 2892</strong>{" "}a été adoptée par
             l&apos;Assemblée nationale le 12 octobre 2026, en première lecture
             et sans voix contre. Elle prolonge la dérogation sur toute
             l&apos;année 2027 puis la pérennise à partir de 2028 — hors
@@ -164,7 +164,7 @@ export default function Page() {
             dématérialisé au 1er janvier 2028, ouvre son usage les dimanches
             et jours fériés à tous les salariés et permet de plafonner par
             décret les commissions des émetteurs. Le Sénat l&apos;a adoptée à son tour le{" "}
-            <strong>19 novembre 2026, à l&apos;unanimité</strong> (344 voix
+            <strong>19 novembre 2026, à l&apos;unanimité</strong>{" "}(344 voix
             pour, 0 contre), mais dans une version modifiée : il a retiré
             l&apos;extension aux dimanches pour tous les salariés, supprimé
             l&apos;interdiction d&apos;utiliser les titres sur les plateformes

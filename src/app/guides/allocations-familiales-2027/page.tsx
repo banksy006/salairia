@@ -124,7 +124,7 @@ export default function Page() {
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Les allocations familiales sont calculées à partir d&apos;une base
           mensuelle, la BMAF, revalorisée chaque 1er avril. Elle vaut{" "}
-          <strong>{EUR2.format(AF_2026.BMAF)}</strong> depuis le 1er avril 2026,
+          <strong>{EUR2.format(AF_2026.BMAF)}</strong>{" "}depuis le 1er avril 2026,
           après une hausse de 0,8 % — l&apos;inflation hors tabac de 2025. Chaque
           prestation en est un pourcentage : 32 % pour deux enfants, 73 % pour
           trois, puis 41 points par enfant supplémentaire. Les montants
@@ -162,12 +162,12 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Trois règles encadrent ces montants. Il faut <strong>au moins deux
-          enfants à charge</strong> de moins de 20 ans : un enfant unique
+          enfants à charge</strong>{" "}de moins de 20 ans : un enfant unique
           n&apos;ouvre aucun droit en métropole. La prestation est{" "}
           <strong>versée le 5 du mois suivant</strong>, à terme échu : la
           revalorisation d&apos;avril se voit sur le virement de mai. Et depuis
           le 1er juillet 2015, le montant est <strong>modulé selon les
-          ressources</strong> du foyer, par deux plafonds détaillés plus bas.
+          ressources</strong>{" "}du foyer, par deux plafonds détaillés plus bas.
           Les montants restent les mêmes que vous soyez salarié, indépendant,
           sans activité ou retraité : contrairement à la prime d&apos;activité,
           aucune condition d&apos;emploi n&apos;est exigée.
@@ -257,7 +257,7 @@ export default function Page() {
           Au-dessous du premier plafond, le taux plein. Entre les deux, le
           montant est divisé par deux. Au-dessus du second, par quatre : une
           famille de deux enfants à {EUR.format(120_000)} de revenus perçoit
-          encore {EUR2.format(AF_2026.MONTANTS[2] / 4)} par mois. Contrairement
+          encore {EUR2.format(AF_2026.MONTANTS[2] / 4)}{" "}par mois. Contrairement
           à la PAJE ou au complément familial, les allocations familiales
           n&apos;ont pas de plafond majoré pour les couples à deux revenus ni
           pour les parents isolés : la grille est la même pour tous. Un
@@ -277,7 +277,7 @@ export default function Page() {
             Chaque enfant qui atteint l&apos;âge de la majoration ajoute{" "}
             <strong>{EUR2.format(AF_2026.MAJORATION_AGE)}</strong> par mois au
             taux plein ({EUR2.format(AF_2026.MAJORATION_AGE / 2)} et{" "}
-            {EUR2.format(AF_2026.MAJORATION_AGE / 4)} dans les tranches
+            {EUR2.format(AF_2026.MAJORATION_AGE / 4)}{" "}dans les tranches
             supérieures). La règle a changé en 2026 : le décret du 27 février
             2026 repousse l&apos;âge de 14 à <strong>18 ans pour les enfants nés
             à partir du 1er mars 2012</strong>, c&apos;est-à-dire ceux qui
@@ -348,7 +348,7 @@ export default function Page() {
           </ol>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Pour une famille de deux enfants au taux plein, l&apos;enjeu est de
-            l&apos;ordre de {EUR.format(Math.round(AF_2026.MONTANTS[2] * 0.03 * 12))} sur
+            l&apos;ordre de {EUR.format(Math.round(AF_2026.MONTANTS[2] * 0.03 * 12))}{" "}sur
             l&apos;année si la revalorisation avait atteint 3 % ; pour trois
             enfants, environ {EUR.format(Math.round(AF_2026.MONTANTS[3] * 0.03 * 12))}.
             Cette page sera mise à jour à chaque étape : vote du Sénat, nouvelle

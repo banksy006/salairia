@@ -146,7 +146,7 @@ export default function Page() {
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">1.</span>
               <span>
-                <strong>Vérifier si vous êtes concerné</strong> : facturez-vous
+                <strong>Vérifier si vous êtes concerné</strong>{" "}: facturez-vous
                 des clients professionnels établis en France ? Si oui, vous
                 l&apos;êtes — franchise de TVA ou non. Les prestations aux
                 particuliers relèvent d&apos;un régime distinct
@@ -156,7 +156,7 @@ export default function Page() {
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">2.</span>
               <span>
-                <strong>Choisir une plateforme agréée</strong> et vous y
+                <strong>Choisir une plateforme agréée</strong>{" "}et vous y
                 rattacher. Si vous utilisez déjà un outil de facturation ou un
                 cabinet comptable, la question à leur poser est simple : « êtes-vous
                 plateforme agréée, ou raccordé à l&apos;une d&apos;elles ? »
@@ -178,7 +178,7 @@ export default function Page() {
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">3.</span>
               <span>
-                <strong>Vérifier vos données d&apos;identification</strong> —
+                <strong>Vérifier vos données d&apos;identification</strong>{" "}—
                 SIREN, adresse, numéro de TVA intracommunautaire le cas échéant.
                 Les plateformes s&apos;appuient sur l&apos;annuaire officiel :
                 une donnée erronée bloque la réception.

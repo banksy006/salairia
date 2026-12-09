@@ -160,7 +160,7 @@ export default function Page() {
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Les montants ci-dessous sont des <strong>revenus nets imposables
-          annuels</strong> — la ligne « revenu imposable » de votre avis, après
+          annuels</strong>{" "}— la ligne « revenu imposable » de votre avis, après
           abattement de 10 %. Ils sont calculés par bissection, à l&apos;euro,
           en appliquant les paramètres du projet de loi de finances pour 2027 :
           barème, quotient familial, décote, puis seuil de recouvrement. Ils
@@ -226,7 +226,7 @@ export default function Page() {
             <li>Impôt dû : {EUR.format(EX_IMPOT_BRUT)} − {EUR.format(EX_DECOTE)} = <strong>{EUR.format(EX_IMPOT)}</strong> — soit un taux moyen de {((EX_IMPOT / EX_REVENU) * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %</li>
           </ul>
           <p className="mt-3 text-sm text-foreground/80">
-            Sans la décote, cet impôt serait de {EUR.format(EX_IMPOT_BRUT)} : la
+            Sans la décote, cet impôt serait de {EUR.format(EX_IMPOT_BRUT)}{" "}: la
             décote en efface plus de la moitié à ce niveau de revenu.
             C&apos;est ce qui rend la « zone d&apos;entrée » dans l&apos;impôt si
             progressive — et si mal comprise.
@@ -288,7 +288,7 @@ export default function Page() {
           <p className="flex items-start gap-3 text-sm leading-relaxed">
             <InfoIcon className="mt-0.5 h-5 w-5 flex-shrink-0" />
             <span>
-              La colonne « 2027 » applique un <strong>projet de loi</strong> :
+              La colonne « 2027 » applique un <strong>projet de loi</strong>{" "}:
               le Parlement peut modifier l&apos;indexation par amendement. Un
               gel du barème ramènerait les seuils au niveau de la colonne 2026
               — et ferait entrer dans l&apos;impôt les foyers dont le revenu a
@@ -305,11 +305,11 @@ export default function Page() {
           Traduction en salaire : jusqu&apos;à combien par mois ?
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Le seuil s&apos;applique au revenu <em>après</em> l&apos;abattement
+          Le seuil s&apos;applique au revenu <em>après</em>{" "}l&apos;abattement
           forfaitaire de 10 % pour frais professionnels. Un célibataire salarié
           pourrait donc afficher jusqu&apos;à{" "}
-          <strong>{EUR.format(S_SEUL / (1 - ABATTEMENT))}</strong> de net
-          imposable sur l&apos;année 2026 — {EUR.format(NET_SEUL_MENSUEL)} par
+          <strong>{EUR.format(S_SEUL / (1 - ABATTEMENT))}</strong>{" "}de net
+          imposable sur l&apos;année 2026 — {EUR.format(NET_SEUL_MENSUEL)}{" "}par
           mois sur douze mois — sans être imposable en 2027 ; un couple où les
           deux travaillent, jusqu&apos;à{" "}
           <strong>{EUR.format(S_COUPLE / (1 - ABATTEMENT))}</strong> à deux

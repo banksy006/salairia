@@ -181,7 +181,7 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Contrairement au SMIC (indexé sur l&apos;inflation), le plafond
-            suit <strong>l&apos;évolution du salaire moyen par tête</strong> de
+            suit <strong>l&apos;évolution du salaire moyen par tête</strong>{" "}de
             l&apos;avant-dernière année, corrigée des écarts constatés — et il
             ne peut jamais diminuer. Le circuit : la Commission des comptes de
             la Sécurité sociale documente l&apos;évolution salariale à
@@ -201,11 +201,11 @@ export default function Page() {
             octobre 2026, retient une hausse de{" "}
             <strong>{PCT1(HAUSSE_2027)} %</strong>, soit{" "}
             <strong>{EUR.format(PASS_2027_M)} par mois</strong> et{" "}
-            {EUR.format(PASS_2027_A)} par an. Cette estimation sert de base aux
+            {EUR.format(PASS_2027_A)}{" "}par an. Cette estimation sert de base aux
             prévisions de recettes du PLFSS ; l&apos;arrêté officiel reprend
             presque toujours ce chiffre, mais il peut s&apos;en écarter à la
             marge. Nos simulateurs continuent d&apos;appliquer{" "}
-            {EUR.format(PASS_M)} jusqu&apos;au 1er janvier.
+            {EUR.format(PASS_M)}{" "}jusqu&apos;au 1er janvier.
           </p>
         </div>
         <div className="mt-6">

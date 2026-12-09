@@ -69,7 +69,7 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Le prélèvement à la source calcule votre impôt{" "}
-            <strong>avant</strong> réductions et crédits : sans correctif,
+            <strong>avant</strong>{" "}réductions et crédits : sans correctif,
             vous financeriez vos crédits d&apos;impôt jusqu&apos;à l&apos;été
             suivant. D&apos;où l&apos;avance : mi-janvier, la DGFiP verse{" "}
             <strong>60 % du montant des crédits récurrents constatés sur

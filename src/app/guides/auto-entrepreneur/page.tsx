@@ -221,7 +221,7 @@ export default function GuideAutoEntrepreneurPage() {
               </h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-foreground/80">
                 <p>
-                  L&apos;auto-entrepreneur est un <strong>entrepreneur individuel</strong> qui
+                  L&apos;auto-entrepreneur est un <strong>entrepreneur individuel</strong>{" "}qui
                   bénéficie du régime fiscal et social simplifié de la micro-entreprise.
                   Créé en 2009 pour encourager l&apos;entrepreneuriat, ce statut a été
                   fusionné avec celui de micro-entrepreneur en 2016 : les deux termes
@@ -288,8 +288,8 @@ export default function GuideAutoEntrepreneurPage() {
 
               <div className="mt-8 rounded-lg border-l-4 border-primary bg-primary/5 p-5">
                 <p className="text-sm text-primary">
-                  <strong>Astuce :</strong> Pensez à demander l&apos;ACRE lors de votre déclaration si vous y
-                  êtes éligible. La demande doit être faite <strong>au moment de la création</strong> ou dans les
+                  <strong>Astuce :</strong>{" "}Pensez à demander l&apos;ACRE lors de votre déclaration si vous y
+                  êtes éligible. La demande doit être faite <strong>au moment de la création</strong>{" "}ou dans les
                   45 jours suivants. Après ce délai, c&apos;est trop tard.
                 </p>
               </div>
@@ -354,7 +354,7 @@ export default function GuideAutoEntrepreneurPage() {
                   de formation via votre OPCO.
                 </p>
                 <p>
-                  <strong>Exemple :</strong> pour un développeur freelance (BNC régime général) qui facture
+                  <strong>Exemple :</strong>{" "}pour un développeur freelance (BNC régime général) qui facture
                   5 000 €/mois, les cotisations s&apos;élèvent à 5 000 × 25,8 % = <strong>1 290 €</strong>.
                   Il conserve <strong>3 710 € avant impôt sur le revenu</strong>.
                 </p>
@@ -382,7 +382,7 @@ export default function GuideAutoEntrepreneurPage() {
                 </p>
                 <p>
                   <strong>Réforme 2026 :</strong> le taux de réduction est passé de 50 % à
-                  <strong> 25 %</strong> pour les nouvelles demandes. Concrètement, un
+                  <strong> 25 %</strong>{" "}pour les nouvelles demandes. Concrètement, un
                   prestataire BNC (régime général) paiera 19,2 % au lieu de 25,6 % la première
                   année, contre 12,8 % avec l&apos;ancien dispositif. Le bénéfice reste
                   appréciable mais il est nettement moins généreux qu&apos;avant.
@@ -449,7 +449,7 @@ export default function GuideAutoEntrepreneurPage() {
               <div className="mt-4 space-y-4 text-base leading-relaxed text-foreground/80">
                 <p>
                   Par défaut, l&apos;auto-entrepreneur bénéficie de la <strong>franchise en base
-                  de TVA</strong> : il ne facture pas de TVA à ses clients et ne la récupère
+                  de TVA</strong>{" "}: il ne facture pas de TVA à ses clients et ne la récupère
                   pas sur ses achats. C&apos;est un avantage compétitif en B2C (le prix est
                   identique au TTC d&apos;un concurrent assujetti) mais un inconvénient en B2B
                   (le client ne peut pas déduire de TVA sur vos factures).
@@ -486,7 +486,7 @@ export default function GuideAutoEntrepreneurPage() {
 
               <div className="mt-6 space-y-4 text-base leading-relaxed text-foreground/80">
                 <p>
-                  <strong>Comment ça fonctionne :</strong> si votre CA dépasse le seuil de franchise
+                  <strong>Comment ça fonctionne :</strong>{" "}si votre CA dépasse le seuil de franchise
                   mais reste sous le seuil majoré, vous bénéficiez d&apos;une tolérance pour
                   l&apos;année en cours. En revanche, si vous dépassez le seuil majoré, vous
                   devenez redevable de la TVA <strong>dès le premier jour du mois de
@@ -506,7 +506,7 @@ export default function GuideAutoEntrepreneurPage() {
 
               <div className="mt-6 rounded-lg border-l-4 border-primary bg-primary/5 p-5">
                 <p className="text-sm text-primary">
-                  <strong>Bon à savoir :</strong> vous pouvez opter volontairement pour la TVA même en dessous
+                  <strong>Bon à savoir :</strong>{" "}vous pouvez opter volontairement pour la TVA même en dessous
                   des seuils. C&apos;est intéressant si vos clients sont des entreprises (B2B) et que vous
                   avez des achats importants (matériel informatique, sous-traitance) dont vous souhaitez
                   récupérer la TVA.
@@ -553,12 +553,12 @@ export default function GuideAutoEntrepreneurPage() {
 
               <div className="mt-6 space-y-4 text-base leading-relaxed text-foreground/80">
                 <p>
-                  <strong>Dépassement sur une seule année :</strong> vous restez auto-entrepreneur
+                  <strong>Dépassement sur une seule année :</strong>{" "}vous restez auto-entrepreneur
                   l&apos;année du dépassement. Les plafonds sont proratisés si vous avez créé votre
                   activité en cours d&apos;année.
                 </p>
                 <p>
-                  <strong>Dépassement deux années consécutives :</strong> vous basculez au régime réel
+                  <strong>Dépassement deux années consécutives :</strong>{" "}vous basculez au régime réel
                   d&apos;imposition au 1er janvier de l&apos;année suivante. Vous devrez alors tenir une
                   comptabilité complète (bilan, compte de résultat), ce qui implique
                   généralement de faire appel à un expert-comptable.
@@ -624,19 +624,19 @@ export default function GuideAutoEntrepreneurPage() {
 
               <div className="mt-6 space-y-4 text-base leading-relaxed text-foreground/80">
                 <p>
-                  <strong>Condition d&apos;éligibilité :</strong> votre revenu fiscal de référence (RFR) de
+                  <strong>Condition d&apos;éligibilité :</strong>{" "}votre revenu fiscal de référence (RFR) de
                   l&apos;avant-dernière année (N-2) ne doit pas dépasser environ <strong>28 800 € par
                   part de quotient familial</strong>. Ce seuil est revalorisé chaque année.
                 </p>
                 <p>
-                  <strong>Quand c&apos;est avantageux :</strong> le versement libératoire est intéressant
+                  <strong>Quand c&apos;est avantageux :</strong>{" "}le versement libératoire est intéressant
                   si votre taux marginal d&apos;imposition est supérieur au taux du VL. Un
                   prestataire de services dans la tranche à 30 % économise 30 % − 1,7 % = 28,3
                   points sur l&apos;abattement. En revanche, si vous êtes non imposable ou dans la
                   tranche à 11 %, le VL vous fait payer plus d&apos;impôt que nécessaire.
                 </p>
                 <p>
-                  <strong>Quand c&apos;est défavorable :</strong> si votre foyer fiscal est non imposable
+                  <strong>Quand c&apos;est défavorable :</strong>{" "}si votre foyer fiscal est non imposable
                   (après abattement micro), vous payez un impôt que vous n&apos;auriez normalement
                   pas à payer. C&apos;est le cas de nombreux auto-entrepreneurs à faible CA ou
                   avec un conjoint aux revenus modestes.

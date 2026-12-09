@@ -91,7 +91,7 @@ export default function Page() {
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Le Code du travail pose quatre garde-fous : le consultant doit
             justifier d&apos;une <strong>expertise, d&apos;une qualification
-            et d&apos;une autonomie</strong> lui permettant de chercher ses
+            et d&apos;une autonomie</strong>{" "}lui permettant de chercher ses
             clients et de négocier ses conditions ; la prestation ne doit pas
             relever de l&apos;activité normale et permanente de
             l&apos;entreprise cliente ; certaines activités sont exclues

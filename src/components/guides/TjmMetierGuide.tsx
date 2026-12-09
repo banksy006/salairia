@@ -244,8 +244,8 @@ export default function TjmMetierGuide({ m }: { m: TjmMetier }) {
             ) : (
               <>
                 Lecture : le TJM médian du marché est{" "}
-                <strong>inférieur au tarif qui égale le salaire</strong> d&apos;un
-                {" "}{m.nom} confirmé. Au tarif médian, le freelancing fait perdre
+                <strong>inférieur au tarif qui égale le salaire</strong>{" "}d&apos;un
+                {" "}{m.nom}{" "}confirmé. Au tarif médian, le freelancing fait perdre
                 du net à expérience égale : il faut se placer au-dessus de la
                 grille ou avoir une autre raison que l&apos;argent.
               </>

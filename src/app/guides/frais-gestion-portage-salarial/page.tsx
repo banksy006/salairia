@@ -258,7 +258,7 @@ export default function Page() {
         </p>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Sur un an, l&apos;écart entre les deux extrêmes représente{" "}
-          <strong>{EUR.format(ecartMensuel * 12)}</strong> — l&apos;équivalent
+          <strong>{EUR.format(ecartMensuel * 12)}</strong>{" "}— l&apos;équivalent
           de plusieurs semaines de facturation. Le choix de la société n&apos;est
           pas un détail administratif.
         </p>
@@ -322,7 +322,7 @@ export default function Page() {
             dégressif selon le CA ? Que facturez-vous en dehors des frais de
             gestion — mutuelle, gestion des frais professionnels, outils ? Et
             surtout : <strong>quel est mon net exact pour ce TJM, tout
-            compris ?</strong> Une société sérieuse répond par une simulation
+            compris ?</strong>{" "}Une société sérieuse répond par une simulation
             détaillée. Comparez ensuite ce net final entre deux ou trois
             sociétés — c&apos;est le seul chiffre qui compte.
           </p>

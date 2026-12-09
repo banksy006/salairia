@@ -123,10 +123,10 @@ export default function Page() {
           <strong>{Math.round(resultats[0].are.tauxRemplacement * 100)} %</strong>.
           Dès le salaire médian, la partie fixe devient négligeable et
           c&apos;est le second mode qui prend le relais — le taux se stabilise
-          à <strong>{Math.round(ARE_2026.TAUX_ALTERNATIF * 100)} %</strong> et n&apos;en
+          à <strong>{Math.round(ARE_2026.TAUX_ALTERNATIF * 100)} %</strong>{" "}et n&apos;en
           bouge plus, pour le salaire médian comme pour le cadre à{" "}
           {EUR.format(4_500)}. Le gel de la partie fixe à{" "}
-          {EUR2.format(ARE_2026.PARTIE_FIXE_JOUR)} touche donc d&apos;abord les
+          {EUR2.format(ARE_2026.PARTIE_FIXE_JOUR)}{" "}touche donc d&apos;abord les
           allocataires les moins payés : c&apos;est sur eux seuls qu&apos;elle
           fait encore une différence.
         </p>

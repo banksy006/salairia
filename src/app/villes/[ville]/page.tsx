@@ -169,7 +169,7 @@ export default async function VillePage({ params }: { params: Promise<{ ville: s
         </p>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/80">
           {v.nom} est la {c.rang === 1 ? "ville la plus chère" : `${c.rang}e ville la plus chère`} des
-          20 que nous suivons, avec {EUR.format(c.total)} de dépenses mensuelles
+          20 que nous suivons, avec {EUR.format(c.total)}{" "}de dépenses mensuelles
           incompressibles pour une personne seule en T2. Voici le budget poste
           par poste, les deux salaires de référence qui en découlent, et la
           comparaison avec les autres grandes villes — tout est calculé, rien

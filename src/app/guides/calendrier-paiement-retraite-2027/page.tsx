@@ -182,7 +182,7 @@ export default function Page() {
           {NB_DECALAGES_BASE} fois (le 9 tombe un dimanche en mai, un samedi
           en octobre, et un dimanche en janvier 2028 pour la pension de
           décembre), et la complémentaire reportée{" "}
-          {NB_DECALAGES_AGIRC} fois — dont le 1er janvier, férié un vendredi,
+          {NB_DECALAGES_AGIRC}{" "}fois — dont le 1er janvier, férié un vendredi,
           qui repousse le premier virement de l&apos;année au{" "}
           {LIGNES_2027[0].agirc}. Les dates sont calculées depuis les règles
           des caisses et la liste des fériés légaux ; les calendriers officiels
@@ -199,10 +199,10 @@ export default function Page() {
         <Tableau lignes={LIGNES_FIN_2026} />
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Deux virements à surveiller de près. Celui de l&apos;Agirc-Arrco du{" "}
-          {LIGNES_FIN_2026[1].agirc} : c&apos;est le premier au montant
+          {LIGNES_FIN_2026[1].agirc}{" "}: c&apos;est le premier au montant
           revalorisé : +1,4 % décidés par le conseil d&apos;administration du
           14 octobre, après une année 2025 sans revalorisation.
-          Et celui de l&apos;Assurance retraite du {LIGNES_2027[0].base} 2027,
+          Et celui de l&apos;Assurance retraite du {LIGNES_2027[0].base}{" "}2027,
           qui paie janvier 2027 au montant revalorisé du 1er janvier — si
           revalorisation il y a : +1,8 % selon la règle légale. Le gel
           prévu au-dessus de 1 260 € par mois a été supprimé par le Sénat le
@@ -254,7 +254,7 @@ export default function Page() {
           </div>
         </div>
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Le montant qui arrive sur le compte est le <strong>net</strong> de la
+          Le montant qui arrive sur le compte est le <strong>net</strong>{" "}de la
           pension : la CSG (à 0, 3,8, 6,6 ou 8,3 % selon le revenu fiscal de
           référence), la CRDS et la Casa sont prélevées par la caisse, ainsi que
           le prélèvement à la source de l&apos;impôt. Le passage du brut au net

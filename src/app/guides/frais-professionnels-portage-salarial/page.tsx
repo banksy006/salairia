@@ -92,7 +92,7 @@ export default function Page() {
               honoraires : déplacements sur site, hébergement en mission,
               matériel demandé par le client. Ils apparaissent sur la facture,
               vous reviennent à 100 % et ne supportent <strong>aucune
-              charge</strong> — mais ils ne créent pas de revenu : c&apos;est un
+              charge</strong>{" "}— mais ils ne créent pas de revenu : c&apos;est un
               remboursement.
             </p>
           </div>
@@ -159,10 +159,10 @@ export default function Page() {
           La lecture importante est sur la dernière ligne :{" "}
           {EUR.format(FRAIS)} de dépenses ne font baisser le net que de{" "}
           <strong>{EUR.format(perteNonRefact)}</strong>. Les{" "}
-          {EUR.format(economie)} de différence sont les cotisations que ces
+          {EUR.format(economie)}{" "}de différence sont les cotisations que ces
           frais n&apos;ont pas supportées. Autrement dit, le même ordinateur
           coûte {EUR.format(perteNonRefact)} passé en frais pro… et{" "}
-          {EUR.format(FRAIS)} payé sur votre net — sans compter qu&apos;il
+          {EUR.format(FRAIS)}{" "}payé sur votre net — sans compter qu&apos;il
           aurait fallu facturer environ le double pour générer ce net.
         </p>
       </section>
@@ -205,7 +205,7 @@ export default function Page() {
             Trois règles gouvernent les frais non refacturables : la dépense
             doit être <strong>réelle</strong> (facture à l&apos;appui),{" "}
             <strong>professionnelle</strong> (liée à l&apos;activité) et{" "}
-            <strong>raisonnable</strong> (la plupart des sociétés plafonnent
+            <strong>raisonnable</strong>{" "}(la plupart des sociétés plafonnent
             l&apos;enveloppe autour de 30 % du salaire brut). La société de
             portage contrôle, car c&apos;est elle qui porte le risque URSSAF en
             cas d&apos;abus.

@@ -89,7 +89,7 @@ export default function Page() {
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Montants bruts mensuels pour un temps plein, calculés sur le SMIC de{" "}
-          {EUR2.format(SMIC)} (1er décembre 2026). Le pourcentage dépend de
+          {EUR2.format(SMIC)}{" "}(1er décembre 2026). Le pourcentage dépend de
           l&apos;âge de l&apos;apprenti et de l&apos;année d&apos;exécution du
           contrat ; à 26 ans et plus, c&apos;est le SMIC entier — ou le minimum
           conventionnel du poste s&apos;il est supérieur.

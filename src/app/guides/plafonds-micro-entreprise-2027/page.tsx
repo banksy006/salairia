@@ -150,7 +150,7 @@ export default function Page() {
               {PCT(AE_2026.TAUX_BIC_VENTE)} vente,{" "}
               {PCT(AE_2026.TAUX_BIC_SERVICES)} services,{" "}
               {PCT(AE_2026.TAUX_BNC_REGIME_GENERAL)} BNC,{" "}
-              {PCT(AE_2026.TAUX_BNC_CIPAV)} Cipav. La hausse programmée du
+              {PCT(AE_2026.TAUX_BNC_CIPAV)}{" "}Cipav. La hausse programmée du
               taux BNC s&apos;est achevée en 2026.
             </p>
           </div>
@@ -159,7 +159,7 @@ export default function Page() {
             <p className="mt-2 text-base leading-relaxed text-foreground/80">
               Aucune mesure dans le PLF 2027. Seuils pérennisés par la loi du 3
               novembre 2025 : {EUR.format(AE_2026.FRANCHISE_TVA_SERVICES)}{" "}
-              services, {EUR.format(AE_2026.FRANCHISE_TVA_VENTE)} vente. Le
+              services, {EUR.format(AE_2026.FRANCHISE_TVA_VENTE)}{" "}vente. Le
               seuil unique à 25 000 € a été abrogé avant d&apos;avoir jamais
               été appliqué.
             </p>
@@ -219,7 +219,7 @@ export default function Page() {
           </ul>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Deuxième échéance à mettre en face : le 1er septembre 2027, les
-            micro-entreprises devront <strong>émettre</strong> leurs factures
+            micro-entreprises devront <strong>émettre</strong>{" "}leurs factures
             au format électronique, après l&apos;obligation de réception entrée
             en vigueur en septembre 2026 — notre{" "}
             <Link href="/actualites/facturation-electronique-1er-septembre-2026" className="text-primary underline-offset-4 hover:underline">
@@ -240,7 +240,7 @@ export default function Page() {
           <p className="text-base leading-relaxed text-foreground/80">
             Le 1er janvier 2026 illustre ce qu&apos;une année chargée peut
             faire au régime micro en une seule fois : hausse du taux BNC de
-            24,6 % à {PCT(AE_2026.TAUX_BNC_REGIME_GENERAL)} (un point de marge
+            24,6 % à {PCT(AE_2026.TAUX_BNC_REGIME_GENERAL)}{" "}(un point de marge
             nette en moins pour tous les freelances en prestation
             intellectuelle), relèvement triennal des plafonds, réforme de
             l&apos;ACRE (exonération divisée par deux, délai de demande de 60

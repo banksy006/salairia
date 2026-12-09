@@ -78,7 +78,7 @@ export default function Page() {
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Les dérogations existent, mais elles sont{" "}
-            <strong>limitativement énumérées</strong> et presque toutes
+            <strong>limitativement énumérées</strong>{" "}et presque toutes
             soumises à autorisation ou déclaration préalable. Le portage
             salarial n&apos;est jamais interdit en tant que tel — il est
             simplement le véhicule d&apos;une activité qui, elle, doit entrer
@@ -142,7 +142,7 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Les deux activités les plus fréquentes en portage —{" "}
-          <strong>expertise-conseil</strong> et <strong>formation</strong> —
+          <strong>expertise-conseil</strong> et <strong>formation</strong>{" "}—
           figurent sur la liste des activités accessoires autorisées. C&apos;est
           ce qui rend le montage praticable pour un agent à temps plein, à
           condition que l&apos;activité reste réellement accessoire et sans

@@ -194,7 +194,7 @@ export default function Page() {
           complémentaire passent en tranche 2. Rapporté à l&apos;inflation que
           les entreprises elles-mêmes anticipent pour 2027 —{" "}
           {PCT1(INFLATION_2027 * 100)} % —, une augmentation de{" "}
-          {PCT1(HAUSSE_MED * 100)} % laisse un gain de pouvoir d&apos;achat
+          {PCT1(HAUSSE_MED * 100)}{" "}% laisse un gain de pouvoir d&apos;achat
           d&apos;environ {PCT1((HAUSSE_MED - INFLATION_2027) * 100)} point : pour
           le cadre à 3 800 € bruts, cela représente{" "}
           {EUR.format((net(3_800 * (1 + HAUSSE_MED), "cadre") - net(3_800, "cadre")) - net(3_800, "cadre") * INFLATION_2027)}{" "}
@@ -221,7 +221,7 @@ export default function Page() {
           Qui touche quoi : la fin des augmentations générales
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Le basculement est brutal : <strong>61 %</strong> des entreprises
+          Le basculement est brutal : <strong>61 %</strong>{" "}des entreprises
           pratiquaient des augmentations générales liées à l&apos;inflation en
           2025, <strong>17 %</strong> en 2026. Dans le même temps, 97 %
           déclarent arbitrer les augmentations sur la performance individuelle,

@@ -238,19 +238,19 @@ export default function GuideSalaireBrutNetPage() {
               </h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-foreground/80">
                 <p>
-                  Le <strong>salaire brut</strong> est le montant total de votre rémunération
+                  Le <strong>salaire brut</strong>{" "}est le montant total de votre rémunération
                   avant toute déduction. C&apos;est celui qui figure sur votre contrat de travail
                   et en haut de votre fiche de paie. Il inclut votre salaire de base, les primes
                   et les heures supplémentaires.
                 </p>
                 <p>
-                  Le <strong>salaire net avant impôt</strong> (aussi appelé « net à payer avant
+                  Le <strong>salaire net avant impôt</strong>{" "}(aussi appelé « net à payer avant
                   impôt sur le revenu ») est ce qui reste après déduction des cotisations sociales
                   salariales (assurance maladie, retraite, chômage, CSG/CRDS). C&apos;est le
                   montant que vous perceviez avant la réforme du prélèvement à la source.
                 </p>
                 <p>
-                  Le <strong>salaire net après impôt</strong> (ou « net à payer ») est le montant
+                  Le <strong>salaire net après impôt</strong>{" "}(ou « net à payer ») est le montant
                   réellement viré sur votre compte bancaire chaque mois. C&apos;est le net avant
                   impôt moins le prélèvement à la source (PAS).
                 </p>
@@ -548,7 +548,7 @@ export default function GuideSalaireBrutNetPage() {
 
               <div className="mt-6 rounded-xl border-l-4 border-primary bg-primary/5 p-5">
                 <p className="text-sm text-primary">
-                  <strong>En résumé :</strong> L&apos;écart entre cadre et non-cadre est aujourd&apos;hui de l&apos;ordre
+                  <strong>En résumé :</strong>{" "}L&apos;écart entre cadre et non-cadre est aujourd&apos;hui de l&apos;ordre
                   de 0,5 à 1 point de cotisations salariales. La principale différence est la cotisation
                   APEC (obligatoire pour les cadres, 0,024 % salarié) et le minimum prévoyance. Sur un
                   salaire de 3 000 € brut, cela représente environ 30 € de différence mensuelle.
@@ -693,7 +693,7 @@ export default function GuideSalaireBrutNetPage() {
                   Ces coefficients sont des approximations valables pour un salaire inférieur au
                   plafond annuel de la Sécurité sociale (PASS ={" "}
                   {SALAIRE_2026.PASS_ANNUEL.toLocaleString("fr-FR")} € brut annuel en 2026, soit{" "}
-                  {SALAIRE_2026.PASS_MENSUEL.toLocaleString("fr-FR")} € brut mensuel). Au-delà, certaines cotisations plafonnées ne s&apos;appliquent
+                  {SALAIRE_2026.PASS_MENSUEL.toLocaleString("fr-FR")}{" "}€ brut mensuel). Au-delà, certaines cotisations plafonnées ne s&apos;appliquent
                   plus sur la partie dépassant le PASS, ce qui modifie légèrement le ratio.
                 </p>
                 <p>
@@ -734,7 +734,7 @@ export default function GuideSalaireBrutNetPage() {
                 </p>
                 <ul className="ml-4 list-disc space-y-2 pl-2">
                   <li>
-                    <strong>Négociation salariale :</strong> une offre d&apos;emploi affiche un salaire net, mais
+                    <strong>Négociation salariale :</strong>{" "}une offre d&apos;emploi affiche un salaire net, mais
                     vous devez négocier en brut (standard en France).
                   </li>
                   <li>
@@ -770,7 +770,7 @@ export default function GuideSalaireBrutNetPage() {
                 </p>
                 <ul className="ml-4 list-disc space-y-2 pl-2">
                   <li>
-                    <strong>Demandez le brut annuel global</strong> (fixe + variable + primes), pas
+                    <strong>Demandez le brut annuel global</strong>{" "}(fixe + variable + primes), pas
                     seulement le fixe mensuel. Un 13e mois ou une prime d&apos;intéressement peut
                     représenter 10-15 % de rémunération supplémentaire.
                   </li>
@@ -784,7 +784,7 @@ export default function GuideSalaireBrutNetPage() {
                     après impôt pour comparer objectivement.
                   </li>
                   <li>
-                    <strong>Anticipez les évolutions :</strong> un salaire un peu plus bas dans une
+                    <strong>Anticipez les évolutions :</strong>{" "}un salaire un peu plus bas dans une
                     entreprise avec de l&apos;intéressement massif peut être plus avantageux qu&apos;un
                     fixe élevé sans variable.
                   </li>

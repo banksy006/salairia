@@ -132,7 +132,7 @@ export default function Page() {
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Les trois dernières lignes du calendrier officiel publié par France
           Travail. La colonne « virement » donne la date à laquelle France
-          Travail <strong>transmet à la banque</strong> les premiers virements,
+          Travail <strong>transmet à la banque</strong>{" "}les premiers virements,
           pour ceux qui se sont actualisés dès l&apos;ouverture.
         </p>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-white shadow-md">
@@ -176,7 +176,7 @@ export default function Page() {
         <div className="mt-4 flex gap-3 rounded-r-lg border-l-4 border-amber-500 bg-amber-50 p-4 text-sm text-amber-900">
           <AlertTriangleIcon className="mt-0.5 h-4 w-4 flex-shrink-0" />
           <p>
-            <strong>Dates estimées.</strong> France Travail n&apos;avait pas
+            <strong>Dates estimées.</strong>{" "}France Travail n&apos;avait pas
             publié son calendrier 2027 le 7 décembre 2026. Les dates
             d&apos;actualisation suivent la règle officielle (le 28, le 26 en
             février, clôture le 15). Les dates de virement appliquent une

@@ -87,7 +87,7 @@ export default function Page() {
           <p className="text-base leading-relaxed text-foreground/80">
             Née en 2019 sous le nom de « prime exceptionnelle de pouvoir
             d&apos;achat » puis pérennisée en 2022, la prime de partage de la
-            valeur est un versement <strong>facultatif</strong> de
+            valeur est un versement <strong>facultatif</strong>{" "}de
             l&apos;employeur, mis en place par accord d&apos;entreprise ou
             décision unilatérale. Elle peut bénéficier à tous les salariés ou
             être réservée à ceux dont la rémunération ne dépasse pas un
@@ -172,7 +172,7 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Dans le second cas, l&apos;échappatoire existe : affecter la prime à
-          un <strong>plan d&apos;épargne salariale</strong> (PEE, PER
+          un <strong>plan d&apos;épargne salariale</strong>{" "}(PEE, PER
           collectif) dans les 15 jours du versement l&apos;exonère
           d&apos;impôt sur le revenu — contre un blocage de 5 ans, cas de
           déblocage anticipé mis à part.
@@ -213,7 +213,7 @@ export default function Page() {
         <div className="mt-6 rounded-2xl border-l-4 border-amber-500 bg-amber-50 p-6 text-amber-900">
           <p className="text-base leading-relaxed">
             Dans les deux scénarios, l&apos;<strong>exonération d&apos;impôt
-            sur le revenu disparaît</strong> au 1er janvier 2027 pour les
+            sur le revenu disparaît</strong>{" "}au 1er janvier 2027 pour les
             primes perçues directement — seul le placement sur un plan
             d&apos;épargne salariale la préserve. Pour un salarié à 2 SMIC dans
             une TPE, une prime de 1 000 € versée en décembre 2026 arrive
@@ -228,7 +228,7 @@ export default function Page() {
           Le texte pérennise par ailleurs l&apos;exonération de cotisations
           pour toutes les entreprises, dans une limite fixée par décret —
           au plus un quinzième du plafond de la Sécurité sociale, soit environ{" "}
-          {EUR.format(PLAFOND_MAX_2027)} en 2027, doublée avec un accord
+          {EUR.format(PLAFOND_MAX_2027)}{" "}en 2027, doublée avec un accord
           d&apos;intéressement. Ces mesures sont celles d&apos;un projet de
           loi, déposé le 1er octobre 2026 : cette page sera mise à jour au vote
           définitif, comme notre{" "}

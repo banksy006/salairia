@@ -172,8 +172,8 @@ export default function Page() {
           Ces plafonds sont loin des loyers réels des grandes villes, et
           c&apos;est volontaire : l&apos;aide est calculée sur le loyer
           plafonné, jamais sur le loyer payé. Un studio à {EUR.format(900)} à Paris
-          est retenu pour {EUR2.format(EX_PARIS.loyerRetenu)} ; la hausse de
-          1,15 % n&apos;y ajoute que {EUR2.format(EX_PARIS.loyerPlafond - EX_PARIS.loyerPlafond / 1.0115)} par
+          est retenu pour {EUR2.format(EX_PARIS.loyerRetenu)}{" "}; la hausse de
+          1,15 % n&apos;y ajoute que {EUR2.format(EX_PARIS.loyerPlafond - EX_PARIS.loyerPlafond / 1.0115)}{" "}par
           mois, et la participation minimale augmente en même temps. Pour les
           locataires dont le loyer dépasse le plafond, l&apos;essentiel de
           l&apos;aide se joue donc sur les ressources, pas sur le loyer.
@@ -219,12 +219,12 @@ export default function Page() {
             forfait de charges − participation personnelle</strong>, moins la
             retenue de 5 €. La participation personnelle est la part de la
             dépense que le foyer est censé assumer seul ; elle comprend un
-            minimum ({EUR2.format(APL_2026.PARTICIPATION_MINIMALE)} ou 8,5 % de la
+            minimum ({EUR2.format(APL_2026.PARTICIPATION_MINIMALE)}{" "}ou 8,5 % de la
             dépense) et une part proportionnelle aux ressources au-delà d&apos;un
             abattement, appelé R0, qui dépend de la composition du foyer :{" "}
             {EUR.format(APL_2026.R0.seul)} pour une personne seule,{" "}
             {EUR.format(APL_2026.R0.couple)} pour un couple,{" "}
-            {EUR.format(APL_2026.R0.uneCharge)} avec une personne à charge. Ces
+            {EUR.format(APL_2026.R0.uneCharge)}{" "}avec une personne à charge. Ces
             valeurs, révisées au 1er janvier, ont été reconduites à
             l&apos;identique pour 2026 par le décret du 28 décembre 2025.
           </p>
@@ -257,7 +257,7 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Le projet de loi de finances pour 2027, déposé le 1er octobre 2026,
-            contient deux mesures. <strong>L&apos;article 74</strong> dispose
+            contient deux mesures. <strong>L&apos;article 74</strong>{" "}dispose
             que la révision annuelle des paramètres « n&apos;est pas appliquée
             en 2027 », pour les aides au logement comme pour la prime
             d&apos;activité, un décret pouvant « toutefois rétablir » cette
@@ -268,7 +268,7 @@ export default function Page() {
             même gel avait été envisagé pour 2026 et retiré par amendement.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
-            <strong>L&apos;article 78</strong> retire l&apos;APL, à compter du
+            <strong>L&apos;article 78</strong>{" "}retire l&apos;APL, à compter du
             1er septembre 2027, aux étudiants rattachés au foyer fiscal de leurs
             parents — ou bénéficiaires d&apos;une pension alimentaire déduite —
             lorsque le revenu fiscal de référence par part de ce foyer dépasse
@@ -359,7 +359,7 @@ export default function Page() {
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Le plafond de loyer d&apos;une personne seule en zone 2 est passé de{" "}
           {EUR2.format(loyerPlafond(2, false, 0) / 1.0115 / 1.0104)} en 2024 à{" "}
-          {EUR2.format(loyerPlafond(2, false, 0))} aujourd&apos;hui. Sur la même
+          {EUR2.format(loyerPlafond(2, false, 0))}{" "}aujourd&apos;hui. Sur la même
           période, l&apos;IRL a progressé du même pourcentage, par construction ;
           les loyers des nouveaux baux, eux, ne sont pas plafonnés par
           l&apos;IRL. Le gel de 2027 creuserait cet écart d&apos;une

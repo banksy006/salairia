@@ -234,7 +234,7 @@ export default function ComparateursPage() {
                 48 heures.
               </li>
               <li>
-                • <strong>Indépendance du classement</strong> — aucun accord
+                • <strong>Indépendance du classement</strong>{" "}— aucun accord
                 commercial, paiement ou partenariat ne modifie l&apos;ordre
                 d&apos;un comparatif. Les liens d&apos;affiliation sont
                 signalés explicitement quand ils existent, mais ils ne

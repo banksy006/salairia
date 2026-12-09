@@ -88,14 +88,14 @@ export default function Page() {
             L&apos;assurance chômage couvre les personnes liées par un{" "}
             <strong>contrat de travail</strong>, c&apos;est-à-dire placées dans
             un lien de subordination envers un employeur. Le président de SASU
-            exerce un <strong>mandat social</strong> : il dirige, il ne se
+            exerce un <strong>mandat social</strong>{" "}: il dirige, il ne se
             subordonne à personne. L&apos;Unédic est constante sur ce point —
             les mandataires sociaux ne relèvent pas, en principe, de
             l&apos;assurance chômage.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             La confusion vient du terme « assimilé salarié », qui ne vaut que
-            pour la <strong>Sécurité sociale</strong> : maladie, maternité,
+            pour la <strong>Sécurité sociale</strong>{" "}: maladie, maternité,
             retraite de base et complémentaire. Le bulletin de paie du président
             ressemble à celui d&apos;un salarié — mais la ligne « assurance
             chômage » n&apos;y figure pas, et aucun droit ne se constitue. On
@@ -114,7 +114,7 @@ export default function Page() {
           <div className="rounded-2xl border border-border bg-white p-6 shadow-md">
             <p className="font-semibold text-foreground">Le cumul mandat + contrat de travail</p>
             <p className="mt-2 text-base leading-relaxed text-foreground/80">
-              Un président qui exerce <em>en plus</em> des fonctions techniques
+              Un président qui exerce <em>en plus</em>{" "}des fonctions techniques
               distinctes, sous subordination réelle, peut être couvert au titre
               de ce contrat. Dans une SASU unipersonnelle, cette subordination
               est presque impossible à établir — on ne se donne pas
@@ -155,7 +155,7 @@ export default function Page() {
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">→</span>
               <span>
-                <strong>L&apos;auto-assurance</strong> : provisionner en société
+                <strong>L&apos;auto-assurance</strong>{" "}: provisionner en société
                 ou à titre personnel l&apos;équivalent de 6 à 12 mois de
                 dépenses. C&apos;est la stratégie la plus répandue chez les
                 solo-entrepreneurs — elle demande de la discipline, pas de
@@ -165,7 +165,7 @@ export default function Page() {
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">→</span>
               <span>
-                <strong>Choisir un statut qui cotise</strong> : si la sécurité
+                <strong>Choisir un statut qui cotise</strong>{" "}: si la sécurité
                 chômage est un critère décisif pour vous, le portage salarial
                 est le seul statut d&apos;indépendant qui la fournit réellement.
                 La comparaison chiffrée est ci-dessous.
@@ -184,7 +184,7 @@ export default function Page() {
           <p className="text-base leading-relaxed text-foreground/80">
             Un consultant à 500 € de TJM sur 18 jours en portage salarial
             construit, lui, de vrais droits : sur un an à ce rythme, son salaire
-            brut de {EUR.format(portage.salaireBrut * 12)} lui ouvrirait une ARE
+            brut de {EUR.format(portage.salaireBrut * 12)}{" "}lui ouvrirait une ARE
             d&apos;environ{" "}
             <strong>{EUR.format(are.allocationMensuelle)} bruts par mois</strong>{" "}
             — calculée par notre simulateur avec les paramètres Unédic 2026. Le

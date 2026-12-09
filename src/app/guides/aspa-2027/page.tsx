@@ -137,9 +137,9 @@ export default function Page() {
           Ces montants sont en vigueur depuis le 1er janvier 2026, après une
           revalorisation de 0,9 %, l&apos;inflation hors tabac constatée sur
           les douze mois arrêtés en octobre 2025. Ils ont une double nature :
-          c&apos;est à la fois le <strong>maximum</strong> que l&apos;allocation
+          c&apos;est à la fois le <strong>maximum</strong>{" "}que l&apos;allocation
           peut atteindre, pour quelqu&apos;un qui n&apos;a aucune ressource, et
-          le <strong>plafond</strong> au-delà duquel on n&apos;y a plus droit.
+          le <strong>plafond</strong>{" "}au-delà duquel on n&apos;y a plus droit.
           Entre les deux, l&apos;ASPA comble la différence. Le couple
           s&apos;entend au sens large : mariage, Pacs ou concubinage, et le
           plafond s&apos;apprécie sur les ressources des deux, même si un seul
@@ -182,7 +182,7 @@ export default function Page() {
         </h2>
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
-            Quatre conditions ouvrent le droit. <strong>L&apos;âge</strong> :
+            Quatre conditions ouvrent le droit. <strong>L&apos;âge</strong>{" "}:
             65 ans, ramenés à 62 ans en cas d&apos;inaptitude au travail,
             d&apos;incapacité permanente d&apos;au moins 50 %, ou de retraite
             anticipée pour carrière longue ou handicap. <strong>La
@@ -191,7 +191,7 @@ export default function Page() {
             un titre de séjour autorisant à travailler depuis au moins dix ans,
             sauf réfugiés et protégés subsidiaires. <strong>Les
             ressources</strong> sous le plafond. Et <strong>toutes les
-            retraites liquidées</strong> : il faut avoir demandé l&apos;ensemble
+            retraites liquidées</strong>{" "}: il faut avoir demandé l&apos;ensemble
             de ses pensions, françaises et étrangères, de base et
             complémentaires, y compris la réversion, avant de demander
             l&apos;ASPA.
@@ -242,7 +242,7 @@ export default function Page() {
             renoncent à l&apos;ASPA, souvent à tort. La règle : au décès
             du bénéficiaire, la caisse peut reprendre les sommes versées{" "}
             <strong>uniquement si l&apos;actif net de la succession dépasse{" "}
-            {EUR2.format(ASPA_2026.SEUIL_SUCCESSION)}</strong> en métropole
+            {EUR2.format(ASPA_2026.SEUIL_SUCCESSION)}</strong>{" "}en métropole
             (150 000 € dans les départements d&apos;outre-mer, à Saint-Martin et
             Saint-Barthélemy, seuil figé jusqu&apos;en 2029). L&apos;actif net
             s&apos;entend après déduction des dettes et des frais funéraires ;
@@ -254,7 +254,7 @@ export default function Page() {
             est <strong>plafonnée par année de versement</strong> :{" "}
             {EUR2.format(ASPA_2026.RECUPERABLE_PAR_AN_SEUL)}{" "}pour une personne
             seule, {EUR2.format(ASPA_2026.RECUPERABLE_PAR_AN_COUPLE)}{" "}pour un
-            couple, en 2026. Et elle peut être <strong>reportée</strong> au décès
+            couple, en 2026. Et elle peut être <strong>reportée</strong>{" "}au décès
             du conjoint survivant, ou tant qu&apos;un héritier d&apos;au moins
             65 ans vivant au foyer a des ressources sous le plafond de
             l&apos;ASPA. La caisse dispose de cinq ans pour réclamer.
@@ -338,7 +338,7 @@ export default function Page() {
             son article 35, une revalorisation réduite ou nulle des pensions de
             base au-dessus de 1 260 € par mois. Le Sénat l&apos;a supprimé le 16
             novembre 2026 ; le budget n&apos;est pas encore définitif. <strong>L&apos;ASPA ne devrait pas
-            être touchée</strong> : l&apos;article ne vise que « les pensions de
+            être touchée</strong>{" "}: l&apos;article ne vise que « les pensions de
             vieillesse servies par les régimes obligatoires de base », et
             l&apos;allocation, qui n&apos;est pas une pension, est revalorisée
             par un autre article du code que le texte ne modifie pas. Le
@@ -393,7 +393,7 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           En quatre ans, le montant pour une personne seule a progressé de{" "}
-          {PCT1(((ASPA_2026.SEUL_MENSUEL / HISTORIQUE[0].seul) - 1) * 100)} %, au
+          {PCT1(((ASPA_2026.SEUL_MENSUEL / HISTORIQUE[0].seul) - 1) * 100)}{" "}%, au
           rythme de l&apos;inflation, sans coup de pouce depuis la hausse de
           100 € par mois étalée sur 2018-2020. Le seuil de récupération sur
           succession, lui, a fait un bond : 39 000 € jusqu&apos;en août 2023,

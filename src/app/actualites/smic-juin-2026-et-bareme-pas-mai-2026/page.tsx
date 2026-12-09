@@ -189,7 +189,7 @@ export default function ActualiteSmicPasPage() {
             <div className="mt-6 rounded-r-lg border-l-4 border-primary bg-muted p-4">
               <p className="text-sm leading-relaxed text-foreground/80">
                 <strong className="text-foreground">Pourquoi ça compte
-                au-delà du SMIC :</strong> de nombreux minima conventionnels et
+                au-delà du SMIC :</strong>{" "}de nombreux minima conventionnels et
                 dispositifs (réduction générale de cotisations, seuils
                 d&apos;exonération) sont indexés sur le SMIC. Une revalorisation
                 en cours d&apos;année décale mécaniquement ces seuils.
@@ -205,7 +205,7 @@ export default function ActualiteSmicPasPage() {
             <p className="mt-4 text-base leading-relaxed text-foreground/80">
               Second changement, encore plus discret : la loi de finances pour
               2026 a réajusté les limites des tranches du{" "}
-              <strong>taux par défaut</strong> du prélèvement à la source, à
+              <strong>taux par défaut</strong>{" "}du prélèvement à la source, à
               compter du 1er mai 2026. Ce taux s&apos;applique à toute personne
               dont l&apos;administration ne connaît pas encore le taux
               personnalisé — typiquement un premier emploi, un changement

@@ -55,7 +55,7 @@ export default function SalarieFreelanceApercuCard() {
 
       <p className="mt-6 text-xs italic text-muted-foreground">
         CDI à {EUR0.format(inputs.brutAnnuel)} bruts vs {EUR0.format(inputs.tjm)}/jour
-        × {inputs.joursParMois} jours. Même taux d&apos;impôt des deux côtés.
+        × {inputs.joursParMois}{" "}jours. Même taux d&apos;impôt des deux côtés.
       </p>
 
       <a

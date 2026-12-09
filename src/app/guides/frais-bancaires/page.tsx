@@ -174,7 +174,7 @@ export default function Page() {
         </div>
         <div className={`mt-4 ${card}`}>
           <p className={para}>
-            La <strong>commission d&apos;intervention</strong> est la somme
+            La <strong>commission d&apos;intervention</strong>{" "}est la somme
             que la banque prélève chaque fois qu&apos;elle traite une
             opération qui dépasse votre solde ou votre découvert autorisé. Le
             plafond mensuel de {EUR.format(PLAFONDS.INTERVENTION_MOIS)}{" "}

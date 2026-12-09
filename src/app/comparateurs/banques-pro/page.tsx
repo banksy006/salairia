@@ -184,7 +184,7 @@ export default function ComparateurBanquesProPage() {
                     {new Date(fermetures[0].arret!.annonce).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}{" "}
                     l&apos;arrêt des deux marques, remplacées par{" "}
                     {fermetures[0].arret!.remplacant}, avec un transfert des clients
-                    d&apos;ici {fermetures[0].arret!.echeance} au plus tard. Nous
+                    d&apos;ici {fermetures[0].arret!.echeance}{" "}au plus tard. Nous
                     gardons leurs lignes pour mémoire, hors classement, le temps de
                     vérifier la grille de l&apos;offre de remplacement (
                     <a href={fermetures[0].arret!.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
@@ -319,7 +319,7 @@ export default function ComparateurBanquesProPage() {
               <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
                 <p className="text-base leading-relaxed text-foreground/80">
                   <strong>Nous comparons les offres d&apos;entrée, pas les
-                  acteurs dans l&apos;absolu.</strong> Chaque éditeur propose
+                  acteurs dans l&apos;absolu.</strong>{" "}Chaque éditeur propose
                   plusieurs paliers, et le moins cher n&apos;est pas
                   automatiquement le meilleur : une offre gratuite qui facture
                   chaque virement au-delà de cinq par mois coûte plus cher

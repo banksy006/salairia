@@ -417,7 +417,7 @@ export default function SimulateursPage() {
                 </h3>
                 <p className="mt-4 text-base leading-relaxed text-foreground/80">
                   Auto-entrepreneur, portage salarial, SASU et EURL : entrez
-                  votre revenu net cible <em>ou</em> votre TJM, et obtenez
+                  votre revenu net cible <em>ou</em>{" "}votre TJM, et obtenez
                   instantanément la comparaison la plus rentable pour votre
                   situation. Idéal pour décider d&apos;un changement de
                   statut.

@@ -89,7 +89,7 @@ export default function ArticleCotisationsAE() {
           consultants, développeurs, graphistes et rédacteurs indépendants.
         </p>
         <p className="mt-4 text-base leading-relaxed text-foreground/80">
-          Un point de plus paraît anodin. Sur {EUR.format(CA_EXEMPLE)} de chiffre
+          Un point de plus paraît anodin. Sur {EUR.format(CA_EXEMPLE)}{" "}de chiffre
           d&apos;affaires, cela représente pourtant{" "}
           <strong>{EUR.format(surcout)} de cotisations supplémentaires</strong>{" "}
           par an, soit {EUR.format(surcout / 12)} par mois de revenu en moins.
@@ -133,9 +133,9 @@ export default function ArticleCotisationsAE() {
         <div className="mt-6 rounded-r-lg border-l-4 border-primary bg-muted p-4">
           <p className="text-sm leading-relaxed text-foreground/80">
             <strong className="text-foreground">Ce n&apos;est pas une taxe
-            sèche.</strong> L&apos;Urssaf indique que cette hausse rééquilibre la
+            sèche.</strong>{" "}L&apos;Urssaf indique que cette hausse rééquilibre la
             répartition du taux global au profit des cotisations
-            <em> contributives</em> — celles qui ouvrent des droits, notamment à
+            <em> contributives</em>{" "}— celles qui ouvrent des droits, notamment à
             la retraite complémentaire — et au détriment de la part CSG-CRDS, qui
             n&apos;en ouvre aucun. À taux global comparable, un euro cotisé
             rapporte donc davantage en droits.
@@ -178,7 +178,7 @@ export default function ArticleCotisationsAE() {
           <p className="text-sm leading-relaxed">
             Ne confondez pas ce plafond avec le{" "}
             <strong>seuil de franchise de TVA</strong>, bien plus bas :{" "}
-            {EUR.format(AE_2026.FRANCHISE_TVA_SERVICES)} pour les services
+            {EUR.format(AE_2026.FRANCHISE_TVA_SERVICES)}{" "}pour les services
             (tolérance jusqu&apos;à{" "}
             {EUR.format(AE_2026.FRANCHISE_TVA_SERVICES_TOLERANCE)}). On peut
             rester auto-entrepreneur tout en devant facturer la TVA — c&apos;est

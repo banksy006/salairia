@@ -83,7 +83,7 @@ export default function Page() {
             pour un remboursement moyen de <strong>1 057 €</strong>. Les deux
             causes dominantes : un taux de PAS devenu trop élevé (revenus en
             baisse, enfant rattaché, mariage non signalé) et le solde des{" "}
-            <strong>réductions et crédits d&apos;impôt</strong> — emploi à
+            <strong>réductions et crédits d&apos;impôt</strong>{" "}— emploi à
             domicile, garde d&apos;enfants, dons — que le prélèvement mensuel
             ne prend pas en compte.
           </p>
@@ -161,7 +161,7 @@ export default function Page() {
         </h2>
         <div className="mt-4 rounded-2xl border-l-4 border-amber-500 bg-amber-50 p-6 text-amber-900">
           <p className="text-base leading-relaxed">
-            Si le prélèvement 2025 s&apos;est révélé <em>insuffisant</em> —
+            Si le prélèvement 2025 s&apos;est révélé <em>insuffisant</em>{" "}—
             revenus en hausse, crédit d&apos;impôt disparu alors que
             l&apos;avance de janvier a été versée —, le complément est prélevé
             automatiquement : <strong>en une fois le 25 septembre 2026</strong>{" "}

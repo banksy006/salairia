@@ -81,7 +81,7 @@ export default function Page() {
           Le trajet d&apos;un euro de bénéfice
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Suivons {EUR.format(benefice)} de bénéfice dans une SASU restant sous
+          Suivons {EUR.format(benefice)}{" "}de bénéfice dans une SASU restant sous
           le seuil du taux réduit d&apos;IS :
         </p>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-white shadow-md">
@@ -174,7 +174,7 @@ export default function Page() {
             est soumise aux cotisations sociales TNS (~{PCT(S.EURL_TAUX_COTISATIONS_TNS)}),
             en plus de la fiscalité. Avec un capital de {EUR.format(S.CAPITAL_SOCIAL_DEFAUT)} —
             le standard des créations en ligne — le seuil est à{" "}
-            {EUR.format(S.CAPITAL_SOCIAL_DEFAUT * S.EURL_SEUIL_DIVIDENDES_CAPITAL)} :
+            {EUR.format(S.CAPITAL_SOCIAL_DEFAUT * S.EURL_SEUIL_DIVIDENDES_CAPITAL)}{" "}:
             autant dire que tous les dividendes y passent. C&apos;est le
             mécanisme qui fait si souvent pencher l&apos;arbitrage de statut
             vers la SASU pour qui compte distribuer — notre{" "}

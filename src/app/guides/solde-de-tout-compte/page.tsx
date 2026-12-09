@@ -146,7 +146,7 @@ export default function Page() {
           <div className="rounded-2xl border border-accent bg-accent/5 p-6 shadow-md">
             <p className="font-semibold text-foreground">Si vous ne signez pas</p>
             <p className="mt-2 text-base leading-relaxed text-foreground/80">
-              Vous conservez <strong>trois ans</strong> pour réclamer un rappel
+              Vous conservez <strong>trois ans</strong>{" "}pour réclamer un rappel
               de salaire, et l&apos;employeur doit malgré tout vous verser ce
               qu&apos;il vous doit : la signature n&apos;est pas une condition
               de paiement. Refuser de signer n&apos;a aucune conséquence

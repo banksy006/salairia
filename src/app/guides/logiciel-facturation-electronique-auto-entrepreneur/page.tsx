@@ -307,7 +307,7 @@ export default function Page() {
           ))}
         </div>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          {partenaires.map((o) => o.nom).join(" et ")} sont des partenaires de
+          {partenaires.map((o) => o.nom).join(" et ")}{" "}sont des partenaires de
           Salairia et leurs boutons sont signalés comme tels. L&apos;ordre du
           tableau ne dépend pas de ces partenariats : il suit l&apos;existence
           d&apos;une offre gratuite, puis le relevé.

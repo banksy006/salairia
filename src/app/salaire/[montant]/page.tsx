@@ -304,7 +304,7 @@ export default async function Page({
                     {EUR.format(d.annuel ? s.netApresAnnuel : s.netApresMensuel)}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    net {periode} · − {EUR.format(d.annuel ? s.montantPAS * 12 : s.montantPAS)} d&apos;impôt
+                    net {periode} · − {EUR.format(d.annuel ? s.montantPAS * 12 : s.montantPAS)}{" "}d&apos;impôt
                   </p>
                 </div>
               ))}

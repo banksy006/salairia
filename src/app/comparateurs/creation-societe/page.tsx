@@ -280,7 +280,7 @@ export default function ComparateurCreationSocietePage() {
                     <span aria-hidden className="text-primary">→</span>
                     <span>
                       Une formule payante sans abonnement, à 99 € HT, revient à{" "}
-                      <strong>{EUR.format(99 + FRAIS)}</strong> tout compris et
+                      <strong>{EUR.format(99 + FRAIS)}</strong>{" "}tout compris et
                       s&apos;arrête là.
                     </span>
                   </li>

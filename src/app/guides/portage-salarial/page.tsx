@@ -260,7 +260,7 @@ export default function GuidePortageSalarialPage() {
               </h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-foreground/80">
                 <p>
-                  Le portage salarial est une relation contractuelle <strong>tripartite</strong> entre
+                  Le portage salarial est une relation contractuelle <strong>tripartite</strong>{" "}entre
                   un consultant indépendant, une société de portage et une entreprise cliente.
                   Le consultant trouve ses missions et négocie ses tarifs librement. La société de
                   portage l&apos;embauche en CDI ou CDD, facture le client, et lui reverse un salaire
@@ -350,7 +350,7 @@ export default function GuidePortageSalarialPage() {
                     1. Vérifier que votre profil est éligible
                   </h3>
                   <p className="mt-2 text-base leading-relaxed text-foreground/80">
-                    Le portage salarial est réservé aux <strong>prestations intellectuelles</strong> :
+                    Le portage salarial est réservé aux <strong>prestations intellectuelles</strong>{" "}:
                     conseil, expertise, formation, management de transition, développement informatique.
                     La convention collective impose un niveau Bac+2 minimum ou 3 ans d&apos;expérience
                     significative dans le domaine de la mission. Les activités commerciales, artisanales
@@ -418,7 +418,7 @@ export default function GuidePortageSalarialPage() {
                     4. Contractualiser votre première mission
                   </h3>
                   <p className="mt-2 text-base leading-relaxed text-foreground/80">
-                    La société de portage émet un <strong>contrat commercial de prestation</strong> avec
+                    La société de portage émet un <strong>contrat commercial de prestation</strong>{" "}avec
                     votre client final. Il précise l&apos;objet de la mission et les livrables, la durée
                     prévue et les conditions de renouvellement, le TJM convenu et le volume de jours,
                     les conditions de facturation (généralement mensuelle) et de paiement.
@@ -437,19 +437,19 @@ export default function GuidePortageSalarialPage() {
                     5. La vie quotidienne du salarié porté
                   </h3>
                   <p className="mt-2 text-base leading-relaxed text-foreground/80">
-                    Chaque mois, vous remplissez un <strong>Compte-rendu d&apos;Activité (CRA)</strong> :
+                    Chaque mois, vous remplissez un <strong>Compte-rendu d&apos;Activité (CRA)</strong>{" "}:
                     nombre de jours travaillés, congés pris, précisions sur l&apos;avancement. Le CRA
                     valide la facturation au client et déclenche votre bulletin de paie.
                   </p>
                   <p className="mt-3 text-base leading-relaxed text-foreground/80">
-                    Les <strong>notes de frais professionnels</strong> (déplacements, repas clients,
+                    Les <strong>notes de frais professionnels</strong>{" "}(déplacements, repas clients,
                     matériel) réduisent votre base de cotisations : elles augmentent donc mécaniquement
                     votre net effectif, contrairement à l&apos;auto-entreprise où les frais sortent
                     intégralement de votre poche.
                   </p>
                   <p className="mt-3 text-base leading-relaxed text-foreground/80">
                     En cas de retard de paiement côté client, les sociétés qui proposent
-                    l&apos;<strong>avance sur salaire</strong> vous versent votre net dans les délais
+                    l&apos;<strong>avance sur salaire</strong>{" "}vous versent votre net dans les délais
                     habituels sans attendre l&apos;encaissement. Ce service, encore loin d&apos;être
                     universel, change considérablement le confort de trésorerie.
                   </p>
@@ -689,12 +689,12 @@ export default function GuidePortageSalarialPage() {
                     (règle applicable à d&apos;autres formes de CDD, pas au portage).
                   </p>
                   <p className="mt-3 text-base leading-relaxed text-foreground/80">
-                    Comme tout CDD, il doit comporter un <strong>motif de recours</strong> (article
+                    Comme tout CDD, il doit comporter un <strong>motif de recours</strong>{" "}(article
                     L1254-10) : mission ponctuelle chez un client identifié, remplacement, accroissement
                     temporaire d&apos;activité.
                   </p>
                   <p className="mt-3 text-base leading-relaxed text-foreground/80">
-                    Le CDD donne droit à une <strong>indemnité de fin de contrat</strong> de 10 % des
+                    Le CDD donne droit à une <strong>indemnité de fin de contrat</strong>{" "}de 10 % des
                     salaires bruts versés, sauf en cas de refus d&apos;un CDI proposé par la société
                     de portage ou de rupture anticipée à l&apos;initiative du salarié.
                   </p>
@@ -705,7 +705,7 @@ export default function GuidePortageSalarialPage() {
                     Comment choisir entre CDI et CDD en portage
                   </h3>
                   <p className="mt-2 text-base leading-relaxed text-foreground/80">
-                    Le <strong>CDI s&apos;impose dans la grande majorité des cas</strong> : carrière
+                    Le <strong>CDI s&apos;impose dans la grande majorité des cas</strong>{" "}: carrière
                     pérenne en portage, perspective d&apos;enchaîner plusieurs missions, projet
                     immobilier à financer, continuité de cotisation à l&apos;assurance chômage.
                   </p>
@@ -911,7 +911,7 @@ export default function GuidePortageSalarialPage() {
                   </h3>
                   <p className="mt-2 text-base leading-relaxed text-foreground/80">
                     Les règlements européens de coordination de la sécurité sociale (CE 883/2004 et
-                    CE 987/2009) permettent le <strong>détachement</strong> d&apos;un salarié porté
+                    CE 987/2009) permettent le <strong>détachement</strong>{" "}d&apos;un salarié porté
                     depuis la France vers un pays de l&apos;Union européenne, de l&apos;Espace
                     économique européen (Islande, Liechtenstein, Norvège) ou en Suisse.
                   </p>
@@ -927,7 +927,7 @@ export default function GuidePortageSalarialPage() {
                     Pendant toute la durée du détachement, vous continuez à cotiser à l&apos;Assurance
                     Maladie, à la retraite et à l&apos;assurance chômage françaises. Votre carte
                     Vitale reste active et la <strong>carte européenne d&apos;assurance maladie
-                    (CEAM)</strong> couvre les soins courants dans le pays d&apos;accueil.
+                    (CEAM)</strong>{" "}couvre les soins courants dans le pays d&apos;accueil.
                   </p>
                 </div>
 
@@ -943,13 +943,13 @@ export default function GuidePortageSalarialPage() {
                   </p>
                   <p className="mt-3 text-base leading-relaxed text-foreground/80">
                     Le principe est proche du détachement européen : la société de portage demande un
-                    <strong> certificat de mobilité internationale</strong> à l&apos;URSSAF, qui maintient
+                    <strong> certificat de mobilité internationale</strong>{" "}à l&apos;URSSAF, qui maintient
                     votre affiliation française pendant la durée prévue par l&apos;accord (souvent de
                     2 à 5 ans selon les conventions). Les démarches passent également par le service
                     mobilité internationale de l&apos;URSSAF.
                   </p>
                   <p className="mt-3 text-base leading-relaxed text-foreground/80">
-                    La liste à jour des pays à accord bilatéral est tenue par le <strong>CLEISS</strong>
+                    La liste à jour des pays à accord bilatéral est tenue par le <strong>CLEISS</strong>{" "}
                     (Centre des Liaisons Européennes et Internationales de Sécurité Sociale).
                   </p>
                 </div>
@@ -988,7 +988,7 @@ export default function GuidePortageSalarialPage() {
                   </p>
                   <p className="mt-3 text-base leading-relaxed text-foreground/80">
                     Pour éviter la double imposition, la France a signé des <strong>conventions
-                    fiscales bilatérales</strong> avec plus de 120 pays. Ces conventions désignent
+                    fiscales bilatérales</strong>{" "}avec plus de 120 pays. Ces conventions désignent
                     quel État a le droit d&apos;imposer chaque type de revenu. Concrètement : vous
                     êtes imposé en France sur le salaire versé par la société de portage, mais
                     certains pays d&apos;accueil peuvent également taxer une partie du revenu si vous

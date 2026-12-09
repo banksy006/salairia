@@ -781,7 +781,7 @@ export default function GuidesPage() {
                 entre les pages.
               </li>
               <li>
-                • <strong>Revue annuelle</strong> — les guides sont relus
+                • <strong>Revue annuelle</strong>{" "}— les guides sont relus
                 chaque janvier pour intégrer les évolutions fiscales et
                 sociales de l&apos;année. Les mises à jour intermédiaires sont
                 faites dès publication d&apos;un texte réglementaire nouveau.

@@ -91,16 +91,16 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Sur un bulletin de salarié classique, tout part d&apos;un{" "}
-            <strong>brut contractuel</strong> fixé à l&apos;embauche. Sur un
+            <strong>brut contractuel</strong>{" "}fixé à l&apos;embauche. Sur un
             bulletin de portage, tout part de votre{" "}
-            <strong>facturation du mois</strong> : la société de portage encaisse
+            <strong>facturation du mois</strong>{" "}: la société de portage encaisse
             votre chiffre d&apos;affaires sur un compte d&apos;activité, prélève
             ses frais de gestion, puis transforme le solde en salaire — en
             provisionnant d&apos;abord les charges patronales.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Concrètement, pour {EUR.format(r.caHT)} facturés dans le mois
-            ({TJM} € × {JOURS} jours), le bulletin affichera un brut
+            ({TJM} € × {JOURS}{" "}jours), le bulletin affichera un brut
             d&apos;environ <strong>{EUR.format(r.salaireBrut)}</strong> — jamais{" "}
             {EUR.format(r.caHT)}. Les {EUR.format(r.caHT - r.salaireBrut)}{" "}
             d&apos;écart sont les frais de gestion ({FRAIS} %) et les charges
@@ -111,7 +111,7 @@ export default function Page() {
             <p className="text-sm leading-relaxed text-foreground/80">
               <strong className="text-foreground">Deux documents, pas un.</strong>{" "}
               Le bulletin de paie raconte la partie salariale. Le{" "}
-              <strong>relevé de compte d&apos;activité</strong> — que la société
+              <strong>relevé de compte d&apos;activité</strong>{" "}— que la société
               doit vous fournir — raconte la partie amont : encaissements,
               frais de gestion, provisions, réserve. Pour vérifier qu&apos;on ne
               vous prélève rien d&apos;indu, c&apos;est ce second document

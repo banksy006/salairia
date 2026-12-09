@@ -340,7 +340,7 @@ export default function PortageSalarialComparateurPage() {
                   <li>• <strong>Réseau d&apos;agences</strong> — national ou franciliencentré, proximité terrain.</li>
                 </ul>
                 <p>
-                  Les <strong>données sont relevées manuellement</strong> sur
+                  Les <strong>données sont relevées manuellement</strong>{" "}sur
                   les sites officiels et les plateformes d&apos;avis publiques.
                   Elles sont vérifiées tous les trimestres, ou dès qu&apos;un
                   acteur annonce un changement majeur de son offre. Chaque
@@ -360,7 +360,7 @@ export default function PortageSalarialComparateurPage() {
                   <p className="flex items-start gap-2 text-primary">
                     <InfoIcon className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>
-                      <strong>Indépendance éditoriale</strong> — aucune société
+                      <strong>Indépendance éditoriale</strong>{" "}— aucune société
                       de portage ne rémunère Salairia pour apparaître ou être
                       mieux positionnée dans ce comparatif. Le classement
                       repose uniquement sur les critères publiés. Des liens

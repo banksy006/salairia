@@ -103,7 +103,7 @@ export default function Page() {
           <strong>cotisations sociales, de CSG-CRDS et d&apos;impôt sur le
           revenu</strong>, sans justificatif à produire — c&apos;est tout
           l&apos;intérêt du forfait. L&apos;exonération fiscale est plafonnée à{" "}
-          {EUR.format(PLAFOND_ANNUEL_IR)} par an. Un accord collectif peut
+          {EUR.format(PLAFOND_ANNUEL_IR)}{" "}par an. Un accord collectif peut
           prévoir des montants supérieurs, exonérés eux aussi dans des limites
           plus élevées lorsqu&apos;ils sont prévus par la branche.
         </p>

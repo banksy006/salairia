@@ -246,7 +246,7 @@ export default function GuideTjmFreelancePage() {
               </h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-foreground/80">
                 <p>
-                  Le <strong>TJM (Taux Journalier Moyen)</strong> est le tarif
+                  Le <strong>TJM (Taux Journalier Moyen)</strong>{" "}est le tarif
                   hors taxes qu&apos;un freelance facture à son client pour une
                   journée de prestation. Il est exprimé en euros HT par jour
                   (€/j). Il ne correspond pas à votre salaire net quotidien :
@@ -283,7 +283,7 @@ export default function GuideTjmFreelancePage() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-foreground/80">
                 Trois méthodes coexistent pour fixer son TJM. La bonne pratique
-                est de les <strong>croiser</strong> pour définir une fourchette
+                est de les <strong>croiser</strong>{" "}pour définir une fourchette
                 et trancher à l&apos;intérieur en fonction de votre client et
                 de votre positionnement.
               </p>

@@ -93,8 +93,8 @@ export default function Page() {
           <p className="text-base leading-relaxed text-foreground/80">
             Le salarié porté a un <strong>contrat de travail</strong> avec sa
             société de portage. Toute la conséquence retraite découle de là :
-            il est affilié au <strong>régime général</strong> pour la retraite
-            de base et à l&apos;<strong>AGIRC-ARRCO</strong> pour la
+            il est affilié au <strong>régime général</strong>{" "}pour la retraite
+            de base et à l&apos;<strong>AGIRC-ARRCO</strong>{" "}pour la
             complémentaire, avec les mêmes taux, les mêmes tranches et le même
             relevé de carrière qu&apos;un salarié d&apos;entreprise. Sur le
             bulletin, les lignes sont identiques à celles décrites dans notre{" "}
@@ -154,13 +154,13 @@ export default function Page() {
           </div>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Le SMIC horaire au 1er janvier 2026 étant de {EUR2.format(SMIC_HORAIRE)}, un
-            trimestre se valide à environ {EUR.format(BRUT_TRIMESTRE)} de brut.
+            trimestre se valide à environ {EUR.format(BRUT_TRIMESTRE)}{" "}de brut.
             La colonne « CA à facturer » applique le ratio observé en portage :
             le brut représente grossièrement la moitié du chiffre
             d&apos;affaires, une fois retirés les frais de gestion et les
             charges patronales. Sur notre cas type ({EUR.format(r.caHT)}{" "}
             facturés par mois), le brut annuel atteint{" "}
-            <strong>{EUR.format(BRUT_ANNUEL)}</strong> : les quatre trimestres
+            <strong>{EUR.format(BRUT_ANNUEL)}</strong>{" "}: les quatre trimestres
             sont acquis dès les premiers mois de l&apos;année.
           </p>
           <div className="mt-5 rounded-r-lg border-l-4 border-primary bg-muted p-4">
@@ -188,7 +188,7 @@ export default function Page() {
             <Link href="/guides/plafond-securite-sociale-2027" className="text-primary underline-offset-4 hover:underline">
               plafond de la Sécurité sociale
             </Link>{" "}
-            ({EUR.format(SALAIRE_2026.PASS_MENSUEL)} par mois en 2026).
+            ({EUR.format(SALAIRE_2026.PASS_MENSUEL)}{" "}par mois en 2026).
             L&apos;AGIRC-ARRCO, elle, cotise sur l&apos;intégralité du salaire,
             avec des taux nettement plus élevés en tranche 2. Pour un
             consultant bien rémunéré, la complémentaire finit par représenter
@@ -201,7 +201,7 @@ export default function Page() {
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Avec un brut de {EUR.format(r.salaireBrut)} par mois, notre
-            consultant type cotise en tranche 1 <em>et</em> en tranche 2 :
+            consultant type cotise en tranche 1 <em>et</em>{" "}en tranche 2 :
             chaque euro au-delà du plafond génère des points à un taux
             supérieur. C&apos;est précisément ce que ne fait pas un
             micro-entrepreneur, dont les cotisations retraite sont un

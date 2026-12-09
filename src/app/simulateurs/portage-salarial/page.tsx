@@ -368,7 +368,7 @@ export default function PortageSalarialPage() {
                     des charges patronales de 43 % et salariales de 22 %
                     exprimées en pourcentage du brut. Ce qui change avec le TJM,
                     c&apos;est le montant absolu, et le franchissement des seuils :
-                    au-dessous de <strong>{EUR.format(TJM_MINIMUM)} par jour</strong>, avec {JOURS} jours
+                    au-dessous de <strong>{EUR.format(TJM_MINIMUM)} par jour</strong>, avec {JOURS}{" "}jours
                     facturés, le brut passe sous le minimum conventionnel d&apos;un
                     salarié porté senior ({EUR.format(MIN_SENIOR)} bruts, soit 75 % du
                     PASS) et la société de portage ne peut légalement pas vous
@@ -376,12 +376,12 @@ export default function PortageSalarialPage() {
                   </p>
                   <p className="mt-4 text-base leading-relaxed text-foreground/80">
                     Deux paramètres font bouger la simulation plus que le TJM
-                    lui-même. Le <strong>nombre de jours facturés</strong>
+                    lui-même. Le <strong>nombre de jours facturés</strong>{" "}
                     d&apos;abord : 18 jours correspond à un mois plein moins les
                     congés et jours fériés lissés sur l&apos;année ; un consultant
                     qui enchaîne les missions sans intermission facture plutôt 20
                     à 21 jours, et celui qui prospecte entre deux contrats tombe
-                    à 14 ou 15. Les <strong>frais professionnels</strong>
+                    à 14 ou 15. Les <strong>frais professionnels</strong>{" "}
                     ensuite : remboursés hors charges quand ils sont refacturés
                     au client, ils s&apos;ajoutent au net sans cotisations ; non
                     refacturés, ils sont déduits de la base avant le calcul des
@@ -398,7 +398,7 @@ export default function PortageSalarialPage() {
                     Portage, micro-entreprise ou SASU : la même mission, trois nets
                   </h2>
                   <p className="mt-2 max-w-2xl text-base text-muted-foreground">
-                    Un TJM de 500 € sur {JOURS} jours par mois, soit {EUR.format(500 * JOURS * 12)} de
+                    Un TJM de 500 € sur {JOURS} jours par mois, soit {EUR.format(500 * JOURS * 12)}{" "}de
                     chiffre d&apos;affaires annuel, calculé par notre simulateur
                     TJM avec les hypothèses de chaque statut.
                   </p>

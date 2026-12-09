@@ -194,7 +194,7 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Dans le texte du gouvernement, le seuil s&apos;apprécie sur le{" "}
-            <strong>montant mensuel total de toutes vos pensions</strong> au 31
+            <strong>montant mensuel total de toutes vos pensions</strong>{" "}au 31
             décembre 2026 — base, complémentaires et réversion comprises —,
             pas sur la seule pension de base. La lettre du texte vise un
             montant mensuel, et non les sommes versées en décembre. Il ne
@@ -238,26 +238,26 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             La complémentaire des salariés du privé fonctionne par{" "}
-            <strong>points</strong> : la pension = nombre de points × valeur
+            <strong>points</strong>{" "}: la pension = nombre de points × valeur
             de service du point. Chaque automne, syndicats et patronat fixent
             cette valeur pour le 1er novembre, dans le cadre de leur accord :
             référence à l&apos;inflation prévisionnelle, minorée le cas échéant
-            d&apos;un <strong>facteur de soutenabilité</strong> allant
+            d&apos;un <strong>facteur de soutenabilité</strong>{" "}allant
             jusqu&apos;à 0,4 point, pour préserver les réserves du régime.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             La conséquence pratique : l&apos;Agirc-Arrco peut décider{" "}
-            <strong>zéro</strong> — elle l&apos;a fait en novembre 2025. Pour
+            <strong>zéro</strong>{" "}— elle l&apos;a fait en novembre 2025. Pour
             2026, son conseil d&apos;administration a tranché le 14 octobre :{" "}
             <strong>+1,4 % au 1er novembre</strong>, soit 0,2 point sous la
             formule de référence (2 % d&apos;inflation prévue moins 0,4 point),
             dans une fourchette que l&apos;accord bornait entre 1,2 et 1,9 %.
             La valeur de service du point passe ainsi de{" "}
             {EUR4.format(AGIRC_POINT_AVANT)}{" "}à{" "}
-            <strong>{EUR4.format(AGIRC_POINT_APRES)}</strong> (1,4386 × 1,014),
+            <strong>{EUR4.format(AGIRC_POINT_APRES)}</strong>{" "}(1,4386 × 1,014),
             après deux ans sans hausse — visible depuis le virement du 2 novembre.
             L&apos;article 35 du PLFSS ne la concerne pas. Rappel utile : la
-            valeur d&apos;<em>achat</em> du point (pour les actifs qui cotisent)
+            valeur d&apos;<em>achat</em>{" "}du point (pour les actifs qui cotisent)
             évolue séparément — une hausse de la première n&apos;améliore pas le
             rendement de la seconde. Fait nouveau : le conseil n&apos;a pas
             fixé la valeur d&apos;achat 2027 en octobre comme d&apos;habitude ;
@@ -277,7 +277,7 @@ export default function Page() {
             avant le calcul de l&apos;impôt, plafonné aujourd&apos;hui à{" "}
             {EUR.format(PLAFOND_ABATTEMENT_ACTUEL)}{" "}par foyer. Le projet de loi
             de finances (article 3) ajouterait un sous-plafond de{" "}
-            <strong>{EUR.format(PLAFOND_ABATTEMENT_PLF)}</strong> pour les
+            <strong>{EUR.format(PLAFOND_ABATTEMENT_PLF)}</strong>{" "}pour les
             pensions de retraite, dès l&apos;impôt payé en 2027 sur les revenus
             2026. Sans effet en dessous d&apos;environ 30 000 € de pensions
             annuelles par foyer ; 4,6 millions de foyers concernés selon
@@ -355,7 +355,7 @@ export default function Page() {
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Ne confondez pas ce taux avec les +
-            {PCT1(GLISSEMENT_OCTOBRE_2026)} % d&apos;inflation sur un an annoncés
+            {PCT1(GLISSEMENT_OCTOBRE_2026)}{" "}% d&apos;inflation sur un an annoncés
             pour octobre : la loi ne retient pas le dernier mois, mais la
             moyenne des douze derniers indices, qui lisse la poussée récente
             des prix de l&apos;énergie. Le coefficient officiel sera publié par
@@ -363,7 +363,7 @@ export default function Page() {
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Deux rappels pour lire son relevé : les montants s&apos;entendent{" "}
-            <strong>bruts</strong> — CSG (taux selon le revenu fiscal de
+            <strong>bruts</strong>{" "}— CSG (taux selon le revenu fiscal de
             référence), CRDS et Casa s&apos;appliquent ensuite, comme expliqué
             dans notre guide{" "}
             <Link href="/guides/retraite-brut-net" className="text-primary underline-offset-4 hover:underline">

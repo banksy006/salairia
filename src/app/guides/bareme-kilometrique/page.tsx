@@ -113,7 +113,7 @@ export default function Page() {
           <em>d</em> = distance professionnelle annuelle en kilomètres. Les
           véhicules de plus de 7 CV utilisent la ligne 7 CV (plafonnement).
           Les <strong>véhicules 100 % électriques</strong> majorent le
-          résultat de <strong>{MAJORATION_ELECTRIQUE * 100} %</strong> ; les
+          résultat de <strong>{MAJORATION_ELECTRIQUE * 100} %</strong>{" "}; les
           hybrides n&apos;y ont pas droit. Des barèmes distincts existent pour
           les motos et cyclomoteurs.
         </p>
@@ -126,11 +126,11 @@ export default function Page() {
         </h2>
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
-            Cas type : une berline de 5 CV, {KM.toLocaleString("fr-FR")} km
+            Cas type : une berline de 5 CV, {KM.toLocaleString("fr-FR")}{" "}km
             professionnels dans l&apos;année (soit ~26 km de trajet
             domicile-travail aller-retour sur 230 jours). La distance tombe
             dans la tranche intermédiaire, donc <strong>une seule
-            formule</strong> s&apos;applique :
+            formule</strong>{" "}s&apos;applique :
           </p>
           <div className="mt-4 rounded-xl bg-muted p-5 text-center">
             <p className="font-semibold tabular-nums text-foreground">
@@ -165,7 +165,7 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Par défaut, l&apos;administration applique à tous les salariés un
-            abattement de <strong>10 % du salaire</strong> (plafonné à environ
+            abattement de <strong>10 % du salaire</strong>{" "}(plafonné à environ
             14 400 €). Opter pour les frais réels — dont le barème
             kilométrique est presque toujours la pièce maîtresse — n&apos;a de
             sens que si le total dépasse ces 10 %. La règle rapide :
@@ -223,7 +223,7 @@ export default function Page() {
             <p className="mt-2 text-base leading-relaxed text-foreground/80">
               En BNC à la déclaration contrôlée, le barème peut remplacer les
               frais réels de véhicule. En micro-entreprise, en revanche,
-              <strong> aucune déduction</strong> : l&apos;abattement
+              <strong> aucune déduction</strong>{" "}: l&apos;abattement
               forfaitaire couvre tout — l&apos;un des paramètres du choix de
               statut chiffrés par notre{" "}
               <Link href="/simulateurs/auto-entrepreneur" className="text-primary underline-offset-4 hover:underline">

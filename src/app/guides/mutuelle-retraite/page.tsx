@@ -364,12 +364,12 @@ export default function Page() {
         <div className={`mt-4 ${card}`}>
           <p className={para}>
             Entre 60 et 85 ans, la prime moyenne augmente de{" "}
-            {Math.round((prime85 / prime60 - 1) * 100)} %. Les contrats
+            {Math.round((prime85 / prime60 - 1) * 100)}{" "}%. Les contrats
             individuels sont en effet tarifés selon l&apos;âge, ce que ne
             fait pas un contrat collectif d&apos;entreprise. Depuis ces
             relevés, les cotisations ont encore monté : la Mutualité
             française a annoncé une hausse moyenne de{" "}
-            {HAUSSE_2026_INDIVIDUEL.toLocaleString("fr-FR")} % des contrats
+            {HAUSSE_2026_INDIVIDUEL.toLocaleString("fr-FR")}{" "}% des contrats
             individuels des mutuelles pour 2026. Son enquête sur 2027
             n&apos;était pas publiée le 25 novembre 2026 ; elle paraît
             habituellement à la mi-décembre.

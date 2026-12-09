@@ -148,7 +148,7 @@ export default function Page() {
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Deux précautions de lecture. D&apos;abord, ne confondez pas{" "}
           <strong>indice brut</strong> (celui des grilles statutaires) et{" "}
-          <strong>indice majoré</strong> (celui du calcul) : seul le second sert
+          <strong>indice majoré</strong>{" "}(celui du calcul) : seul le second sert
           ici, et il figure sur votre bulletin. Ensuite, ce traitement n&apos;est
           que le socle : primes, indemnité de résidence et supplément familial
           s&apos;y ajoutent. Pour convertir ce brut en net, notre{" "}
@@ -175,13 +175,13 @@ export default function Page() {
             sur la période, les estimations situent la{" "}
             <strong>perte de pouvoir d&apos;achat entre 8 et 10 %</strong>. À
             l&apos;IM 400, cela représente l&apos;équivalent de{" "}
-            {EUR.format(brut(400) * 0.09)} de traitement mensuel évaporé par
+            {EUR.format(brut(400) * 0.09)}{" "}de traitement mensuel évaporé par
             l&apos;inflation.
           </p>
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Une nuance importante : geler le point ne signifie pas que{" "}
-          <em>toutes</em> les rémunérations publiques stagnent. Les
+          <em>toutes</em>{" "}les rémunérations publiques stagnent. Les
           gouvernements ont privilégié des mesures ciblées — revalorisation de
           grilles indiciaires, attribution de points supplémentaires aux bas
           salaires pour rester au-dessus du SMIC, extension du régime

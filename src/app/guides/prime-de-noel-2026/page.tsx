@@ -88,12 +88,12 @@ export default function Page() {
             de droits), l&apos;<strong>AER</strong> (allocation équivalent
             retraite, en extinction) ou la <strong>prime forfaitaire de reprise
             d&apos;activité</strong> versée par France Travail. Environ{" "}
-            <strong>2,2 millions de foyers</strong> l&apos;ont reçue en 2025.
+            <strong>2,2 millions de foyers</strong>{" "}l&apos;ont reçue en 2025.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Tout est automatique : la CAF ou la MSA paie les allocataires du
             RSA, France Travail paie les bénéficiaires de l&apos;ASS et de
-            l&apos;AER. <strong>Aucun formulaire n&apos;existe</strong> — et
+            l&apos;AER. <strong>Aucun formulaire n&apos;existe</strong>{" "}— et
             c&apos;est un repère anti-arnaque utile : tout site, SMS ou mail
             qui propose de « demander votre prime de Noël » est frauduleux,
             sans exception.
@@ -128,8 +128,8 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Pour l&apos;<strong>ASS et l&apos;AER</strong>, pas de majoration
-          familiale : {EUR2.format(BASE)} par foyer, point. Le montant de base
-          n&apos;a <strong>jamais été revalorisé depuis 1998</strong> — en
+          familiale : {EUR2.format(BASE)}{" "}par foyer, point. Le montant de base
+          n&apos;a <strong>jamais été revalorisé depuis 1998</strong>{" "}— en
           euros constants, la prime a perdu environ un tiers de sa valeur.
           Chaque année, des amendements proposent de l&apos;indexer ; aucun
           n&apos;a abouti à ce jour.

@@ -125,7 +125,7 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Bilan pour un temps plein du lundi au vendredi :{" "}
-          <strong>{11 - perdus.length} jours réellement chômés</strong> sur 11
+          <strong>{11 - perdus.length} jours réellement chômés</strong>{" "}sur 11
           — contre 11 sur 11 dans une année parfaite. L&apos;Alsace-Moselle
           garde ses deux fériés supplémentaires (Vendredi saint, 26 mars, et
           Saint-Étienne, 26 décembre — un vendredi et un dimanche en 2027).

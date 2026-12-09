@@ -83,7 +83,7 @@ export default function Page() {
             21,2 % en services BIC, 12,3 % en vente — couvre la maladie, la
             retraite, les allocations familiales et la CSG.{" "}
             <strong>Aucune fraction n&apos;alimente l&apos;assurance
-            chômage.</strong> La logique est la même que pour tous les
+            chômage.</strong>{" "}La logique est la même que pour tous les
             travailleurs indépendants : pas de lien de subordination, pas
             d&apos;affiliation à l&apos;Unédic, pas de droits.
           </p>
@@ -130,7 +130,7 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           La combinaison des conditions — deux ans dans la même entreprise,{" "}
-          {EUR.format(ATI.REVENU_MIN_ANNUEL)} de revenus <em>et</em> des
+          {EUR.format(ATI.REVENU_MIN_ANNUEL)} de revenus <em>et</em>{" "}des
           ressources sous le RSA — exclut la grande majorité des
           micro-entrepreneurs qui arrêtent. L&apos;ATI protège contre
           l&apos;effondrement d&apos;une activité établie, pas contre un simple
@@ -147,7 +147,7 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Le sens utile du cumul n&apos;est pas « micro vers chômage » mais{" "}
-            <strong>« chômage vers micro »</strong> : un salarié qui perd son
+            <strong>« chômage vers micro »</strong>{" "}: un salarié qui perd son
             emploi, ouvre ses droits ARE puis crée sa micro-entreprise conserve
             ses allocations. Chaque mois, France Travail déduit une partie des
             revenus d&apos;activité déclarés ; les jours non indemnisés sont{" "}
@@ -166,7 +166,7 @@ export default function Page() {
           <div className="mt-5 rounded-r-lg border-l-4 border-primary bg-muted p-4">
             <p className="text-sm leading-relaxed text-foreground/80">
               <strong className="text-foreground">Ne confondez pas les
-              dispositifs :</strong> l&apos;ACRE (réduction de 25 % des
+              dispositifs :</strong>{" "}l&apos;ACRE (réduction de 25 % des
               cotisations la première année) se cumule avec tout ce qui précède
               — mais depuis 2026 elle doit être demandée dans les 60 jours du
               début d&apos;activité. Notre{" "}

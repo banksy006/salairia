@@ -155,7 +155,7 @@ export default function Page() {
           10 500 € pour 1,8 unité donne 5 833 €, donc 176 €. Un seul chèque est
           émis par logement, au nom du titulaire du contrat d&apos;électricité.
           Le montant moyen s&apos;est établi à{" "}
-          {EUR.format(CHEQUE_ENERGIE_2026.MONTANT_MOYEN)} en 2026, contre 150 €
+          {EUR.format(CHEQUE_ENERGIE_2026.MONTANT_MOYEN)}{" "}en 2026, contre 150 €
           les années précédentes : ce n&apos;est pas une revalorisation, les
           montants n&apos;ont pas changé depuis 2019, mais un effet de
           composition des bénéficiaires.
@@ -362,7 +362,7 @@ export default function Page() {
           l&apos;électricité ont augmenté de plus de moitié : en valeur réelle,
           le chèque a perdu près d&apos;un quart de son pouvoir d&apos;achat.
           Le plafond, lui, n&apos;a bougé que deux fois, en 2019 et 2023, alors
-          que le <Link href="/guides/smic-2027" className="text-primary underline-offset-4 hover:underline">SMIC</Link> et
+          que le <Link href="/guides/smic-2027" className="text-primary underline-offset-4 hover:underline">SMIC</Link>{" "}et
           les minima sociaux sont indexés chaque année : un salarié au SMIC à
           temps plein, seul, dépasse le plafond depuis longtemps. C&apos;est ce
           décalage que l&apos;amendement de triplement, voté en commission,

@@ -77,7 +77,7 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Le Code du travail prévoit que la journée de solidarité est fixée
-            au <strong>lundi de Pentecôte</strong> lorsqu&apos;aucun accord
+            au <strong>lundi de Pentecôte</strong>{" "}lorsqu&apos;aucun accord
             n&apos;en dispose autrement. En 2027, ce lundi tombe le{" "}
             <strong>17 mai</strong>. Mais depuis la loi du 16 avril 2008,
             c&apos;est un principe supplétif, pas une obligation : trois
@@ -150,7 +150,7 @@ export default function Page() {
             <p className="mt-2 text-base leading-relaxed text-foreground/80">
               Sept heures de travail non rémunérées. Au SMIC
               ({EUR2.format(SMIC_HORAIRE)} de l&apos;heure), cela représente{" "}
-              <strong>{EUR2.format(SMIC_HORAIRE * HEURES)}</strong> de travail
+              <strong>{EUR2.format(SMIC_HORAIRE * HEURES)}</strong>{" "}de travail
               offert ; au salaire médian, autour de 90 €. Le salaire mensuel
               reste identique — c&apos;est une journée de travail en plus, pas
               une retenue sur paie.
@@ -159,7 +159,7 @@ export default function Page() {
           <div className="rounded-2xl border border-border bg-white p-6 shadow-md">
             <p className="font-semibold text-foreground">Pour l&apos;employeur</p>
             <p className="mt-2 text-base leading-relaxed text-foreground/80">
-              La <strong>contribution solidarité autonomie</strong> : 0,30 % de
+              La <strong>contribution solidarité autonomie</strong>{" "}: 0,30 % de
               la masse salariale, versée à l&apos;URSSAF toute l&apos;année,
               qui finance la Caisse nationale de solidarité pour
               l&apos;autonomie. Elle est due que la journée soit effectivement
@@ -170,7 +170,7 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Un détail qui échappe souvent : la journée de solidarité{" "}
-          <strong>n&apos;apparaît pas sur le bulletin de paie</strong> du
+          <strong>n&apos;apparaît pas sur le bulletin de paie</strong>{" "}du
           salarié. Ni ligne, ni mention — ce qui explique qu&apos;autant de
           gens la découvrent en constatant qu&apos;il leur manque un RTT. Si
           vous voulez vérifier ce que valent vos heures, notre{" "}

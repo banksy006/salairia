@@ -87,7 +87,7 @@ export default function Page() {
             Toute heure travaillée au-delà de 35 heures par semaine est une
             heure supplémentaire, décomptée à la semaine civile. Le barème
             légal par défaut : <strong>+25 %</strong> de la 36e à la 43e heure,{" "}
-            <strong>+50 %</strong> à partir de la 44e. Un accord
+            <strong>+50 %</strong>{" "}à partir de la 44e. Un accord
             d&apos;entreprise ou de branche peut y déroger, avec un plancher
             absolu de 10 % — d&apos;où l&apos;importance de vérifier votre
             convention collective avant tout calcul.
@@ -115,7 +115,7 @@ export default function Page() {
             <p className="mt-2 text-base leading-relaxed text-foreground/80">
               La rémunération des heures supplémentaires est exonérée
               d&apos;impôt sur le revenu dans la limite de{" "}
-              <strong>7 500 € par an</strong> (CGI, art. 81 quater). Pas de
+              <strong>7 500 € par an</strong>{" "}(CGI, art. 81 quater). Pas de
               prélèvement à la source sur ces sommes, ligne dédiée sur le
               bulletin, case pré-remplie distincte dans la déclaration. Seul
               l&apos;excédent au-delà du plafond est imposé.
@@ -126,7 +126,7 @@ export default function Page() {
             <p className="mt-2 text-base leading-relaxed text-foreground/80">
               Les cotisations salariales d&apos;assurance vieillesse sur ces
               heures sont réduites, dans la limite de{" "}
-              <strong>11,31 %</strong> de leur rémunération (CSS, art.
+              <strong>11,31 %</strong>{" "}de leur rémunération (CSS, art.
               L241-17). L&apos;heure sup ne supporte plus qu&apos;environ 11 %
               de prélèvements sociaux au lieu de ~22 % — sans rogner vos
               droits retraite, la réduction étant compensée par l&apos;État.
@@ -141,7 +141,7 @@ export default function Page() {
           Le calcul complet sur un cas type
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Salarié non-cadre à {EUR.format(BRUT_BASE)} bruts (35 h). Comparons
+          Salarié non-cadre à {EUR.format(BRUT_BASE)}{" "}bruts (35 h). Comparons
           une heure normale et une heure supplémentaire majorée à 25 %, avec
           ~22 % de cotisations salariales — l&apos;ordre de grandeur de nos
           simulateurs :
@@ -181,11 +181,11 @@ export default function Page() {
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           L&apos;écart réel est encore plus grand que ces{" "}
-          {Math.round((NET_HEURE_SUP / NET_HEURE_NORMALE - 1) * 100)} % : le
+          {Math.round((NET_HEURE_SUP / NET_HEURE_NORMALE - 1) * 100)}{" "}% : le
           net de l&apos;heure normale sera ensuite amputé du prélèvement à la
           source, pas celui de l&apos;heure sup. Pour un salarié imposé à 11 %,
           l&apos;heure supplémentaire rapporte au final près de{" "}
-          <strong>60 % de plus</strong> que l&apos;heure normale. Chiffres à
+          <strong>60 % de plus</strong>{" "}que l&apos;heure normale. Chiffres à
           affiner sur votre profil exact avec le{" "}
           <Link href="/simulateurs/salaire-brut-net" className="text-primary underline-offset-4 hover:underline">
             simulateur brut/net

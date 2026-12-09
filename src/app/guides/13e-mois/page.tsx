@@ -82,16 +82,16 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Quatre sources possibles, par ordre de solidité : la{" "}
-            <strong>convention collective</strong> (imposée à toutes les
+            <strong>convention collective</strong>{" "}(imposée à toutes les
             entreprises de la branche), l&apos;<strong>accord
             d&apos;entreprise</strong>, le <strong>contrat de travail</strong>{" "}
             (le plus protecteur individuellement : il ne se modifie
-            qu&apos;avec votre accord), et l&apos;<strong>usage</strong> — une
+            qu&apos;avec votre accord), et l&apos;<strong>usage</strong>{" "}— une
             pratique constante, fixe et générale, qui engage l&apos;employeur
             tant qu&apos;il ne l&apos;a pas dénoncée dans les formes.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
-            Le réflexe : identifier <em>votre</em> source. Elle détermine tout
+            Le réflexe : identifier <em>votre</em>{" "}source. Elle détermine tout
             le reste — assiette de calcul (salaire de base ou salaire moyen,
             primes incluses ou non), date de versement, condition de présence,
             règles de prorata. Deux salariés de deux branches différentes
@@ -171,7 +171,7 @@ export default function Page() {
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">1.</span>
               <span>
-                <strong>« Salaire sur 13 mois » à l&apos;embauche.</strong> Un
+                <strong>« Salaire sur 13 mois » à l&apos;embauche.</strong>{" "}Un
                 package de 39 000 € sur 13 mois, c&apos;est 3 000 € par
                 versement mais un mensuel courant de 3 000 € aussi — alors que
                 39 000 € sur 12 mois font 3 250 € chaque mois. À l&apos;année
@@ -183,7 +183,7 @@ export default function Page() {
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">2.</span>
               <span>
-                <strong>Le 13e mois « remplacé » par une prime.</strong> Un
+                <strong>Le 13e mois « remplacé » par une prime.</strong>{" "}Un
                 employeur ne peut pas substituer une prime discrétionnaire
                 (PPV comprise) à un 13e mois dû par convention, contrat ou
                 usage — la PPV a d&apos;ailleurs une interdiction légale de
@@ -195,7 +195,7 @@ export default function Page() {
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">3.</span>
               <span>
-                <strong>La comparaison d&apos;offres.</strong> Un 13e mois
+                <strong>La comparaison d&apos;offres.</strong>{" "}Un 13e mois
                 conventionnel vaut plus qu&apos;une prime d&apos;objectifs du
                 même montant : il est garanti, productif de droits, et suit
                 vos augmentations. Pour comparer deux packages hétérogènes,

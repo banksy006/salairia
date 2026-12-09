@@ -116,7 +116,7 @@ export default function Page() {
           </table>
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Sur neuf rendez-vous, <strong>trois seulement exigent une action</strong> :
+          Sur neuf rendez-vous, <strong>trois seulement exigent une action</strong>{" "}:
           déclarer au printemps, respecter sa date limite, et — pour les foyers
           à crédits d&apos;impôt dont la situation a changé — moduler
           l&apos;avance avant mi-décembre. Tout le reste est automatique.
@@ -169,14 +169,14 @@ export default function Page() {
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Fin juillet, deux populations se séparent. Les{" "}
-            <strong>remboursés</strong> — trop prélevés à la source ou
+            <strong>remboursés</strong>{" "}— trop prélevés à la source ou
             détenteurs de crédits d&apos;impôt — reçoivent leur virement sans
             démarche (12,6 millions de foyers, 1 057 € en moyenne en 2026 :
             mécanique détaillée dans notre guide{" "}
             <Link href="/guides/remboursement-impot" className="text-primary underline-offset-4 hover:underline">
               remboursement d&apos;impôt
             </Link>
-            ). Les <strong>débiteurs</strong> voient leur solde prélevé à
+            ). Les <strong>débiteurs</strong>{" "}voient leur solde prélevé à
             partir du 25 septembre — en une fois jusqu&apos;à 300 €, sinon en
             quatre mensualités de septembre à décembre, d&apos;office.
           </p>

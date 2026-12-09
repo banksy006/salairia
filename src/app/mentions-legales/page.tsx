@@ -173,7 +173,7 @@ export default function MentionsLegalesPage() {
               <ul className="ml-6 list-disc space-y-2">
                 <li>
                   Tous les calculs et simulations sont{" "}
-                  <strong>indicatifs</strong> et ne se substituent pas aux
+                  <strong>indicatifs</strong>{" "}et ne se substituent pas aux
                   décomptes officiels de l&apos;URSSAF, l&apos;administration
                   fiscale, votre employeur ou tout autre organisme habilité.
                 </li>

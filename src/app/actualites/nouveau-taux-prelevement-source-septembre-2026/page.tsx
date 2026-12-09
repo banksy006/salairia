@@ -64,7 +64,7 @@ export default function Page() {
             <strong>
               le montant total d&apos;impôt dû par le foyer ne change pas
             </strong>
-            . Seule sa <em>répartition</em> entre les deux conjoints évolue.
+            . Seule sa <em>répartition</em>{" "}entre les deux conjoints évolue.
             Chacun se voit appliquer un taux représentatif de ses propres
             revenus, au lieu d&apos;un taux moyen commun. Concrètement, dans un
             couple aux revenus inégaux, celui qui gagne le moins voit son
@@ -111,7 +111,7 @@ export default function Page() {
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">1.</span>
               <span>
-                <strong>Le taux affiché</strong> correspond-il à celui de votre
+                <strong>Le taux affiché</strong>{" "}correspond-il à celui de votre
                 espace impots.gouv.fr ? Un décalage d&apos;un mois est normal
                 (l&apos;employeur récupère le taux via la DSN) ; un écart
                 persistant ne l&apos;est pas.

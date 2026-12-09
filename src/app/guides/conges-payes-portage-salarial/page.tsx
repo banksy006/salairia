@@ -149,7 +149,7 @@ export default function GuideCongesPayesPortagePage() {
         </p>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/80">
           Le salarié porté acquiert des congés payés exactement comme n&apos;importe
-          quel salarié : {JOURS_PAR_MOIS} jours ouvrables par mois, cinq semaines
+          quel salarié : {JOURS_PAR_MOIS}{" "}jours ouvrables par mois, cinq semaines
           par an. Ce que la plupart des sociétés de portage expliquent mal,
           c&apos;est d&apos;où vient l&apos;argent — et la réponse change la façon
           dont il faut piloter sa trésorerie.
@@ -220,11 +220,11 @@ export default function GuideCongesPayesPortagePage() {
               <div className="mt-6 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
                 <p className="text-base leading-relaxed text-foreground/80">
                   <strong>Un ordre de grandeur.</strong> Pour un consultant à{" "}
-                  {TJM} € de TJM sur {JOURS} jours par mois, le salaire brut
+                  {TJM} € de TJM sur {JOURS}{" "}jours par mois, le salaire brut
                   mensuel calculé par notre simulateur s&apos;établit à{" "}
                   {EUR.format(brutMensuel)}. La règle du dixième représente donc
                   environ <strong>{EUR.format(indemniteMensuelle)} par mois</strong>,
-                  soit {EUR.format(indemniteMensuelle * 12)} sur l&apos;année.
+                  soit {EUR.format(indemniteMensuelle * 12)}{" "}sur l&apos;année.
                 </p>
                 <p className="mt-4 text-sm text-muted-foreground">
                   Montants dérivés de notre simulateur de portage avec 8 % de
@@ -249,7 +249,7 @@ export default function GuideCongesPayesPortagePage() {
                   <li className="flex gap-3">
                     <span aria-hidden className="text-primary">→</span>
                     <span>
-                      <strong>Versement mensuel</strong> — une ligne apparaît sur
+                      <strong>Versement mensuel</strong>{" "}— une ligne apparaît sur
                       chaque bulletin. Votre revenu mensuel est plus élevé, mais
                       rien n&apos;est mis de côté pour les périodes sans mission.
                     </span>

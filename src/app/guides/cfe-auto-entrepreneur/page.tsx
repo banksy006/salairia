@@ -97,7 +97,7 @@ export default function Page() {
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
           Sans local professionnel, la CFE est calculée sur une{" "}
-          <strong>base minimale</strong> que chaque commune fixe dans les
+          <strong>base minimale</strong>{" "}que chaque commune fixe dans les
           fourchettes légales de l&apos;article 1647 D du CGI, selon votre
           chiffre d&apos;affaires de N-2 :
         </p>

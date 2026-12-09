@@ -182,7 +182,7 @@ export default function Page() {
           revenu</strong>. Sur une pension de {EUR.format(1_800)}, l&apos;écart
           entre un retraité exonéré et un retraité au taux normal atteint{" "}
           {EUR.format(1_800 * 0.091)} par mois — près de{" "}
-          {EUR.format(1_800 * 0.091 * 12)} sur l&apos;année, pour une pension
+          {EUR.format(1_800 * 0.091 * 12)}{" "}sur l&apos;année, pour une pension
           brute identique. C&apos;est tout l&apos;enjeu du taux de CSG, et la
           raison pour laquelle un franchissement de seuil se ressent
           immédiatement.
@@ -198,7 +198,7 @@ export default function Page() {
           <p className="text-base leading-relaxed text-foreground/80">
             Les taux de CSG fonctionnent par paliers, pas progressivement : un
             euro de revenu fiscal au-dessus d&apos;un seuil fait basculer{" "}
-            <strong>toute la pension</strong> au taux supérieur. Passer de
+            <strong>toute la pension</strong>{" "}au taux supérieur. Passer de
             3,8 % à 6,6 % coûte 3,1 points sur l&apos;intégralité du montant —
             un effet de falaise que peu d&apos;autres prélèvements français
             produisent avec cette brutalité.

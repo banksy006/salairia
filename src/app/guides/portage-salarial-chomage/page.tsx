@@ -206,7 +206,7 @@ export default function GuidePortageChomagePage() {
               <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
                 <p className="text-base leading-relaxed text-foreground/80">
                   Oui, sans ambiguïté. Le salarié porté signe un{" "}
-                  <strong>contrat de travail</strong> avec sa société de portage
+                  <strong>contrat de travail</strong>{" "}avec sa société de portage
                   — un CDI dans la grande majorité des cas. À ce titre, il relève
                   du régime général et des cotisations d&apos;assurance chômage
                   sont prélevées sur son salaire brut, exactement comme pour un
@@ -223,7 +223,7 @@ export default function GuidePortageChomagePage() {
                 <div className="mt-6 rounded-r-lg border-l-4 border-primary bg-muted p-4">
                   <p className="text-sm leading-relaxed text-foreground/80">
                     <strong className="text-foreground">La différence avec
-                    l&apos;auto-entreprise est totale.</strong> Un
+                    l&apos;auto-entreprise est totale.</strong>{" "}Un
                     micro-entrepreneur ne cotise pas à l&apos;assurance chômage
                     et n&apos;ouvre aucun droit à l&apos;ARE. Le dispositif ATI
                     qui existe pour les indépendants est plafonné et soumis à des
@@ -296,7 +296,7 @@ export default function GuidePortageChomagePage() {
                   pour les fins de contrat intervenues{" "}
                   <strong>à compter du 1er avril 2026</strong>, le seuil tombe de{" "}
                   {ARE_2026.JOURS_TRAVAILLES_REQUIS} à{" "}
-                  {ARE_2026.JOURS_REQUIS_PRIMO_ENTRANT} jours — environ cinq mois
+                  {ARE_2026.JOURS_REQUIS_PRIMO_ENTRANT}{" "}jours — environ cinq mois
                   au lieu de six — pour les primo-entrants. Un consultant qui
                   démarre en portage et dont la première mission tourne court
                   peut donc ouvrir des droits plus tôt qu&apos;auparavant.
@@ -319,7 +319,7 @@ export default function GuidePortageChomagePage() {
                 <li className="flex gap-3">
                   <span aria-hidden className="text-primary">→</span>
                   <span>
-                    {(ARE_2026.TAUX_PROPORTIONNEL * 100).toFixed(1).replace(".", ",")} % du SJR,
+                    {(ARE_2026.TAUX_PROPORTIONNEL * 100).toFixed(1).replace(".", ",")}{" "}% du SJR,
                     augmentés d&apos;une partie fixe de {EUR2.format(ARE_2026.PARTIE_FIXE_JOUR)} par jour
                   </span>
                 </li>
@@ -347,7 +347,7 @@ export default function GuidePortageChomagePage() {
                 C&apos;est l&apos;erreur la plus répandue. Un consultant qui
                 facture {EUR.format(caAnnuel)} par an imagine une allocation
                 calculée sur cette base. En réalité, France Travail retient le{" "}
-                <strong>salaire brut</strong> figurant sur ses bulletins de paie
+                <strong>salaire brut</strong>{" "}figurant sur ses bulletins de paie
                 — c&apos;est-à-dire après les frais de gestion de la société de
                 portage et après les charges patronales.
               </p>
@@ -365,7 +365,7 @@ export default function GuidePortageChomagePage() {
                   Sur cet exemple, l&apos;allocation mensuelle s&apos;établit
                   autour de{" "}
                   <strong>{EUR.format(are.allocationMensuelle)}</strong> bruts,
-                  soit {EUR2.format(are.allocationJournaliere)} par jour
+                  soit {EUR2.format(are.allocationJournaliere)}{" "}par jour
                   indemnisé. Rapportée au chiffre d&apos;affaires facturé, elle
                   représente environ{" "}
                   {Math.round((are.allocationJournaliere * 365 / caAnnuel) * 100)} %.
@@ -426,7 +426,7 @@ export default function GuidePortageChomagePage() {
                 </ul>
                 <div className="mt-6 rounded-r-lg border-l-4 border-amber-500 bg-amber-50 p-4 text-amber-900">
                   <p className="text-sm leading-relaxed">
-                    Parlez-en à votre société de portage <em>avant</em> d&apos;agir.
+                    Parlez-en à votre société de portage <em>avant</em>{" "}d&apos;agir.
                     Les pratiques varient d&apos;une structure à l&apos;autre, et
                     une rupture mal qualifiée peut vous coûter plusieurs mois
                     d&apos;indemnisation.

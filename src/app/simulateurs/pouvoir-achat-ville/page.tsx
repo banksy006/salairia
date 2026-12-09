@@ -215,14 +215,14 @@ export default function PouvoirAchatVillePage() {
                   </h2>
                   <div className="mt-4 space-y-4 text-base leading-relaxed text-foreground/80">
                     <p>
-                      Le <strong>net exigé par les bailleurs</strong> applique la règle des 3× le
+                      Le <strong>net exigé par les bailleurs</strong>{" "}applique la règle des 3× le
                       loyer, utilisée par les agences pour évaluer la solvabilité d&apos;un
                       locataire : le loyer ne doit pas dépasser 30 % du revenu net. À Lyon, avec un
                       loyer T2 moyen de 788 €, cela donne 788 / 0,30 = 2 627 € net. Ce montant ne
                       dépend que du loyer.
                     </p>
                     <p>
-                      Le <strong>net pour vivre confortablement</strong> répond à une autre
+                      Le <strong>net pour vivre confortablement</strong>{" "}répond à une autre
                       question : il part du total des dépenses courantes et le divise par 0,70,
                       pour laisser 30 % de marge (épargne, loisirs, imprévus). Toujours à Lyon,
                       1 477 € de dépenses donnent 1 477 / 0,70 = 2 110 € net. C&apos;est ce second
