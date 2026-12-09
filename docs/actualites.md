@@ -40,9 +40,11 @@ Corollaire important : quand un taux est corrigé dans un calculateur, **les art
 
 ## Rythme
 
-Pas de calendrier fixe. Un article quand il y a un vrai changement — probablement 6 à 10 par an compte tenu du calendrier réglementaire français, avec des pics en janvier (loi de finances + SMIC) et à l'automne (PLFSS).
+**Un article par semaine au minimum** (décision de Nizar, 9 décembre 2026 : la rubrique n'avait rien publié d'août à décembre, alors que le décret SMIC, le PLFSS et la prime de Noël étaient partis dans les guides seuls). Le calendrier réglementaire français le permet largement : chaque décret, arrêté, revalorisation ou date de versement mérite son article daté, qui renvoie vers le guide ou le simulateur concerné.
 
-Publier à vide pour « tenir un rythme » est contre-productif : mieux vaut trois articles cités que vingt ignorés.
+La règle de fond ne change pas : un article documente un changement officiel. Une semaine sans changement officiel, on ne publie rien plutôt que du remplissage.
+
+Automatisation : la tâche planifiée `actualite-hebdo-salairia` (app Claude, chaque lundi à 9 h, après la veille de 8 h) choisit le changement de la semaine, rédige l'article selon ce document, vérifie build et lint, commite **sans pousser** et envoie un récapitulatif à Nizar, qui relit puis pousse.
 
 ## Réutilisation
 
