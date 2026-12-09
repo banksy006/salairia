@@ -1,11 +1,15 @@
 // Offres payantes de Salairia (9 décembre 2026). Un seul moule pour toutes :
-// page d'offre → questionnaire → confirmation par mail → paiement → livraison.
+// page d'offre → questionnaire → paiement Stripe Checkout → dossier transmis
+// à l'équipe par le webhook → livraison. Aucune demande n'arrive sans paiement.
 // Le traitement est manuel tant qu'une offre n'a pas prouvé qu'elle se vend ;
 // on n'automatise que ce qui se vend. Ajouter une offre = ajouter une entrée
 // ici et une page sous /services.
 //
 // Ce fichier est importé côté client (formulaire) et côté serveur (route
 // /api/services/demande, qui valide les réponses contre ces mêmes champs).
+//
+// Prix : micro-entreprise en franchise de TVA (art. 293 B du CGI, voir les
+// mentions légales). Le prix affiché est le prix payé, sans TVA à ajouter.
 
 export type ChampType = "texte" | "choix" | "cases" | "long";
 
@@ -34,10 +38,11 @@ export interface Service {
   livrable: readonly string[];
   // Ce que le demandeur doit envoyer en réponse au mail de confirmation.
   pieces: string;
-  // Lien de paiement Stripe. Tant qu'il est nul, aucun paiement n'est
-  // demandé en ligne : la demande est confirmée par mail, avec le lien de
-  // paiement, avant tout traitement.
-  lienPaiement: string | null;
+  // Montant facturé par Stripe, en centimes. Doit correspondre à prixValeur.
+  montantCentimes: number;
+  // Abonnement mensuel (veille) : période d'essai en jours avant le premier
+  // prélèvement. Absent pour un paiement unique.
+  abonnement?: { essaiJours: number };
   champs: readonly Champ[];
 }
 
@@ -64,6 +69,7 @@ export const SERVICES = {
     accroche: "On reprend ta fiche de paie ligne par ligne : SMIC, minimum de ta convention collective, heures supplémentaires, cotisations.",
     prix: "19 €",
     prixValeur: 19,
+    montantCentimes: 1900,
     prixMention: "par fiche de paie contrôlée",
     delai: "48 h ouvrées",
     livrable: [
@@ -72,7 +78,6 @@ export const SERVICES = {
       "La source officielle de chaque règle utilisée, et un modèle de courrier type à adapter",
     ],
     pieces: "ta fiche de paie (PDF ou photo lisible), après avoir masqué ton numéro de Sécurité sociale",
-    lienPaiement: null,
     champs: [
       { id: "mois", label: "Mois de la fiche de paie à contrôler", type: "texte", placeholder: "Novembre 2026", requis: true },
       { id: "convention", label: "Convention collective", type: "texte", aide: "Elle figure en haut de ta fiche de paie (nom ou numéro IDCC). Laisse vide si tu ne la trouves pas.", placeholder: "Ex. : Hôtels, cafés, restaurants (IDCC 1979)" },
@@ -88,8 +93,10 @@ export const SERVICES = {
     court: "Veille paie",
     cible: "Employeurs et gestionnaires de paie",
     accroche: "Une alerte par mail à chaque changement qui touche tes fiches de paie : SMIC, plafond de la Sécurité sociale, cotisations et minima de ta branche.",
-    prix: "9,90 € HT",
-    prixValeur: 9,
+    prix: "9,90 €",
+    prixValeur: 9.9,
+    montantCentimes: 990,
+    abonnement: { essaiJours: 30 },
     prixMention: "par mois, sans engagement, premier mois offert",
     delai: "le jour de la publication officielle",
     livrable: [
@@ -98,7 +105,6 @@ export const SERVICES = {
       "Le lien vers le texte officiel, pour chaque chiffre",
     ],
     pieces: "rien de plus : ton questionnaire suffit pour paramétrer ta veille",
-    lienPaiement: null,
     champs: [
       { id: "convention", label: "Convention collective appliquée", type: "texte", aide: "Nom ou numéro IDCC. Plusieurs conventions ? Indique-les toutes.", placeholder: "Ex. : Bâtiment ouvriers jusqu'à 10 salariés (IDCC 1596)", requis: true },
       { id: "effectif", label: "Nombre de salariés", type: "choix", options: ["1 à 10", "11 à 49", "50 et plus", "Je gère la paie de plusieurs entreprises"], requis: true },
@@ -114,7 +120,8 @@ export const SERVICES = {
     cible: "Futurs retraités",
     accroche: "On relit ton relevé de carrière année par année : trimestres manquants, périodes oubliées, justificatifs à réunir avant de demander ta retraite.",
     prix: "39 €",
-    prixValeur: 29,
+    prixValeur: 39,
+    montantCentimes: 3900,
     prixMention: "par relevé de carrière vérifié",
     delai: "48 h ouvrées",
     livrable: [
@@ -123,7 +130,6 @@ export const SERVICES = {
       "La procédure officielle de mise à jour du relevé, étape par étape",
     ],
     pieces: "ton relevé de carrière (téléchargeable gratuitement sur info-retraite.fr), après avoir masqué ton numéro de Sécurité sociale",
-    lienPaiement: null,
     champs: [
       { id: "naissance", label: "Année de naissance", type: "texte", placeholder: "1966", requis: true },
       { id: "depart", label: "Départ à la retraite envisagé", type: "choix", options: ["Dans moins d'un an", "Dans 1 à 3 ans", "Dans plus de 3 ans", "Je ne sais pas encore"], requis: true },

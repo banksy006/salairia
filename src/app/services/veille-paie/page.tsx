@@ -33,7 +33,7 @@ const meta: ServiceMeta = {
   ],
   limites: [
     "La veille est une information documentaire : elle signale un texte, sa date d'effet et les montants qu'il fixe. Elle ne dit pas comment l'appliquer à un salarié précis et ne remplace ni ton expert-comptable ni un conseil juridique.",
-    "Toutes les conventions collectives ne sont pas suivies dès le lancement. On te confirme par mail que la tienne l'est avant de te demander le moindre paiement.",
+    "Toutes les conventions collectives ne sont pas suivies dès le lancement. On te confirme par mail que la tienne l'est pendant ton mois offert ; si elle ne l'est pas, l'abonnement est annulé avant tout prélèvement.",
     "Les accords d'entreprise et les usages propres à ta société ne sont pas couverts : seuls les textes publiés (lois, décrets, arrêtés, accords de branche étendus) le sont.",
     "Une alerte part le jour de la publication officielle du texte. Un accord signé mais pas encore étendu ou publié peut donc être connu de la branche avant de t'être signalé.",
   ],
@@ -48,7 +48,7 @@ const meta: ServiceMeta = {
     },
     {
       q: "Combien ça coûte ?",
-      r: `${service.prix} ${service.prixMention}. Le paiement n'est demandé qu'après confirmation que ta convention collective est suivie.`,
+      r: `${service.prix} ${service.prixMention}. Le premier mois est offert : aucun prélèvement avant 30 jours, et l'abonnement est annulé avant tout prélèvement si ta convention collective n'est pas suivie. TVA non applicable, art. 293 B du CGI.`,
     },
     {
       q: "Je passe par un expert-comptable : est-ce utile ?",
@@ -56,7 +56,7 @@ const meta: ServiceMeta = {
     },
     {
       q: "Je gère la paie de plusieurs entreprises : puis-je suivre plusieurs conventions ?",
-      r: "Oui, indique-les toutes dans le questionnaire. Le prix affiché vaut pour une convention collective ; on te propose un tarif adapté dans le mail de confirmation, avant tout paiement.",
+      r: "Oui, indique-les toutes dans le questionnaire. Le prix affiché vaut pour une convention collective ; on te propose un tarif adapté par mail pendant ton mois offert, avant tout prélèvement.",
     },
     {
       q: "Comment arrêter ?",

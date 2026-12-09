@@ -206,18 +206,26 @@ export default function PolitiqueConfidentialitePage() {
                 4. Demandes de service
               </h3>
               <p>
-                Si vous demandez l&apos;un de nos services (contrôle de fiche de
-                paie, veille paie, vérification du relevé de carrière), nous
+                Si vous commandez l&apos;un de nos services (contrôle de fiche
+                de paie, veille paie, vérification du relevé de carrière), nous
                 recevons votre adresse email, vos réponses au questionnaire et,
                 le cas échéant, le document que vous nous transmettez ensuite
                 par email (fiche de paie, relevé de carrière). Base légale :
-                les mesures précontractuelles prises à votre demande, puis
-                l&apos;exécution du service.
+                l&apos;exécution du contrat, et la conservation des pièces
+                comptables imposée par la loi pour la facturation.
               </p>
               <p>
-                Ces données servent uniquement à traiter votre demande. Elles
-                ne sont enregistrées dans aucune base : la demande nous parvient
-                par email, via Resend, qui agit comme sous-traitant. Elles sont
+                Le paiement est traité par Stripe (Stripe Payments Europe,
+                Irlande), sous-traitant : vos réponses au questionnaire
+                transitent par la session de paiement, et vos données de carte
+                ne nous sont jamais communiquées. Stripe conserve les données
+                de transaction selon ses propres obligations légales.
+              </p>
+              <p>
+                Ces données servent uniquement à traiter votre commande. Elles
+                ne sont enregistrées dans aucune base : la commande nous
+                parvient par email, via Resend, qui agit comme sous-traitant.
+                Elles sont
                 supprimées une fois le service rendu, ou sous 30 jours si la
                 demande n&apos;aboutit pas ; pour la veille paie, elles sont
                 conservées pendant la durée de l&apos;abonnement. Votre adresse
@@ -238,7 +246,10 @@ export default function PolitiqueConfidentialitePage() {
                   En dehors des demandes de service ci-dessus : aucun nom,
                   prénom, adresse postale, numéro de téléphone
                 </li>
-                <li>Aucune donnée bancaire ni de paiement</li>
+                <li>
+                  Aucune donnée de carte bancaire : le paiement des services
+                  est entièrement traité par Stripe
+                </li>
                 <li>
                   Aucune donnée saisie dans les simulateurs (TJM, salaires,
                   jours travaillés…) n&apos;est enregistrée : tous les calculs

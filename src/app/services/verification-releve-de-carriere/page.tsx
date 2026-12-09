@@ -229,7 +229,7 @@ export default function VerificationReleveCarrierePage() {
           </ul>
           <p className="mt-5 text-base leading-relaxed text-foreground/80">
             Le prix est de <strong>{service.prix}</strong> {service.prixMention}, et le document part
-            sous {service.delai} après réception de ton relevé et du paiement. Tout ce que nous
+            sous {service.delai} après réception de ton relevé. Tout ce que nous
             vérifions, tu peux le vérifier toi-même avec les règles de cette page : le service te
             fait gagner le temps de la lecture ligne à ligne, il ne remplace pas ta caisse.
           </p>

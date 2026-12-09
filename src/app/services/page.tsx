@@ -35,7 +35,7 @@ const FAQ = [
   },
   {
     q: "Quand est-ce que je paie ?",
-    r: "Jamais au moment de la demande. Tu remplis le questionnaire, on te confirme par mail que ta demande est traitable, et c'est seulement là que tu reçois le lien de paiement. Sans paiement, rien n'est dû et ta demande est supprimée.",
+    r: "À la fin du questionnaire, par paiement sécurisé Stripe, au prix affiché sur la page. Ta demande n'est transmise qu'une fois le paiement fait. Si elle ne peut pas être traitée (document illisible, situation hors du champ du service), tu es remboursé intégralement. Pour la veille paie, le premier mois est offert : aucun prélèvement avant 30 jours. Salairia est une micro-entreprise : TVA non applicable, art. 293 B du CGI.",
   },
   {
     q: "Est-ce un conseil juridique ?",
@@ -128,9 +128,9 @@ export default function ServicesPage() {
             </h2>
             <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { t: "Un questionnaire", x: "Deux minutes, sans compte à créer et sans paiement." },
-                { t: "Une confirmation", x: "On te dit par mail, sous 48 h ouvrées, si ta demande est traitable." },
-                { t: "Le paiement", x: "Seulement après cette confirmation, au prix affiché sur la page." },
+                { t: "Un questionnaire", x: "Deux minutes, sans compte à créer." },
+                { t: "Le paiement", x: "En ligne, au prix affiché, par Stripe. Remboursé si la demande ne peut pas être traitée." },
+                { t: "Ton document", x: "Tu réponds au mail de confirmation en le joignant, numéro de Sécurité sociale masqué." },
                 { t: "Un relevé écrit", x: "Chaque chiffre recalculé, avec la source officielle de chaque règle." },
               ].map((e, i) => (
                 <li key={e.t} className="rounded-2xl border border-border bg-white p-6 shadow-md">

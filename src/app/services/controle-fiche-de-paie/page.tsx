@@ -190,7 +190,7 @@ export default function ControleFicheDePaiePage() {
           </p>
           <p className="mt-5 text-base leading-relaxed text-foreground/80">
             Le prix est de <strong>{service.prix}</strong> {service.prixMention}, et le relevé part
-            sous {service.delai} après réception de ta fiche et du paiement.
+            sous {service.delai} après réception de ta fiche.
           </p>
         </div>
       </section>

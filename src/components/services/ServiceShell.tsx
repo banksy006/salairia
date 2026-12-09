@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
-import { SERVICES, type ServiceSlug } from "@/lib/services";
+import { SERVICES, type Service, type ServiceSlug } from "@/lib/services";
 import DemandeForm from "@/components/services/DemandeForm";
 import TocSidebar from "@/components/simulateurs/TocSidebar";
 import {
@@ -45,21 +45,24 @@ const fmtMois = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric
  * porte que sa matière, passée en children.
  */
 export default function ServiceShell({ meta, children }: { meta: ServiceMeta; children: React.ReactNode }) {
-  const service = SERVICES[meta.slug];
+  const service: Service = SERVICES[meta.slug];
   const url = `${SITE_URL}/services/${service.slug}`;
   const mois = fmtMois.format(new Date(`${meta.dateModified}T12:00:00Z`));
-  const abonnement = service.slug === "veille-paie";
+  const abonnement = Boolean(service.abonnement);
 
-  const etapes = [
-    { t: "Tu remplis le questionnaire", x: "Deux minutes, sans créer de compte. Aucun paiement à cette étape." },
-    abonnement
-      ? { t: "On paramètre ta veille", x: "On te confirme par mail sous 48 h ouvrées les textes suivis pour ta convention collective." }
-      : { t: "Tu envoies ton document", x: `Tu réponds au mail de confirmation en joignant ${service.pieces}.` },
-    { t: "Tu confirmes et tu paies", x: `On te dit si ta demande est traitable, puis tu reçois le lien de paiement : ${service.prix}, ${service.prixMention}.` },
-    abonnement
-      ? { t: "Tu reçois les alertes", x: "Un mail à chaque changement, le jour de la publication officielle. Tu arrêtes quand tu veux." }
-      : { t: "Tu reçois ton relevé écrit", x: `Par mail, sous ${service.delai} après réception du document et du paiement.` },
-  ];
+  const etapes = abonnement
+    ? [
+        { t: "Tu remplis le questionnaire", x: "Deux minutes, sans créer de compte : ta convention collective et ce qui te concerne." },
+        { t: "Tu démarres ton mois offert", x: `Paiement sécurisé par Stripe. Aucun prélèvement pendant ${service.abonnement?.essaiJours ?? 30} jours, puis ${service.prix} par mois.` },
+        { t: "On paramètre ta veille", x: "On te confirme par mail sous 48 h ouvrées les textes suivis pour ta convention. Si elle n'est pas suivie, l'abonnement est annulé avant tout prélèvement." },
+        { t: "Tu reçois les alertes", x: "Un mail à chaque changement, le jour de la publication officielle. Tu arrêtes quand tu veux, par simple mail." },
+      ]
+    : [
+        { t: "Tu remplis le questionnaire", x: "Deux minutes, sans créer de compte." },
+        { t: "Tu paies en ligne", x: `${service.prix}, ${service.prixMention}, par paiement sécurisé Stripe. Si ta demande ne peut pas être traitée, tu es remboursé intégralement.` },
+        { t: "Tu envoies ton document", x: `Tu réponds au mail de confirmation en joignant ${service.pieces}.` },
+        { t: "Tu reçois ton relevé écrit", x: `Par mail, sous ${service.delai} après réception du document.` },
+      ];
 
   const jsonLd = [
     {
@@ -167,7 +170,10 @@ export default function ServiceShell({ meta, children }: { meta: ServiceMeta; ch
                 </Link>
               )}
               <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                Aucun paiement à la demande. Tu ne paies qu&apos;après notre confirmation par mail.
+                {abonnement
+                  ? "Premier mois offert, sans engagement. Paiement sécurisé par Stripe."
+                  : "Paiement sécurisé par Stripe. Remboursé intégralement si ta demande ne peut pas être traitée."}{" "}
+                TVA non applicable, art. 293 B du CGI.
               </p>
             </div>
           </div>
@@ -219,7 +225,7 @@ export default function ServiceShell({ meta, children }: { meta: ServiceMeta; ch
                 {service.accroche} Prix : <strong>{service.prix}</strong>, {service.prixMention}.
               </p>
               <div className="mt-6">
-                <DemandeForm service={service.slug} page={`/services/${service.slug}`} />
+                <DemandeForm service={meta.slug} page={`/services/${service.slug}`} />
               </div>
             </section>
 

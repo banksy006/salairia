@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { normaliserEmail } from "@/lib/newsletter";
 import { SERVICES, isServiceSlug, type Service } from "@/lib/services";
-import { envoyerAccuse, envoyerDemandeEquipe, type Reponse } from "@/lib/services-mail";
+import type { Reponse } from "@/lib/services-mail";
+import { creerCheckout, stripeActif } from "@/lib/stripe";
 
 export const runtime = "nodejs";
 
@@ -55,7 +56,17 @@ export async function POST(req: Request) {
     return NextResponse.json({ erreur: "Cette adresse email ne semble pas valide." }, { status: 400 });
   }
   if (body.accord !== true) {
-    return NextResponse.json({ erreur: "Coche la case d'accord pour envoyer ta demande." }, { status: 400 });
+    return NextResponse.json({ erreur: "Coche la case d'accord pour continuer." }, { status: 400 });
+  }
+  // Prestation exécutée avant la fin du délai de rétractation : la demande
+  // expresse d'exécution et le renoncement au droit de rétractation doivent
+  // être recueillis avant le paiement (Code de la consommation, L221-28 1°).
+  // L'abonnement à la veille, lui, garde son délai de 14 jours.
+  if (!service.abonnement && body.execution !== true) {
+    return NextResponse.json(
+      { erreur: "Coche la case qui demande l'exécution immédiate du service pour continuer." },
+      { status: 400 },
+    );
   }
 
   const reponses = lireReponses(service, body.reponses);
@@ -64,22 +75,23 @@ export async function POST(req: Request) {
   }
   const page = typeof body.page === "string" ? body.page.slice(0, 200) : "";
 
-  try {
-    await envoyerDemandeEquipe(service, email, page, reponses);
-  } catch (e) {
-    console.error("[services]", e);
+  if (!stripeActif()) {
     return NextResponse.json(
-      { erreur: "Impossible d'enregistrer ta demande pour le moment. Réessaie dans quelques minutes, ou écris-nous à contact@salairia.com." },
-      { status: 502 },
+      { erreur: "Le paiement en ligne n'est pas encore ouvert. Écris-nous à contact@salairia.com pour commander." },
+      { status: 503 },
     );
   }
 
-  // La demande est enregistrée dès que le mail interne est parti. Un accusé
-  // qui échoue (adresse mal tapée) ne doit pas faire croire à un échec.
+  // Rien n'est envoyé à l'équipe ici : le dossier part du webhook Stripe,
+  // une fois le paiement confirmé.
   try {
-    await envoyerAccuse(service, email);
+    const url = await creerCheckout({ service, email, page, reponses });
+    return NextResponse.json({ ok: true, url });
   } catch (e) {
-    console.error("[services] accusé", e);
+    console.error("[services] checkout", e);
+    return NextResponse.json(
+      { erreur: "Le paiement ne s'ouvre pas pour le moment. Réessaie dans quelques minutes, ou écris-nous à contact@salairia.com." },
+      { status: 502 },
+    );
   }
-  return NextResponse.json({ ok: true });
 }

@@ -2,23 +2,25 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { SERVICES, type Champ, type ServiceSlug } from "@/lib/services";
+import { SERVICES, type Champ, type Service, type ServiceSlug } from "@/lib/services";
 
-type Etat = "idle" | "envoi" | "envoye" | "erreur";
+type Etat = "idle" | "envoi" | "erreur";
 type Valeurs = Record<string, string | string[]>;
 
 const INPUT =
   "w-full rounded-xl border-2 border-border bg-white px-4 py-3 text-base text-foreground outline-none transition focus:border-primary focus:ring-4 focus:ring-ring";
 
 // Questionnaire commun aux offres de /services. Les champs viennent de
-// SERVICES ; la route /api/services/demande valide contre la même liste.
-// Mesure : événements Plausible « Demande service » et « Demande : <offre> »,
-// anonymes, émis une fois la demande acceptée par le serveur.
+// SERVICES ; la route /api/services/demande valide contre la même liste puis
+// renvoie l'URL du paiement Stripe Checkout, vers laquelle on redirige.
+// Mesure : événements Plausible « Demande service » et « Demande : <offre> »
+// au départ vers le paiement ; « Paiement : <offre> » sur /services/merci.
 export default function DemandeForm({ service: slug, page }: { service: ServiceSlug; page: string }) {
-  const service = SERVICES[slug];
+  const service: Service = SERVICES[slug];
   const [valeurs, setValeurs] = useState<Valeurs>({});
   const [email, setEmail] = useState("");
   const [accord, setAccord] = useState(false);
+  const [execution, setExecution] = useState(false);
   const [etat, setEtat] = useState<Etat>("idle");
   const [erreur, setErreur] = useState("");
 
@@ -42,49 +44,24 @@ export default function DemandeForm({ service: slug, page }: { service: ServiceS
       const res = await fetch("/api/services/demande", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ service: slug, email, accord, page, site, reponses: valeurs }),
+        body: JSON.stringify({ service: slug, email, accord, execution, page, site, reponses: valeurs }),
       });
-      const data = (await res.json()) as { ok?: boolean; erreur?: string };
+      const data = (await res.json()) as { ok?: boolean; url?: string; erreur?: string };
       if (!res.ok || !data.ok) {
         setErreur(data.erreur ?? "Une erreur est survenue.");
         setEtat("erreur");
         return;
       }
-      setEtat("envoye");
+      if (!data.url) return;
       window.plausible?.("Demande service", { props: { service: service.court, page } });
       window.plausible?.(`Demande : ${service.court}`, { props: { page } });
+      // Laisse partir les événements avant de quitter la page.
+      const url = data.url;
+      setTimeout(() => window.location.assign(url), 300);
     } catch {
       setErreur("Impossible de joindre le serveur. Vérifie ta connexion et réessaie.");
       setEtat("erreur");
     }
-  }
-
-  if (etat === "envoye") {
-    return (
-      <div className="rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/5 to-primary/5 p-6 shadow-md sm:p-8">
-        <p className="text-xl font-bold text-foreground sm:text-2xl">Demande envoyée</p>
-        <p className="mt-3 text-base leading-relaxed text-foreground/80">
-          Un mail de confirmation vient de partir vers <strong>{email}</strong>. Si tu ne le vois pas,
-          regarde dans les spams.
-        </p>
-        <ol className="mt-5 space-y-3 text-base text-foreground/80">
-          {slug !== "veille-paie" && (
-            <li className="flex gap-3">
-              <span className="font-bold text-primary">1.</span>
-              <span>Réponds à ce mail en joignant {service.pieces}.</span>
-            </li>
-          )}
-          <li className="flex gap-3">
-            <span className="font-bold text-primary">{slug === "veille-paie" ? "1." : "2."}</span>
-            <span>On te confirme sous 48 h ouvrées que ta demande est traitable, avec le lien de paiement.</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="font-bold text-primary">{slug === "veille-paie" ? "2." : "3."}</span>
-            <span>Tu ne paies qu&apos;à ce moment-là. Sans paiement, rien n&apos;est dû.</span>
-          </li>
-        </ol>
-      </div>
-    );
   }
 
   return (
@@ -134,14 +111,35 @@ export default function DemandeForm({ service: slug, page }: { service: ServiceS
             className="mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]"
           />
           <span>
-            J&apos;accepte que mes réponses soient utilisées pour traiter cette demande. Elles ne
-            servent qu&apos;à ça et sont supprimées une fois le service rendu ;{" "}
+            J&apos;accepte les{" "}
+            <Link href="/cgv" className="text-primary underline-offset-4 hover:underline">
+              conditions générales de vente
+            </Link>{" "}
+            et que mes réponses servent à traiter ma commande. Elles ne servent qu&apos;à ça et sont
+            supprimées une fois le service rendu ;{" "}
             <Link href="/politique-confidentialite#services" className="text-primary underline-offset-4 hover:underline">
               en savoir plus
             </Link>
             .
           </span>
         </label>
+
+        {!service.abonnement && (
+          <label className="flex items-start gap-3 text-sm leading-relaxed text-foreground/80">
+            <input
+              type="checkbox"
+              required
+              checked={execution}
+              onChange={(e) => setExecution(e.target.checked)}
+              className="mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]"
+            />
+            <span>
+              Je demande que le service commence dès réception de mon document, sans attendre la fin
+              du délai de rétractation de 14 jours, et je reconnais perdre ce droit une fois le
+              service entièrement rendu.
+            </span>
+          </label>
+        )}
       </div>
 
       {etat === "erreur" && <p className="mt-5 text-sm font-medium text-destructive">{erreur}</p>}
@@ -151,10 +149,17 @@ export default function DemandeForm({ service: slug, page }: { service: ServiceS
         disabled={etat === "envoi"}
         className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground shadow-md transition hover:bg-primary/90 disabled:opacity-60 sm:w-auto"
       >
-        {etat === "envoi" ? "Envoi…" : "Envoyer ma demande"}
+        {etat === "envoi"
+          ? "Ouverture du paiement…"
+          : service.abonnement
+            ? `Démarrer mon mois offert`
+            : `Payer ${service.prix} et envoyer ma demande`}
       </button>
       <p className="mt-3 text-sm text-muted-foreground">
-        Aucun paiement à cette étape. Tu reçois d&apos;abord une confirmation par mail.
+        {service.abonnement
+          ? `Paiement sécurisé par Stripe. Aucun prélèvement pendant ${service.abonnement.essaiJours} jours, puis ${service.prix} par mois, sans engagement.`
+          : "Paiement sécurisé par Stripe. Si ta demande ne peut pas être traitée, tu es remboursé intégralement."}{" "}
+        TVA non applicable, art. 293 B du CGI.
       </p>
     </form>
   );
