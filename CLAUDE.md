@@ -194,7 +194,7 @@ Export Plausible du 12 novembre (91 jours) : 14 398 visiteurs, 93 % depuis les m
 
 ## Offres payantes « /services » (9 décembre 2026)
 
-Constat Plausible du 12 novembre et du 7 décembre : l'audience lit un chiffre et repart, l'affiliation ne convertit pas (13 clics partenaires en 91 jours). Décision : vendre nos propres services, faits à la main tant qu'ils n'ont pas prouvé qu'ils se vendent. Trois offres, une par public : contrôle de fiche de paie (salariés, 19 €), veille paie par convention collective (employeurs, 9 € HT/mois), vérification du relevé de carrière (futurs retraités, 29 €).
+Constat Plausible du 12 novembre et du 7 décembre : l'audience lit un chiffre et repart, l'affiliation ne convertit pas (13 clics partenaires en 91 jours). Décision : vendre nos propres services, faits à la main tant qu'ils n'ont pas prouvé qu'ils se vendent. Trois offres, une par public : contrôle de fiche de paie (salariés, 19 €), veille paie par convention collective (employeurs, 9,90 € HT/mois), vérification du relevé de carrière (futurs retraités, 39 €).
 
 | Pièce | Fichier |
 |---|---|

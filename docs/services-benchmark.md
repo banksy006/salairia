@@ -17,7 +17,7 @@ Gratuit : représentants du personnel, [service de renseignement en droit du tra
 
 **Lecture** : le marché du contrôle humain est à 25 € le bulletin, en 5 à 10 jours. À 19 € sous 48 h, on est un peu moins cher et nettement plus rapide. La menace vient des analyses automatiques.
 
-## 2. Veille paie par convention collective (notre prix : 9 € HT par mois)
+## 2. Veille paie par convention collective (notre prix : 9,90 € HT par mois, décidé le 9 décembre 2026)
 
 | Acteur | Offre | Prix |
 |---|---|---|
@@ -27,9 +27,9 @@ Gratuit : représentants du personnel, [service de renseignement en droit du tra
 | [LégiSocial, LégiVeille](https://www.legisocial.fr/tarifs/) | Brèves et actualités hebdomadaires | 20 € HT/mois |
 | [Juritravail](https://www.juritravail.com/Offres/NosAbonnements) | Conventions + alertes (formule Expert) | 180 € HT/mois |
 
-**Lecture** : l'alerte brute par convention est gratuite chez Tissot. Ce que personne n'affiche, c'est la traduction en montants à saisir (minimum par coefficient, date d'effet, SMIC et plafonds au même endroit). C'est ce que la page vend, et c'est ce qu'il faudra réellement livrer pour justifier 9 € HT.
+**Lecture** : l'alerte brute par convention est gratuite chez Tissot. Ce que personne n'affiche, c'est la traduction en montants à saisir (minimum par coefficient, date d'effet, SMIC et plafonds au même endroit). C'est ce que la page vend, et c'est ce qu'il faudra réellement livrer pour justifier 9,90 € HT.
 
-## 3. Vérification du relevé de carrière (notre prix : 29 €, sous 48 h ouvrées)
+## 3. Vérification du relevé de carrière (notre prix : 39 €, sous 48 h ouvrées, décidé le 9 décembre 2026)
 
 | Acteur | Offre | Prix | Délai |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Gratuit : représentants du personnel, [service de renseignement en droit du tra
 
 Gratuit : le compte Info Retraite (consultation et correction du relevé), l'Assurance retraite.
 
-**Lecture** : un trou existe entre 39 € et 345 €, mais 29 € est exactement le prix de l'automatique chez Carriva. Une vérification humaine à 29 € n'a pas d'équivalent lu ; sa rentabilité est à surveiller (30 minutes de travail au moins). Piste : passer à 39 ou 49 € si les demandes arrivent.
+**Lecture** : un trou existe entre 39 € et 345 €, mais 29 € est exactement le prix de l'automatique chez Carriva. Prix retenu : 39 €, au niveau de l'offre d'entrée de calcul-retraite.fr et 10 € au-dessus de l'automatique de Carriva, ce que justifie une relecture humaine. Rentabilité à surveiller (30 minutes de travail au moins).
 
 ## Volumes de recherche (Semrush, France, par mois)
 
