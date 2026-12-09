@@ -25,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/actualites/smic-1er-decembre-2026-decret-paru`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/actualites/facturation-electronique-1er-septembre-2026`,
       lastModified: now,
       changeFrequency: "monthly",
