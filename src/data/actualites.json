@@ -2,6 +2,35 @@
   "_lisezmoi": "Veille réglementaire, pas blog. Un article n'entre ici que s'il documente un CHANGEMENT officiel (taux, plafond, barème, règle) avec sa source et sa date d'effet. Pas de listicles, pas de conseils génériques : ce format-là est absorbé par les AI Overviews et dilue l'autorité du site. Voir docs/actualites.md.",
   "articles": [
     {
+      "slug": "plafond-securite-sociale-2027-arrete-paru",
+      "titre": "Plafond de la Sécurité sociale 2027 : l'arrêté est paru, ce qui change au 1er janvier",
+      "chapo": "Un arrêté du 18 novembre 2026, publié au Journal officiel du 28 novembre, fixe le plafond de la Sécurité sociale pour 2027. La valeur estimée en octobre devient officielle. Les montants par périodicité, ce que cette hausse change sur la paie, et ce qu'elle ne change pas pour un salarié au SMIC.",
+      "datePublication": "2026-12-14",
+      "dateModification": "2026-12-14",
+      "categorie": "Salariés",
+      "tempsLecture": 4,
+      "sources": [
+        {
+          "label": "Service-public.gouv.fr — Sécurité sociale : quel sera le plafond annuel en 2027 ? (mise à jour du 2 décembre 2026)",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15386"
+        },
+        {
+          "label": "Entreprendre.service-public.gouv.fr — le plafond de la Sécurité sociale en 2027, pour les employeurs",
+          "url": "https://entreprendre.service-public.gouv.fr/actualites/A15386"
+        }
+      ],
+      "liens": [
+        {
+          "label": "Guide PASS 2027",
+          "url": "/guides/plafond-securite-sociale-2027"
+        },
+        {
+          "label": "Simulateur salaire brut/net",
+          "url": "/simulateurs/salaire-brut-net"
+        }
+      ]
+    },
+    {
       "slug": "smic-1er-decembre-2026-decret-paru",
       "titre": "SMIC au 1er décembre 2026 : le décret est paru, ce qui change sur votre fiche de paie",
       "chapo": "Annoncée début novembre, la hausse du SMIC est désormais officielle : un décret du 25 novembre 2026 fixe les nouveaux montants à compter du 1er décembre, sans attendre janvier. Montants du décret, net calculé et ce qu'il faut vérifier sur le bulletin de décembre.",
