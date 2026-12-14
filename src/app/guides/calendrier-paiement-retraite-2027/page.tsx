@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
+import ServiceBouton from "@/components/services/ServiceBouton";
 import GuideCta from "@/components/guides/GuideCta";
 import NewsletterForm from "@/components/NewsletterForm";
 import { IconBadge, CalendarIcon, InfoIcon, ScaleIcon, CoinIcon, CalculatorIcon, PercentIcon, BriefcaseIcon, RocketIcon } from "@/components/icons";
@@ -190,6 +191,8 @@ export default function Page() {
           date diffère.
         </p>
       </section>
+
+      <ServiceBouton service="verification-releve-de-carriere" question="Tu pars bientôt à la retraite ?" texte="Un trimestre absent de ton relevé peut réduire ta pension. Repère gratuitement les périodes à contrôler, puis fais vérifier ton relevé année par année." />
 
       <section id="fin-2026" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">

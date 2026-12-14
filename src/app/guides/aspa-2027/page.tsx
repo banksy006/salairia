@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
+import ServiceBouton from "@/components/services/ServiceBouton";
 import GuideCta from "@/components/guides/GuideCta";
 import AspaCalc from "@/components/guides/AspaCalc";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -174,6 +175,8 @@ export default function Page() {
           ce qui lisse un revenu exceptionnel.
         </p>
       </section>
+
+      <ServiceBouton service="verification-releve-de-carriere" question="Pas encore à la retraite ?" texte="Avant de compter sur l'ASPA, vérifie que toute ta carrière figure sur ton relevé : un trimestre oublié peut réduire ta pension." />
 
       <section id="conditions" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">

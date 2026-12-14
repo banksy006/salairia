@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
+import ServiceBouton from "@/components/services/ServiceBouton";
 import { IconBadge, PercentIcon, CalculatorIcon, CalendarIcon, InfoIcon } from "@/components/icons";
 
 interface Params {
@@ -298,6 +299,8 @@ export default function Page() {
           </p>
         </div>
       </section>
+
+      <ServiceBouton service="controle-fiche-de-paie" question="Un doute sur ta fiche de paie ?" texte="Fais le pré-contrôle gratuit en une minute, puis fais vérifier chaque ligne selon ta convention collective." />
 
       <section id="salaire" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">

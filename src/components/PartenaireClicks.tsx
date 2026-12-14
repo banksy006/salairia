@@ -9,6 +9,13 @@ import { useEffect } from "react";
 export default function PartenaireClicks() {
   useEffect(() => {
     function onClick(e: MouseEvent) {
+      // Encarts vers nos propres offres (ServiceBouton) : compté par nom
+      // d'événement, les propriétés personnalisées demandant l'offre Business.
+      const encart = (e.target as Element | null)?.closest<HTMLAnchorElement>("a[data-service]");
+      if (encart) {
+        window.plausible?.(`Encart : ${encart.dataset.service}`);
+        return;
+      }
       const a = (e.target as Element | null)?.closest<HTMLAnchorElement>(
         "a[data-partenaire], a[data-affiliate]",
       );

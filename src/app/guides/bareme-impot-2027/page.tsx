@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
+import ServiceBouton from "@/components/services/ServiceBouton";
 import GuideCta from "@/components/guides/GuideCta";
 import NewsletterForm from "@/components/NewsletterForm";
 import { IconBadge, PercentIcon, CalendarIcon, CalculatorIcon, InfoIcon, ScaleIcon, RocketIcon, BuildingIcon } from "@/components/icons";
@@ -322,6 +323,8 @@ export default function Page() {
           basculera sur la nouvelle grille une fois la loi promulguée.
         </p>
       </section>
+
+      <ServiceBouton service="controle-fiche-de-paie" question="Un doute sur ta fiche de paie ?" texte="Fais le pré-contrôle gratuit en une minute, puis fais vérifier chaque ligne selon ta convention collective." />
 
       <section id="mecanique" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">
