@@ -22,7 +22,7 @@
  *   (« Ma carrière / Corriger ma carrière »). Les deux âges coexistent sur
  *   les sites officiels : on affiche les deux, chacun avec sa source.
  */
-import { SMIC_DEC_2026 } from "@/lib/smic-annonce";
+import { SMIC_DEC_2026, SMIC_JANVIER_2027 } from "@/lib/smic-annonce";
 
 export const HEURES_SMIC_PAR_TRIMESTRE = 150;
 export const TRIMESTRES_MAX_PAR_AN = 4;
@@ -31,6 +31,10 @@ export const AGE_MISE_A_JOUR_ASSURANCE_RETRAITE = 59;
 
 // 150 × 12,02 € = 1 803 €, le montant publié par service-public pour 2026.
 export const SALAIRE_UN_TRIMESTRE_2026 = HEURES_SMIC_PAR_TRIMESTRE * SMIC_DEC_2026.HORAIRE_JANVIER_2026;
+// 2027 : même règle (150 × SMIC horaire au 1er janvier), SMIC inchangé au
+// 1er janvier 2027 à 12,51 € (communiqué du 18 décembre 2026), soit 1 876,50 €.
+// Calcul Salairia : service-public ne l'avait pas encore publié le 28 décembre.
+export const SALAIRE_UN_TRIMESTRE_2027 = HEURES_SMIC_PAR_TRIMESTRE * SMIC_JANVIER_2027.HORAIRE;
 
 export function trimestresValides2026(salaireBrutAnnuel: number): number {
   if (!(salaireBrutAnnuel > 0)) return 0;

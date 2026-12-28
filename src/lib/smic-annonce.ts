@@ -35,6 +35,33 @@ export const SMIC_DEC_2026 = {
   HORAIRE_JANVIER_2026: 12.02,
 } as const;
 
+/**
+ * SMIC au 1er janvier 2027 : pas de nouvelle hausse hors Mayotte.
+ *
+ * Source : communiqué du conseil des ministres sur le projet de décret portant
+ * relèvement du salaire minimum de croissance à Mayotte, travail-emploi.gouv.fr,
+ * publié le 18 décembre 2026, lu le 28 décembre 2026 : « La revalorisation
+ * anticipée du 1er décembre ayant été supérieure à la revalorisation résultant
+ * des règles légales […], le projet de décret prévoit uniquement un relèvement
+ * au 1er janvier prochain pour le territoire de Mayotte. Le montant du SMIC, en
+ * dehors de Mayotte, demeure donc à 12,51 € par heure travaillée (soit
+ * 1 897,35 € mensuels bruts). » Mayotte : 10,03 €/h et 1 521,22 € par mois au
+ * 1er janvier 2027 (+3,30 %), pour porter le SMIC net mahorais à 90 % du SMIC
+ * net de l'Hexagone. Le texte du décret au Journal officiel n'a pas pu être
+ * lu sur Légifrance ce jour-là (vérification anti-robot) : à relire.
+ */
+export const SMIC_JANVIER_2027 = {
+  DATE_EFFET: "2027-01-01",
+  SOURCE: "communiqué du conseil des ministres publié le 18 décembre 2026",
+  URL_SOURCE:
+    "https://travail-emploi.gouv.fr/communique-du-conseil-des-ministres-sur-le-projet-de-decret-portant-relevement-du-salaire-minimum-de-croissance-mayotte",
+  HORAIRE: SMIC_DEC_2026.HORAIRE_DECEMBRE,
+  MENSUEL: SMIC_DEC_2026.MENSUEL_DECEMBRE,
+  HORAIRE_MAYOTTE: 10.03,
+  MENSUEL_MAYOTTE: 1_521.22,
+  HAUSSE_MAYOTTE_PCT: 3.3,
+} as const;
+
 // Durée légale mensualisée : 35 h × 52 semaines / 12 mois. C'est ce calcul,
 // et non 151,67 arrondi, qui donne le mensuel officiel (12,51 → 1 897,35 €).
 const HEURES_MENSUELLES = (35 * 52) / 12;

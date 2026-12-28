@@ -10,6 +10,8 @@
  * d'entreprise et situation fiscale. Consultez votre fiche de paie.
  */
 
+import { passMensuelAu } from "@/lib/pass-2027";
+
 export const SALAIRE_2026 = {
   PASS_ANNUEL: 48_060,
   PASS_MENSUEL: 4_005,
@@ -122,7 +124,7 @@ function computeFromBrut(
   tauxPAS: number,
 ): BrutNetResult {
   const S = SALAIRE_2026;
-  const pass = S.PASS_MENSUEL;
+  const pass = passMensuelAu();
   const t1 = Math.min(brutMensuel, pass);
   const t2 = Math.max(0, brutMensuel - pass);
 

@@ -9,6 +9,7 @@ import {
   AGE_MISE_A_JOUR_ASSURANCE_RETRAITE,
   HEURES_SMIC_PAR_TRIMESTRE,
   SALAIRE_UN_TRIMESTRE_2026,
+  SALAIRE_UN_TRIMESTRE_2027,
   TRIMESTRES_MAX_PAR_AN,
 } from "@/lib/calculators/releve-carriere";
 
@@ -52,7 +53,7 @@ const meta: ServiceMeta = {
     },
     {
       q: "Combien faut-il gagner pour valider un trimestre en 2026 ?",
-      r: `Il faut un salaire brut soumis à cotisations égal à ${HEURES_SMIC_PAR_TRIMESTRE} fois le SMIC horaire en vigueur au 1er janvier, soit ${UN_TRIMESTRE} en 2026. Quatre trimestres, le maximum par année civile, demandent donc ${ANNEE_PLEINE} sur l'année. Le nombre de trimestres dépend du salaire, pas de la durée travaillée.`,
+      r: `Il faut un salaire brut soumis à cotisations égal à ${HEURES_SMIC_PAR_TRIMESTRE} fois le SMIC horaire en vigueur au 1er janvier, soit ${UN_TRIMESTRE} en 2026 et ${EUR.format(SALAIRE_UN_TRIMESTRE_2027)} en 2027 (le SMIC horaire reste à 12,51 € au 1er janvier 2027 ; ce montant 2027 est notre calcul, en attendant sa publication par service-public). Pour 2026, quatre trimestres, le maximum par année civile, demandent donc ${ANNEE_PLEINE} sur l'année. Le nombre de trimestres dépend du salaire, pas de la durée travaillée.`,
     },
     {
       q: "À partir de quel âge peut-on faire corriger son relevé de carrière ?",

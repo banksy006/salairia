@@ -164,7 +164,7 @@ const guides = [
   {
     titre: "Ce qui change au 1er janvier 2027",
     desc:
-      "Barème de l'impôt +2,1 %, retraites revalorisées sous 1 260 € seulement, PASS estimé à 4 075 €, indemnités de rupture plafonnées à 1 PASS, PPV, titres-restaurant, micro-entreprise : tout ce qui bouge au 1er janvier 2027, avec le statut de chaque mesure — acquise, en projet, estimée ou attendue. Mis à jour à chaque étape du budget.",
+      "Barème de l'impôt +2,2 %, retraites revalorisées pour tous, abattement des retraités limité à 1 000 €, PASS à 4 075 €, SMIC inchangé hors Mayotte, indemnités de rupture, micro-entreprise : tout ce qui bouge au 1er janvier 2027, avec le statut de chaque mesure — acquise, votée, en projet ou attendue. Mis à jour à chaque étape du budget.",
     href: "/guides/ce-qui-change-1er-janvier-2027",
     audience: "Tous — salariés, indépendants, employeurs, retraités",
     lecture: "8 min",
@@ -356,7 +356,7 @@ const guides = [
   {
     titre: "Seuil d'imposition 2027",
     desc:
-      "Le revenu maximal sans impôt, recalculé pour six situations familiales avec le barème du projet de loi de finances 2027 : 17 952 € pour un célibataire, 33 539 € pour un couple. Pourquoi ce n'est pas 11 844 €, l'écart avec 2026, et la traduction en salaire net mensuel.",
+      "Le revenu maximal sans impôt, recalculé pour six situations familiales avec le barème de la loi de finances 2027 adoptée le 18 décembre : 17 963 € pour un célibataire, 33 561 € pour un couple. Pourquoi ce n'est pas 11 855 €, l'écart avec 2026, et la traduction en salaire net mensuel.",
     href: "/guides/seuil-imposition-2027",
     audience: "Salariés modestes, temps partiels, jeunes actifs, retraités",
     lecture: "7 min",
@@ -420,7 +420,7 @@ const guides = [
   {
     titre: "Barème de l'impôt 2027",
     desc:
-      "Le projet de loi de finances déposé le 1er octobre 2026 relève toutes les tranches de 2,1 % : 0 % jusqu'à 11 844 €, puis 11, 30, 41 et 45 %. Décote, quotient familial et taux neutre du prélèvement à la source, l'effet chiffré sur votre impôt — et ce qu'aurait coûté un gel —, les autres mesures du texte et le calendrier jusqu'au vote.",
+      "La loi de finances adoptée le 18 décembre 2026 relève toutes les tranches de 2,2 % : 0 % jusqu'à 11 855 €, puis 11, 30, 41 et 45 %. Décote, quotient familial et taux neutre du prélèvement à la source, l'effet chiffré sur votre impôt — et ce qu'aurait coûté un gel —, l'abattement des retraités limité à 1 000 € et le calendrier jusqu'au Journal officiel.",
     href: "/guides/bareme-impot-2027",
     audience: "Tous les contribuables, salariés et indépendants",
     lecture: "7 min",

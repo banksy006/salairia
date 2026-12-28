@@ -6,7 +6,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import SondageProfil from "@/components/SondageProfil";
 import ServiceBouton from "@/components/services/ServiceBouton";
 import { IconBadge, CalendarIcon, CalculatorIcon, PercentIcon, InfoIcon, BarChartIcon, TargetIcon, ScaleIcon, CompassIcon, AlertTriangleIcon, ReceiptIcon } from "@/components/icons";
-import { SMIC_DEC_2026, smicJanvier2026, smicEnVigueur, smicDecembre2026, gainSmicDecembre } from "@/lib/smic-annonce";
+import { SMIC_DEC_2026, SMIC_JANVIER_2027, smicJanvier2026, smicEnVigueur, smicDecembre2026, gainSmicDecembre } from "@/lib/smic-annonce";
 
 // Montants « au 1er décembre » : décret n° 2026-1082 du 25 novembre 2026 (voir
 // src/lib/smic-annonce.ts). Horaire et mensuel officiels ; nets calculés par
@@ -30,10 +30,10 @@ const meta: GuideMeta = {
   slug: "smic-2027",
   titre: `SMIC 2027 : ${EUR2.format(apres.horaire)} brut de l'heure, ${EUR.format(apres.net)} net par mois`,
   sousTitre: `Les montants du SMIC au 1er décembre 2026 et en 2027, fixés par le décret du 25 novembre (+${HAUSSE} %) : horaire, mensuel, annuel, brut et net`,
-  chapo: `Le SMIC passe à ${EUR2.format(apres.horaire)} brut de l'heure au 1er décembre 2026, soit ${EUR2.format(apres.mensuel)} brut par mois pour 35 heures et environ ${EUR.format(apres.net)} net. Ce montant vaut aussi pour le début de 2027 : la revalorisation attendue pour le 1er janvier arrive un mois plus tôt. Annoncée le 9 novembre, la hausse de ${HAUSSE} % a été fixée par le décret n° 2026-1082 du 25 novembre 2026, publié au Journal officiel le 26 novembre. Le salaire minimum passe de ${EUR2.format(avant.mensuel)} à ${EUR2.format(apres.mensuel)} bruts par mois, soit près de ${EUR.format(apres.net)} nets : le SMIC franchit pour la première fois les 1 500 € nets.`,
+  chapo: `Le SMIC passe à ${EUR2.format(apres.horaire)} brut de l'heure au 1er décembre 2026, soit ${EUR2.format(apres.mensuel)} brut par mois pour 35 heures et environ ${EUR.format(apres.net)} net. Ce montant reste en vigueur au 1er janvier 2027, comme l'a confirmé le communiqué du conseil des ministres publié le 18 décembre : la revalorisation de janvier est arrivée un mois plus tôt. Annoncée le 9 novembre, la hausse de ${HAUSSE} % a été fixée par le décret n° 2026-1082 du 25 novembre 2026, publié au Journal officiel le 26 novembre. Le salaire minimum passe de ${EUR2.format(avant.mensuel)} à ${EUR2.format(apres.mensuel)} bruts par mois, soit près de ${EUR.format(apres.net)} nets : le SMIC franchit pour la première fois les 1 500 € nets.`,
   filAriane: "SMIC 2027",
   datePublished: "2026-08-23",
-  dateModified: "2026-11-30",
+  dateModified: "2026-12-28",
   tocItems: [
     { id: "montants", label: "Les nouveaux montants" },
     { id: "officiel", label: "Ce qui est officiel" },
@@ -50,7 +50,7 @@ const meta: GuideMeta = {
     },
     {
       q: "Quel sera le SMIC au 1er janvier 2027 ?",
-      r: `Sauf décision contraire, le même qu'au 1er décembre 2026 : le gouvernement présente cette hausse comme l'anticipation de la revalorisation annuelle du 1er janvier. Le Code du travail continue toutefois d'imposer un minimum légal à cette date (inflation des ménages modestes et moitié du gain de pouvoir d'achat du salaire ouvrier). Le décret du 25 novembre précise d'ailleurs que la hausse de décembre résulte de l'application anticipée de cette formule, complétée d'un coup de pouce : une seconde hausse au 1er janvier est donc peu probable.`,
+      r: `Le même qu'au 1er décembre 2026, hors Mayotte : ${EUR2.format(SMIC_JANVIER_2027.HORAIRE)} bruts de l'heure, soit ${EUR2.format(SMIC_JANVIER_2027.MENSUEL)} bruts par mois pour 35 heures. Le communiqué du conseil des ministres publié le 18 décembre 2026 l'écrit en toutes lettres : la hausse anticipée de décembre ayant dépassé ce que la formule légale aurait donné au 1er janvier, seul le SMIC de Mayotte est relevé à cette date, à ${EUR2.format(SMIC_JANVIER_2027.HORAIRE_MAYOTTE)} de l'heure (${EUR2.format(SMIC_JANVIER_2027.MENSUEL_MAYOTTE)} par mois).`,
     },
     {
       q: "Combien gagne-t-on en plus avec la hausse du SMIC de décembre 2026 ?",
@@ -71,6 +71,7 @@ const meta: GuideMeta = {
   ],
   sources: [
     { label: "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance, JO du 26 novembre 2026 (Légifrance)", href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987" },
+    { label: "Ministère du Travail — communiqué du conseil des ministres sur le relèvement du SMIC à Mayotte au 1er janvier 2027 (18 décembre 2026)", href: SMIC_JANVIER_2027.URL_SOURCE },
     { label: "franceinfo — SMIC : une hausse à 1 502 euros net dès le 1er décembre (9 novembre 2026)", href: "https://www.franceinfo.fr/economie/pouvoir-achat/smic-une-hausse-a-1-502-euros-net-des-le-1er-decembre-les-syndicats-reclament-davantage_8274533.html" },
     { label: "Business France — Revalorisation du Smic au 1er décembre 2026", href: "https://welcome.businessfrance.fr/actualites/19339/" },
     { label: "Service-Public.fr — SMIC : montants en vigueur (vérifié le 1er juin 2026)", href: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300" },
@@ -217,23 +218,24 @@ export default function Page() {
         </h2>
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
-            La hausse de décembre est présentée comme{" "}
-            <strong>l&apos;anticipation de la revalorisation annuelle</strong>{" "}
-            qui serait intervenue le 1er janvier 2027. En clair : il ne faut
-            pas s&apos;attendre à une seconde hausse de {HAUSSE} % un mois plus
-            tard. Le SMIC du 1er janvier 2027 devrait être celui du 1er
-            décembre 2026.
+            C&apos;est confirmé : <strong>pas de nouvelle hausse au 1er janvier
+            2027</strong>, sauf à Mayotte. Selon le communiqué du conseil des
+            ministres publié le 18 décembre 2026, la revalorisation anticipée
+            du 1er décembre a été supérieure à celle que la formule légale
+            aurait donnée au 1er janvier. Le SMIC reste donc à{" "}
+            {EUR2.format(SMIC_JANVIER_2027.HORAIRE)}{" "}bruts de l&apos;heure,
+            soit {EUR2.format(SMIC_JANVIER_2027.MENSUEL)}{" "}bruts par mois pour
+            35 heures, en métropole et dans les autres outre-mer.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
-            Le décret le confirme : la hausse de décembre résulte de
-            l&apos;application anticipée de la formule de revalorisation
-            annuelle, sur la base de l&apos;inflation prévue pour la fin
-            d&apos;année, à laquelle s&apos;ajoute un coup de pouce. Une
-            réserve, tout de même : le Code du travail fixe un minimum légal
-            pour le 1er janvier (voir la formule plus bas). Si l&apos;inflation
-            réelle de fin d&apos;année dépassait la prévision au point de
-            porter ce minimum au-dessus du niveau de décembre, un complément
-            serait dû.
+            À <strong>Mayotte</strong>, le SMIC brut passe au 1er janvier 2027
+            à {EUR2.format(SMIC_JANVIER_2027.HORAIRE_MAYOTTE)}{" "}de l&apos;heure,
+            contre {EUR2.format(SMIC_DEC_2026.HORAIRE_MAYOTTE)}{" "}depuis le 1er
+            décembre, soit {EUR2.format(SMIC_JANVIER_2027.MENSUEL_MAYOTTE)}{" "}
+            par mois (+{SMIC_JANVIER_2027.HAUSSE_MAYOTTE_PCT.toLocaleString("fr-FR", { minimumFractionDigits: 2 })}{" "}%).
+            Ce relèvement poursuit la convergence engagée en 2026 : il porte le
+            SMIC net mahorais à 90 % du SMIC net de l&apos;Hexagone, avec un
+            objectif d&apos;alignement d&apos;ici 2031.
           </p>
         </div>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-white shadow-md">
@@ -244,7 +246,8 @@ export default function Page() {
                 ["26 novembre 2026 ✓", "Décret n° 2026-1082 du 25 novembre publié au Journal officiel : 12,51 € de l'heure, 1 897,35 € par mois."],
                 ["Fin novembre 2026", "Rapport annuel du groupe d'experts sur le SMIC."],
                 ["1er décembre 2026", "Entrée en vigueur du nouveau SMIC, répercussion immédiate sur la grille des apprentis."],
-                ["1er janvier 2027", "Pas de nouvelle hausse attendue, sauf si le minimum légal dépasse le niveau de décembre."],
+                ["18 décembre 2026 ✓", "Communiqué du conseil des ministres : pas de hausse au 1er janvier 2027 hors Mayotte."],
+                ["1er janvier 2027", "SMIC inchangé à 12,51 € de l'heure ; Mayotte passe à 10,03 €."],
               ].map(([d, t]) => (
                 <tr key={d} className="border-b border-border last:border-b-0">
                   <td className="w-48 whitespace-nowrap px-5 py-3 font-semibold text-foreground">{d}</td>

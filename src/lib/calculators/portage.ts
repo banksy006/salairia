@@ -9,6 +9,7 @@
  */
 
 import societesData from "@/data/societes-portage.json";
+import { passMensuelAu } from "@/lib/pass-2027";
 
 export const PORTAGE_2026 = {
   // Plafond de la Sécurité sociale 2026, valeur mensuelle (annuel : 48 060 €).
@@ -56,7 +57,7 @@ export function salaireMinimumMensuel(statut: StatutPortage): number {
       : statut === "senior"
         ? PORTAGE_2026.SALAIRE_MIN_SENIOR_RATIO
         : PORTAGE_2026.SALAIRE_MIN_FORFAIT_JOURS_RATIO;
-  return PORTAGE_2026.PASS_MENSUEL * ratio;
+  return passMensuelAu() * ratio;
 }
 
 export function calculerPortage(

@@ -4,17 +4,24 @@ import GuideShell, { type GuideMeta } from "@/components/GuideShell";
 import { IconBadge, CalendarIcon, PercentIcon, InfoIcon, ScaleIcon, CalculatorIcon } from "@/components/icons";
 import { TAUX_REVALO_2027, GLISSEMENT_OCTOBRE_2026, DATE_PUBLICATION_INSEE } from "@/lib/revalorisation-2027";
 
-// Revalorisation différenciée des pensions de base pour 2027 : PLFSS 2027,
+// Revalorisation différenciée des pensions de base que proposait le PLFSS 2027,
 // art. 35 (Assemblée nationale n° 3211, déposé le 1er octobre 2026). Seuils
 // appréciés sur le montant mensuel total, au 31 décembre 2026, de toutes les
 // pensions de l'assuré (base et complémentaires). Vérifié le 8 octobre 2026.
+// Article supprimé : le texte définitif de la LFSS 2027, adopté le
+// 18 décembre 2026 (T.A. n° 412), indique « Articles 34 et 35 (Supprimés) »
+// et son annexe évoque la « revalorisation intégrale des pensions en 2027 ».
+// Lu le 28 décembre 2026. Loi pas encore promulguée.
 const SEUIL_PLEIN = 1_260;
 const SEUIL_LISSAGE = 1_281;
 const SEUIL_HAUT = 2_034;
-// Abattement de 10 % sur les pensions : plafond actuel par foyer et sous-plafond
-// proposé par le PLF 2027, art. 3, dès l'imposition des revenus 2026.
+// Abattement de 10 % sur les pensions : plafond actuel par foyer, et
+// sous-plafond de la loi de finances 2027 (texte définitif adopté le
+// 18 décembre 2026, T.A. n° 413, art. 7 : « dont 1 000 € au maximum au titre
+// des pensions de retraite »), dès l'imposition des revenus 2026. Le projet
+// initial (art. 3) proposait 3 000 €. Lu le 28 décembre 2026.
 const PLAFOND_ABATTEMENT_ACTUEL = 4_439;
-const PLAFOND_ABATTEMENT_PLF = 3_000;
+const PLAFOND_ABATTEMENT_PLF = 1_000;
 // Agirc-Arrco : +1,4 % au 1er novembre 2026, décidé par le conseil
 // d'administration du 14 octobre 2026 (communiqué de presse PDF du même
 // jour, lu le 3 novembre 2026). Formule de référence de l'accord de 2023 :
@@ -27,13 +34,14 @@ const AGIRC_POINT_AVANT = 1.4386;
 const AGIRC_POINT_APRES = Math.round(AGIRC_POINT_AVANT * (1 + AGIRC_HAUSSE) * 10_000) / 10_000;
 const EUR4 = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 4, maximumFractionDigits: 4 });
 
-// Barème proposé par le PLF 2027 (art. 2) pour l'impôt sur les revenus 2026,
-// décote « couple » comprise — utilisé pour l'exemple de l'abattement.
+// Barème de la loi de finances 2027 (T.A. n° 413, art. 2, +2,2 %) pour
+// l'impôt sur les revenus 2026, décote « couple » comprise — utilisé pour
+// l'exemple de l'abattement.
 const BAREME_2027_PLF = [
-  { jusqu: 11_844, taux: 0 },
-  { jusqu: 30_200, taux: 0.11 },
-  { jusqu: 86_353, taux: 0.3 },
-  { jusqu: 185_737, taux: 0.41 },
+  { jusqu: 11_855, taux: 0 },
+  { jusqu: 30_230, taux: 0.11 },
+  { jusqu: 86_438, taux: 0.3 },
+  { jusqu: 185_919, taux: 0.41 },
   { jusqu: Infinity, taux: 0.45 },
 ];
 const DECOTE_COUPLE_2027 = 1_513;
@@ -75,15 +83,15 @@ const TAUX = PCT1(TAUX_REVALO_2027);
 
 const meta: GuideMeta = {
   slug: "revalorisation-retraites-2027",
-  titre: "Revalorisation des retraites 2027 : +1,8 %, et le gel supprimé par le Sénat",
-  sousTitre: `+${TAUX} % pour toutes les pensions de base si le vote du Sénat tient : il a supprimé le 16 novembre le gel prévu au-dessus de ${EUR.format(SEUIL_PLEIN)}. Le texte n'est pas encore définitif`,
-  chapo: `Chaque automne, la même question : de combien les retraites vont-elles augmenter ? L'inflation qui sert de base au calcul est connue : appliquée aux indices publiés par l'INSEE le ${DATE_PUBLICATION_INSEE}, la règle légale donne +${TAUX} %. Le gouvernement voulait réserver cette hausse aux retraités dont l'ensemble des pensions ne dépasse pas ${EUR.format(SEUIL_PLEIN)} par mois et geler les autres. Le Sénat a supprimé cette mesure le 16 novembre 2026, à l'unanimité des votants, après que les députés l'avaient retirée en commission. Le budget n'est pas encore adopté : voici où en est le texte, et ce que chaque scénario change pour vous. La complémentaire Agirc-Arrco, elle, a augmenté de 1,4 % au 1er novembre.`,
+  titre: "Revalorisation des retraites 2027 : +1,8 % pour toutes les pensions, le gel abandonné",
+  sousTitre: `+${TAUX} % selon la règle légale pour toutes les pensions de base : le texte définitif du budget de la Sécurité sociale, adopté le 18 décembre 2026, ne contient plus le gel prévu au-dessus de ${EUR.format(SEUIL_PLEIN)}. En contrepartie, l'abattement fiscal des retraités est limité à ${EUR.format(PLAFOND_ABATTEMENT_PLF)}`,
+  chapo: `Chaque automne, la même question : de combien les retraites vont-elles augmenter ? L'inflation qui sert de base au calcul est connue : appliquée aux indices publiés par l'INSEE le ${DATE_PUBLICATION_INSEE}, la règle légale donne +${TAUX} %. Le gouvernement voulait réserver cette hausse aux retraités dont l'ensemble des pensions ne dépasse pas ${EUR.format(SEUIL_PLEIN)} par mois et geler les autres. Le Sénat a supprimé cette mesure le 16 novembre 2026, et le texte définitif adopté par l'Assemblée nationale le 18 décembre ne l'a pas rétablie : son annexe parle de « revalorisation intégrale des pensions en 2027 ». La contrepartie est fiscale : la loi de finances limite à ${EUR.format(PLAFOND_ABATTEMENT_PLF)} l'abattement de 10 % sur les pensions de retraite. Les deux lois ne sont pas encore promulguées, et le coefficient officiel sera publié par la CNAV. La complémentaire Agirc-Arrco, elle, a augmenté de 1,4 % au 1er novembre.`,
   filAriane: "Retraites 2027",
   datePublished: "2026-08-25",
-  dateModified: "2026-11-26",
+  dateModified: "2026-12-28",
   tocItems: [
     { id: "deux", label: "Les deux revalorisations" },
-    { id: "base", label: "Le gel prévu, puis supprimé" },
+    { id: "base", label: "Le gel prévu, puis abandonné" },
     { id: "complementaire", label: "L'Agirc-Arrco" },
     { id: "impot", label: "L'abattement de 10 %" },
     { id: "concret", label: "Ce que ça change, profil par profil" },
@@ -91,26 +99,28 @@ const meta: GuideMeta = {
   faq: [
     {
       q: "Les retraites vont-elles augmenter en janvier 2027 ?",
-      r: `Toutes, si la suppression votée par le Sénat le 16 novembre 2026 est maintenue : les pensions de base suivront alors la règle légale, soit +${TAUX} % selon notre calcul. Le texte initial du gouvernement, lui, prévoyait autre chose. Son article 35 dérogeait à l'indexation automatique : les pensions de base seraient revalorisées sur l'inflation si le total mensuel de vos pensions — base et complémentaires — ne dépasse pas ${EUR.format(SEUIL_PLEIN)} au 31 décembre 2026. Entre ${EUR.format(SEUIL_PLEIN)} et ${EUR.format(SEUIL_LISSAGE)}, une hausse réduite, fixée par décret, évite un effet de seuil. Au-delà, le coefficient serait fixé à 1 — c'est-à-dire aucune hausse — tant qu'un décret n'en décide pas autrement. Le budget n'est pas définitif : la commission mixte paritaire a échoué le 26 novembre 2026, une nouvelle lecture s'ouvre à l'Assemblée nationale, qui aura le dernier mot.`,
+      r: `Toutes, d'après le texte définitif de la loi de financement de la Sécurité sociale adopté le 18 décembre 2026 : l'article qui gelait une partie des pensions a été supprimé, et les pensions de base suivent la règle légale, soit +${TAUX} % selon notre calcul (l'annexe de la loi retient 1,8 % en moyenne annuelle). Le coefficient officiel sera fixé par la CNAV, et la loi n'est pas encore promulguée. Pour mémoire, le texte initial du gouvernement prévoyait autre chose. Son article 35 dérogeait à l'indexation automatique : les pensions de base seraient revalorisées sur l'inflation si le total mensuel de vos pensions — base et complémentaires — ne dépasse pas ${EUR.format(SEUIL_PLEIN)} au 31 décembre 2026. Entre ${EUR.format(SEUIL_PLEIN)} et ${EUR.format(SEUIL_LISSAGE)}, une hausse réduite, fixée par décret, évite un effet de seuil. Au-delà, le coefficient serait fixé à 1 — c'est-à-dire aucune hausse — tant qu'un décret n'en décide pas autrement.`,
     },
     {
-      q: "Comment savoir si je suis sous le seuil de 1 260 € ?",
-      r: "Le texte retient le montant mensuel total, au 31 décembre 2026, de toutes les pensions de vieillesse servies par les régimes légaux ou légalement obligatoires : votre retraite de base, mais aussi l'Agirc-Arrco ou l'Ircantec, les pensions de réversion, ainsi que leurs majorations et accessoires — à l'exception de la majoration pour tierce personne. C'est donc le cumul qui compte, pas la seule pension de base. Selon l'exposé des motifs, le seuil de 1 281 € correspond au niveau de pension garanti après une carrière complète.",
+      q: "Le seuil de 1 260 € compte-t-il encore ?",
+      r: "Non, puisque l'article a été supprimé du texte définitif. Pour mémoire, le projet retenait le montant mensuel total, au 31 décembre 2026, de toutes les pensions de vieillesse servies par les régimes légaux ou légalement obligatoires : votre retraite de base, mais aussi l'Agirc-Arrco ou l'Ircantec, les pensions de réversion, ainsi que leurs majorations et accessoires — à l'exception de la majoration pour tierce personne. C'est donc le cumul qui compte, pas la seule pension de base. Selon l'exposé des motifs, le seuil de 1 281 € correspond au niveau de pension garanti après une carrière complète.",
     },
     {
       q: "Le gel des pensions peut-il encore revenir ?",
-      r: `Oui, mais il a perdu beaucoup de terrain. Le 16 novembre 2026, le Sénat a supprimé l'article 35 par 329 voix pour, aucune contre et 15 abstentions, avec l'accord du gouvernement ; il a adopté l'ensemble du texte le 18 novembre. À l'Assemblée nationale, l'article avait déjà été retiré en commission, et le texte rejeté en séance le 23 octobre avant d'arriver aux dépenses. Reste la suite de la procédure : la commission mixte paritaire réunie le 26 novembre n'a pas trouvé de texte commun. Chaque chambre relit donc le texte, en commençant par l'Assemblée nationale, dont la commission des affaires sociales l'examine dès la semaine suivante, et l'Assemblée tranchera en dernier. Le gouvernement peut aussi recourir au 49.3 avec un texte de son choix ; et si le budget était appliqué par ordonnance, passé le délai constitutionnel du 26 novembre, ce serait a priori sur la base du texte initial, qui contient le gel. Enfin, la suppression a une contrepartie annoncée : les sénateurs entendent la financer, dans le projet de loi de finances, par la suppression totale de l'abattement fiscal de 10 % des retraités. Le précédent rassure : le budget 2026 prévoyait déjà un gel, abandonné au Parlement, et les pensions de base avaient été revalorisées de 0,9 % au 1er janvier 2026.`,
+      r: `Pas pour 2027, sauf nouvelle loi. Le Sénat a supprimé l'article 35 le 16 novembre 2026 par 329 voix pour, aucune contre et 15 abstentions ; la commission mixte paritaire a échoué le 26 novembre, et l'Assemblée nationale a adopté le texte définitif le 18 décembre, sans rétablir le gel : le texte indique « Articles 34 et 35 (Supprimés) ». La loi n'est pas encore promulguée : le Conseil constitutionnel peut censurer des articles, mais pas réintroduire une mesure supprimée. La contrepartie a été prise dans la loi de finances : l'abattement fiscal de 10 % des retraités est limité à ${EUR.format(PLAFOND_ABATTEMENT_PLF)} au titre des pensions de retraite.`,
     },
     {
-      q: "L'Agirc-Arrco est-elle concernée par ce gel ?",
-      r: "Non : l'article 35 vise les régimes de base. La complémentaire Agirc-Arrco est pilotée par les partenaires sociaux, qui fixent la valeur du point au 1er novembre dans le cadre de leur accord — l'inflation prévue, minorée le cas échéant d'un facteur de soutenabilité pouvant aller jusqu'à 0,4 point. Réuni le 14 octobre 2026, le conseil d'administration a décidé une hausse de 1,4 % au 1er novembre 2026 — 0,2 point sous la formule de référence de 1,6 % (2 % d'inflation prévue moins 0,4 point de soutenabilité), après une année 2025 sans revalorisation. En revanche, le montant de votre Agirc-Arrco compte dans le total qui détermine si votre pension de base est revalorisée.",
+      q: "L'Agirc-Arrco était-elle concernée par ce gel ?",
+      r: "Non : l'article 35 visait les régimes de base. La complémentaire Agirc-Arrco est pilotée par les partenaires sociaux, qui fixent la valeur du point au 1er novembre dans le cadre de leur accord — l'inflation prévue, minorée le cas échéant d'un facteur de soutenabilité pouvant aller jusqu'à 0,4 point. Réuni le 14 octobre 2026, le conseil d'administration a décidé une hausse de 1,4 % au 1er novembre 2026 — 0,2 point sous la formule de référence de 1,6 % (2 % d'inflation prévue moins 0,4 point de soutenabilité), après une année 2025 sans revalorisation. Dans le texte initial, le montant de votre Agirc-Arrco comptait en revanche dans le total qui déterminait si votre pension de base était revalorisée.",
     },
     {
       q: "Les retraités paieront-ils plus d'impôt en 2027 ?",
-      r: `Une partie d'entre eux. L'article 3 du projet de loi de finances plafonnerait à ${EUR.format(PLAFOND_ABATTEMENT_PLF)} par foyer l'abattement de 10 % sur les pensions de retraite, contre ${EUR.format(PLAFOND_ABATTEMENT_ACTUEL)} aujourd'hui, dès l'imposition des revenus 2026. La mesure est sans effet en dessous d'environ 30 000 € de pensions annuelles par foyer ; elle toucherait 4,6 millions de foyers selon l'évaluation du gouvernement. Les pensions d'invalidité et les pensions alimentaires ne sont pas concernées.`,
+      r: `Beaucoup d'entre eux. La loi de finances adoptée le 18 décembre 2026 (article 7) limite à ${EUR.format(PLAFOND_ABATTEMENT_PLF)} au maximum par foyer l'abattement de 10 % au titre des pensions de retraite, contre ${EUR.format(PLAFOND_ABATTEMENT_ACTUEL)} aujourd'hui, dès l'imposition des revenus 2026 — le projet initial proposait 3 000 €. Le plafond de ${EUR.format(PLAFOND_ABATTEMENT_PLF)} est atteint dès 10 000 € de pensions annuelles par foyer. Exception pour les revenus 2026 : les foyers qui ont perçu des pensions en 2025 et dont l'impôt sur les revenus 2025 était inférieur au seuil de mise en recouvrement gardent l'ancienne règle. Le gouvernement doit remettre au Parlement, avant le 31 janvier 2027, un rapport sur la réversibilité de la mesure. La loi n'est pas encore promulguée.`,
     },
   ],
   sources: [
+    { label: "Loi de financement de la Sécurité sociale pour 2027 — texte définitif adopté le 18 décembre 2026, T.A. n° 412 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0412_texte-adopte-provisoire.pdf" },
+    { label: "Loi de finances pour 2027 — texte définitif adopté le 18 décembre 2026, T.A. n° 413, art. 7 : abattement des retraités (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0413_texte-adopte-provisoire.pdf" },
     { label: "Public Sénat — budget 2027 de la Sécurité sociale : échec de la commission mixte paritaire (26 novembre 2026)", href: "https://www.publicsenat.fr/actualites/politique/budget-2027-de-la-securite-sociale-echec-de-la-tentative-de-compromis-entre-deputes-et-senateurs" },
     { label: "Projet de loi de financement de la Sécurité sociale pour 2027, n° 3211, art. 35 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3211_projet-loi" },
     { label: "Projet de loi de finances pour 2027, n° 3210, art. 3 — abattement des retraités (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi.pdf" },
@@ -127,12 +137,12 @@ const meta: GuideMeta = {
 };
 
 export const metadata: Metadata = {
-  title: "Revalorisation des retraites 2027 : +1,8 %, le Sénat supprime le gel des pensions",
-  description: `Inflation de référence : +${TAUX} % au 1er janvier 2027. Le Sénat a supprimé le 16 novembre le gel des pensions au-dessus de ${EUR.format(SEUIL_PLEIN)} prévu par le gouvernement ; le texte n'est pas définitif. L'Agirc-Arrco a décidé +1,4 % au 1er novembre. Abattement de 10 % plafonné à ${EUR.format(PLAFOND_ABATTEMENT_PLF)}. Mécanisme, seuils et effet chiffré par profil.`,
+  title: "Revalorisation des retraites 2027 : +1,8 % pour toutes les pensions, gel abandonné",
+  description: `Inflation de référence : +${TAUX} % au 1er janvier 2027 pour toutes les pensions de base : le texte définitif du budget de la Sécurité sociale, adopté le 18 décembre, ne contient plus le gel prévu par le gouvernement. Abattement fiscal de 10 % limité à ${EUR.format(PLAFOND_ABATTEMENT_PLF)}. Agirc-Arrco +1,4 % au 1er novembre. Effet chiffré par profil.`,
   alternates: { canonical: `/guides/${meta.slug}` },
   openGraph: {
-    title: "Retraites 2027 : +1,8 %, et le gel supprimé par le Sénat",
-    description: "Ce que change le vote du Sénat du 16 novembre, et ce qui peut encore bouger d'ici la fin du budget.",
+    title: "Retraites 2027 : +1,8 % pour toutes les pensions, le gel abandonné",
+    description: "Ce que disent les textes définitifs adoptés le 18 décembre : pensions, abattement fiscal, Agirc-Arrco.",
     url: `/guides/${meta.slug}`,
   },
 };
@@ -157,9 +167,9 @@ export default function Page() {
             <tbody>
               {[
                 ["Date", "1er janvier 2027", "1er novembre 2026"],
-                ["Qui décide", "La loi — mais le PLFSS 2027 déroge à l'indexation automatique pour 2027", "Le conseil d'administration paritaire du régime"],
+                ["Qui décide", "La loi : coefficient légal, publié par la CNAV", "Le conseil d'administration paritaire du régime"],
                 ["Sur quelle base", `Inflation moyenne hors tabac, novembre 2025 → octobre 2026 : +${TAUX} % (calcul Salairia sur les indices INSEE du ${DATE_PUBLICATION_INSEE})`, "Inflation prévue, minorée d'un facteur de soutenabilité (jusqu'à −0,4 pt)"],
-                ["Ce qui est décidé", `Rien de définitif. Le gouvernement proposait un gel au-delà de ${EUR.format(SEUIL_LISSAGE)}/mois ; le Sénat l'a supprimé le 16 novembre. Sans gel : +${TAUX} % pour tous`, "+1,4 % au 1er novembre 2026, décidé le 14 octobre (formule de référence : 1,6 %)"],
+                ["Ce qui est décidé", `Gel abandonné dans le texte définitif du 18 décembre (loi pas encore promulguée) : +${TAUX} % pour tous selon la règle légale, coefficient officiel attendu de la CNAV`, "+1,4 % au 1er novembre 2026, décidé le 14 octobre (formule de référence : 1,6 %)"],
                 ["Précédents récents", "Gel proposé pour 2026 puis abandonné : +0,9 % au 1er janvier 2026", "0 % en novembre 2025"],
               ].map(([k, a, b]) => (
                 <tr key={k} className="border-b border-border align-top last:border-b-0">
@@ -176,7 +186,7 @@ export default function Page() {
       <section id="base" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">
           <IconBadge><PercentIcon className="w-4 h-4" /></IconBadge>
-          Le texte du gouvernement : une revalorisation à trois étages
+          Le texte initial du gouvernement : une revalorisation à trois étages (abandonnée)
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
@@ -211,17 +221,16 @@ export default function Page() {
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             <strong>Le Sénat a supprimé cette mesure le 16 novembre 2026</strong>,
             par 329 voix pour et aucune contre, avec l&apos;accord du
-            gouvernement. Les députés l&apos;avaient déjà retirée en commission.
-            Le budget n&apos;est pas encore adopté : la commission mixte
-            paritaire du 26 novembre a échoué, une nouvelle lecture
-            commence à l&apos;Assemblée nationale, qui aura le dernier mot,
-            et le gouvernement peut toujours recourir au 49.3. Les sénateurs ont aussi annoncé une contrepartie : financer
-            cette suppression en supprimant totalement l&apos;abattement fiscal
-            de 10 % des retraités dans le projet de loi de finances, ce qui
-            alourdirait l&apos;impôt des retraités imposables. Le budget 2026 avait connu le même sort : un gel proposé,
-            puis abandonné, et des pensions revalorisées de 0,9 % au 1er
-            janvier 2026. Nous suivons ce dossier
-            jusqu&apos;au vote dans notre{" "}
+            gouvernement, et le texte définitif adopté par l&apos;Assemblée
+            nationale le 18 décembre ne l&apos;a pas rétablie. Sa contrepartie
+            est fiscale : la loi de finances limite à{" "}
+            {EUR.format(PLAFOND_ABATTEMENT_PLF)}{" "}l&apos;abattement de 10 % sur
+            les pensions de retraite (voir plus bas). Les deux lois ne sont
+            pas encore promulguées. Le
+            budget 2026 avait connu le même sort : un gel proposé, puis
+            abandonné, et des pensions revalorisées de 0,9 % au 1er janvier
+            2026. Nous suivons ce dossier jusqu&apos;à la publication au Journal
+            officiel dans notre{" "}
             <Link href="/guides/ce-qui-change-1er-janvier-2027" className="text-primary underline-offset-4 hover:underline">
               récapitulatif du 1er janvier 2027
             </Link>
@@ -256,7 +265,7 @@ export default function Page() {
             {EUR4.format(AGIRC_POINT_AVANT)}{" "}à{" "}
             <strong>{EUR4.format(AGIRC_POINT_APRES)}</strong>{" "}(1,4386 × 1,014),
             après deux ans sans hausse — visible depuis le virement du 2 novembre.
-            L&apos;article 35 du PLFSS ne la concerne pas. Rappel utile : la
+            L&apos;article 35 du projet de loi ne la concernait pas. Rappel utile : la
             valeur d&apos;<em>achat</em>{" "}du point (pour les actifs qui cotisent)
             évolue séparément — une hausse de la première n&apos;améliore pas le
             rendement de la seconde. Fait nouveau : le conseil n&apos;a pas
@@ -269,27 +278,30 @@ export default function Page() {
       <section id="impot" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">
           <IconBadge><CalculatorIcon className="w-4 h-4" /></IconBadge>
-          Côté impôt : l&apos;abattement de 10 % plafonné à {EUR.format(PLAFOND_ABATTEMENT_PLF)}
+          Côté impôt : l&apos;abattement de 10 % limité à {EUR.format(PLAFOND_ABATTEMENT_PLF)}
         </h2>
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
             Les pensions de retraite bénéficient d&apos;un abattement de 10 %
             avant le calcul de l&apos;impôt, plafonné aujourd&apos;hui à{" "}
-            {EUR.format(PLAFOND_ABATTEMENT_ACTUEL)}{" "}par foyer. Le projet de loi
-            de finances (article 3) ajouterait un sous-plafond de{" "}
-            <strong>{EUR.format(PLAFOND_ABATTEMENT_PLF)}</strong>{" "}pour les
-            pensions de retraite, dès l&apos;impôt payé en 2027 sur les revenus
-            2026. Sans effet en dessous d&apos;environ 30 000 € de pensions
-            annuelles par foyer ; 4,6 millions de foyers concernés selon
-            l&apos;évaluation préalable.
+            {EUR.format(PLAFOND_ABATTEMENT_ACTUEL)}{" "}par foyer. La loi de
+            finances adoptée le 18 décembre 2026 (article 7) le limite à{" "}
+            <strong>{EUR.format(PLAFOND_ABATTEMENT_PLF)}</strong>{" "}au maximum
+            au titre des pensions de retraite, dès l&apos;impôt payé en 2027 sur
+            les revenus 2026 — le projet initial proposait 3 000 €. Le plafond
+            est atteint dès 10 000 € de pensions annuelles par foyer. Les foyers
+            retraités dont l&apos;impôt sur les revenus 2025 était inférieur au
+            seuil de mise en recouvrement gardent l&apos;ancienne règle pour les
+            revenus 2026. La loi n&apos;est pas encore
+            promulguée.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Exemple : un couple de retraités percevant chacun 1 800 € de
             pensions imposables par mois, soit {EUR.format(PENSIONS_COUPLE)}{" "}par
-            an. Son abattement passerait de{" "}
+            an. Son abattement passe de{" "}
             {EUR.format(abattement(PLAFOND_ABATTEMENT_ACTUEL))}{" "}à{" "}
             {EUR.format(abattement(PLAFOND_ABATTEMENT_PLF))}. Avec le barème
-            proposé pour 2027, son impôt passerait de{" "}
+            2027 adopté, son impôt passerait de{" "}
             {EUR.format(IMPOT_ACTUEL)}{" "}à <strong>{EUR.format(IMPOT_PLF)}</strong>,
             soit {EUR.format(IMPOT_PLF - IMPOT_ACTUEL)}{" "}de plus — la décote, qui
             se réduit quand l&apos;impôt augmente, amplifie l&apos;effet à ce
@@ -307,8 +319,8 @@ export default function Page() {
           L&apos;INSEE a publié le {DATE_PUBLICATION_INSEE} le dernier indice
           qui manquait. Appliquée à ces indices, la règle légale donne{" "}
           <strong>+{TAUX} %</strong> sur la pension de base. Voici ce que cela
-          représente pour trois profils, et ce que le texte du gouvernement
-          leur laisse par défaut :
+          représente pour trois profils, et ce que le texte initial du
+          gouvernement, abandonné, leur aurait laissé :
         </p>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-white shadow-md">
           <table className="w-full min-w-[40rem] text-left text-sm">
@@ -318,7 +330,7 @@ export default function Page() {
                 <th className="px-5 py-4 text-right">Base + complémentaire</th>
                 <th className="px-5 py-4 text-right">Agirc-Arrco +1,4 % (nov. 2026)</th>
                 <th className="px-5 py-4 text-right">Hausse pleine (+{TAUX} %)</th>
-                <th className="px-5 py-4 text-right">Si le gel revenait</th>
+                <th className="px-5 py-4 text-right">Texte initial (abandonné)</th>
               </tr>
             </thead>
             <tbody>
@@ -345,13 +357,11 @@ export default function Page() {
         </div>
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
-            Lecture : si la suppression votée par le Sénat tient, les trois
-            profils reçoivent la hausse pleine. Si le gel du gouvernement
-            revenait, le profil non-cadre, dont le total des pensions dépasse
-            le seuil, perdrait {EUR2.format(PROFILS[1].hausse)}{" "}par mois, soit{" "}
-            {EUR.format(PROFILS[1].hausse * 12)}{" "}sur l&apos;année. Le gel ne fait
-            pas baisser la pension en euros, mais il la fait baisser en pouvoir
-            d&apos;achat du montant de l&apos;inflation.
+            Lecture : avec le texte définitif, les trois profils reçoivent la
+            hausse pleine. Avec le texte initial, le profil non-cadre, dont le
+            total des pensions dépasse le seuil, aurait perdu{" "}
+            {EUR2.format(PROFILS[1].hausse)}{" "}par mois, soit{" "}
+            {EUR.format(PROFILS[1].hausse * 12)}{" "}sur l&apos;année.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Ne confondez pas ce taux avec les +

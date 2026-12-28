@@ -42,3 +42,13 @@ export const PASS_HORAIRE_2026 = 30;
 // Gratification minimale des stagiaires : 15 % du plafond horaire
 // (C. éduc., art. D124-6).
 export const TAUX_GRATIFICATION_STAGE = 0.15;
+
+// Plafond mensuel applicable à une date : 4 005 € (arrêté du 22 décembre 2025)
+// jusqu'au 31 décembre 2026, PASS_2027.MENSUEL ensuite. Les simulateurs
+// calculent côté navigateur : le 1er janvier ils basculent seuls, sans
+// redéploiement. SALAIRE_2026.PASS_MENSUEL garde la valeur 2026, que
+// plusieurs pages citent pour comparer.
+const DEBUT_2027 = Date.parse("2027-01-01T00:00:00+01:00");
+export function passMensuelAu(date: Date = new Date()): number {
+  return date.getTime() >= DEBUT_2027 ? PASS_2027.MENSUEL : 4_005;
+}

@@ -4,23 +4,26 @@ import GuideShell, { type GuideMeta } from "@/components/GuideShell";
 import ServiceBouton from "@/components/services/ServiceBouton";
 import { IconBadge, CalendarIcon, EuroIcon, CompassIcon, InfoIcon } from "@/components/icons";
 import { SALAIRE_2026 } from "@/lib/calculators/salaire-brut-net";
-import { smicDecembre2026 } from "@/lib/smic-annonce";
+import { smicDecembre2026, SMIC_JANVIER_2027 } from "@/lib/smic-annonce";
+import { PASS_2027 } from "@/lib/pass-2027";
 
-// Valeurs prévisionnelles et mesures des projets de textes déposés le 1er
-// octobre 2026 (PLF n° 3210, PLFSS n° 3211). Elles ne sont pas votées : les
-// simulateurs continuent d'appliquer les constantes 2026.
-// PASS 2027 : estimation de la Commission des comptes de la Sécurité sociale
-// (octobre 2026), relayée par la Revue fiduciaire le 7 octobre 2026.
-const PASS_2027_M = 4_075;
-const PASS_2027_A = 48_900;
+// Mise à jour du 28 décembre 2026. Lois de finances : textes définitifs
+// adoptés par l'Assemblée nationale le 18 décembre 2026 (LF : T.A. n° 413 ;
+// LFSS : T.A. n° 412), lus ce jour-là, pas encore promulgués. Les lignes
+// marquées « Voté » ont été vérifiées dans ces textes ; les autres restent au
+// statut du projet. PASS 2027 : arrêté du 18 novembre 2026 (voir pass-2027.ts),
+// confirmé par la circulaire Cnav n° 2026-40 du 21 décembre 2026.
+const PASS_2027_M = PASS_2027.MENSUEL;
+const PASS_2027_A = PASS_2027.ANNUEL;
 
 const EUR = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const EUR2 = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 2 });
 
-type Statut = "acquis" | "projet" | "estimation" | "attente";
+type Statut = "acquis" | "vote" | "projet" | "estimation" | "attente";
 
 const STATUTS: Record<Statut, { label: string; className: string }> = {
   acquis: { label: "Acquis", className: "bg-accent/10 text-accent" },
+  vote: { label: "Voté, pas encore promulgué", className: "bg-primary/10 text-primary" },
   projet: { label: "Projet de loi", className: "bg-amber-100 text-amber-900" },
   estimation: { label: "Estimation officielle", className: "bg-primary/10 text-primary" },
   attente: { label: "Texte attendu", className: "bg-muted text-muted-foreground" },
@@ -29,11 +32,11 @@ const STATUTS: Record<Statut, { label: string; className: string }> = {
 const meta: GuideMeta = {
   slug: "ce-qui-change-1er-janvier-2027",
   titre: "Ce qui change pour votre argent au 1er janvier 2027",
-  sousTitre: "Impôt, retraites, plafond Sécu, PPV, indemnités, micro-entreprise : ce que prévoient les textes déposés le 1er octobre, mis à jour texte par texte",
-  chapo: "Chaque 1er janvier, une dizaine de paramètres qui pilotent votre paie, vos cotisations et votre impôt sont refixés. Pour 2027, la photo s'est précisée le 1er octobre 2026 avec le dépôt du projet de loi de finances et du projet de loi de financement de la Sécurité sociale : barème de l'impôt relevé de 2,1 %, revalorisation des retraites réservée aux petites pensions, plafond unique pour les indemnités de rupture, prime d'activité gelée. Cette page distingue ce qui est acquis, ce qui n'est encore qu'un projet, et ce qui reste à publier — avec un lien vers notre analyse détaillée de chaque sujet.",
+  sousTitre: "Impôt, retraites, plafond Sécu, PPV, indemnités, micro-entreprise : ce que disent les textes adoptés le 18 décembre, vérifiés texte par texte",
+  chapo: "Chaque 1er janvier, une dizaine de paramètres qui pilotent votre paie, vos cotisations et votre impôt sont refixés. Pour 2027, les deux lois budgétaires ont été définitivement adoptées le 18 décembre 2026 : barème de l'impôt relevé de 2,2 %, pensions de base revalorisées pour tous, abattement fiscal des retraités limité à 1 000 €, plafond unique pour les indemnités de rupture. Le plafond de la Sécurité sociale est fixé à 4 075 € par mois et le SMIC ne bouge pas au 1er janvier, sauf à Mayotte. Cette page distingue ce qui est acquis, ce qui est voté mais pas encore promulgué, et ce qui reste à publier — avec un lien vers notre analyse détaillée de chaque sujet.",
   filAriane: "1er janvier 2027",
   datePublished: "2026-08-25",
-  dateModified: "2026-11-30",
+  dateModified: "2026-12-28",
   tocItems: [
     { id: "salaries", label: "Pour les salariés" },
     { id: "independants", label: "Pour les indépendants" },
@@ -42,16 +45,16 @@ const meta: GuideMeta = {
   ],
   faq: [
     {
-      q: "Que contient le budget 2027 présenté le 1er octobre 2026 ?",
-      r: "Pour les ménages, cinq mesures principales : l'indexation de 2,1 % du barème de l'impôt sur le revenu, une revalorisation des pensions de base réservée aux retraités dont l'ensemble des pensions ne dépasse pas 1 260 € par mois (mesure supprimée par le Sénat le 16 novembre), un plafond unique d'exonération des indemnités de rupture égal au plafond de la Sécurité sociale, le plafonnement à 3 000 € de l'abattement de 10 % des retraités, et l'absence de revalorisation de la prime d'activité en 2027. Ce sont des projets : le Parlement peut les modifier jusqu'au vote définitif.",
+      q: "Que contient le budget 2027 adopté le 18 décembre 2026 ?",
+      r: "Pour les ménages, d'après les textes définitifs adoptés par l'Assemblée nationale : l'indexation de 2,2 % du barème de l'impôt sur le revenu (2,1 % dans le projet), la revalorisation de toutes les pensions de base (le gel prévu au-delà de 1 260 € par mois a été supprimé), l'abattement de 10 % des retraités limité à 1 000 € au titre des pensions de retraite (3 000 € dans le projet), et l'imposition, au-delà du plafond de la Sécurité sociale, des indemnités de rupture. Les deux lois ne sont pas encore promulguées : le Conseil constitutionnel peut encore censurer des articles.",
     },
     {
       q: "Quels changements sont déjà certains au 1er janvier 2027 ?",
-      r: "Peu, à ce stade. Sont acquis parce que déjà votés : la fin du régime simplifié de TVA (loi de finances pour 2025), qui fait passer les entreprises concernées à des déclarations trimestrielles, et le maintien des plafonds de la micro-entreprise jusqu'en 2028. Est annoncée, dans l'attente de son décret : la hausse du SMIC de 1,6 %, avancée au 1er décembre 2026. Est certaine dans son principe mais pas encore chiffrée : la revalorisation du plafond de la Sécurité sociale (arrêté de fin d'année, estimé à 4 075 € par mois). Tout le reste — barème, retraites, indemnités de rupture, prime de partage de la valeur — dépend du vote des lois de finances.",
+      r: "Sont acquis : le SMIC, inchangé à 12,51 € de l'heure au 1er janvier 2027 hors Mayotte (communiqué du conseil des ministres du 18 décembre), le plafond de la Sécurité sociale à 4 075 € par mois (arrêté du 18 novembre 2026), la fin du régime simplifié de TVA (loi de finances pour 2025) et le maintien des plafonds de la micro-entreprise jusqu'en 2028. Sont votés mais pas encore promulgués : le barème de l'impôt, la revalorisation des retraites, l'abattement des retraités et les indemnités de rupture. Le reste — prime de partage de la valeur, titres-restaurant, prime d'activité — figure ici au statut que nous avons pu vérifier.",
     },
     {
       q: "Mon salaire net va-t-il changer au 1er janvier 2027 ?",
-      r: `Trois mécanismes peuvent le faire bouger sans que rien ne change sur votre contrat : une modification des cotisations ou de leurs assiettes (aucune hausse de taux salariale n'est prévue dans le PLFSS 2027), le déplacement de la frontière tranche 1 / tranche 2 avec le nouveau plafond de la Sécurité sociale — ${EUR.format(PASS_2027_M)} par mois selon l'estimation officielle, contre ${EUR.format(SALAIRE_2026.PASS_MENSUEL)} — et les grilles de taux neutre du prélèvement à la source, relevées par le PLF, si votre employeur n'a pas de taux personnalisé. Votre taux de PAS personnalisé, lui, ne change pas en janvier : il a été fixé en septembre.`,
+      r: `Trois mécanismes peuvent le faire bouger sans que rien ne change sur votre contrat : une modification des cotisations ou de leurs assiettes (aucune hausse de taux salariale n'est prévue dans le PLFSS 2027), le déplacement de la frontière tranche 1 / tranche 2 avec le nouveau plafond de la Sécurité sociale — ${EUR.format(PASS_2027_M)} par mois en 2027 selon l'arrêté du 18 novembre 2026, contre ${EUR.format(SALAIRE_2026.PASS_MENSUEL)} — et les grilles de taux neutre du prélèvement à la source, relevées par la loi de finances adoptée le 18 décembre, si votre employeur n'a pas de taux personnalisé. Votre taux de PAS personnalisé, lui, ne change pas en janvier : il a été fixé en septembre.`,
     },
     {
       q: "Les plafonds et les taux de la micro-entreprise changent-ils en 2027 ?",
@@ -59,19 +62,22 @@ const meta: GuideMeta = {
     },
     {
       q: "Et pour les retraités ?",
-      r: "Deux rendez-vous distincts. La complémentaire Agirc-Arrco est revalorisée de 1,4 % au 1er novembre 2026, par décision des partenaires sociaux du 14 octobre. Pour les pensions de base du 1er janvier 2027, le PLFSS déroge à la règle d'indexation : revalorisation sur l'inflation seulement si le total de vos pensions (base et complémentaires) ne dépasse pas 1 260 € par mois, lissage jusqu'à 1 281 €, et au-delà gel par défaut, sauf coefficients fixés par décret. S'y ajoute, côté impôt, le plafonnement à 3 000 € par foyer de l'abattement de 10 % sur les pensions, dès les revenus 2026.",
+      r: "Deux rendez-vous distincts. La complémentaire Agirc-Arrco est revalorisée de 1,4 % au 1er novembre 2026, par décision des partenaires sociaux du 14 octobre. Pour les pensions de base du 1er janvier 2027, le texte définitif de la loi de financement de la Sécurité sociale ne contient plus le gel prévu au-delà de 1 260 € : toutes suivent la règle légale, +1,8 % selon notre calcul, coefficient officiel attendu de la CNAV. Côté impôt, la loi de finances limite à 1 000 € par foyer l'abattement de 10 % au titre des pensions de retraite, dès les revenus 2026, sauf pour les foyers qui n'étaient pas imposables sur 2025. Enfin, la même loi de financement remplace, à une date fixée par décret, la récupération de l'ASPA sur la succession par une réduction forfaitaire pour les bénéficiaires propriétaires de leur logement ou logés gratuitement.",
     },
     {
       q: "Quand tous les montants seront-ils connus ?",
-      r: "L'essentiel se joue entre mi-novembre et fin décembre : inflation d'octobre (publiée le 13 novembre : +1,8 % pour les retraites selon la règle légale), décret SMIC (hausse de 1,6 % annoncée pour le 1er décembre), rapport du groupe d'experts sur le SMIC, arrêté PASS à la mi-décembre, puis vote et promulgation des lois de finances. Ce dernier point n'est pas garanti avant le 31 décembre : les budgets 2025 et 2026 ont été promulgués en février. Cette page est mise à jour à chaque publication au Journal officiel.",
+      r: "Presque tous le sont : SMIC, plafond de la Sécurité sociale, barème de l'impôt et abattement des retraités figurent dans des textes publiés ou adoptés. Restent la promulgation des deux lois de finances, après un éventuel contrôle du Conseil constitutionnel, et la circulaire de la CNAV qui fixe le coefficient de revalorisation des pensions et les montants de l'ASPA. Cette page est mise à jour à chaque publication au Journal officiel.",
     },
   ],
   sources: [
+    { label: "Loi de finances pour 2027 — texte définitif adopté le 18 décembre 2026, T.A. n° 413 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0413_texte-adopte-provisoire.pdf" },
+    { label: "Loi de financement de la Sécurité sociale pour 2027 — texte définitif adopté le 18 décembre 2026, T.A. n° 412 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0412_texte-adopte-provisoire.pdf" },
+    { label: "Circulaire Cnav n° 2026-40 du 21 décembre 2026 — plafond de la Sécurité sociale 2027", href: "https://legislation.lassuranceretraite.fr/Documents/Circulaires/Pdf/circulaire_cnav_2026_40_21122026.pdf" },
+    { label: "Ministère du Travail — communiqué du conseil des ministres : SMIC au 1er janvier 2027, relèvement à Mayotte (18 décembre 2026)", href: SMIC_JANVIER_2027.URL_SOURCE },
     { label: "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance, JO du 26 novembre 2026 (Légifrance)", href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987" },
     { label: "Public Sénat — budget 2027 de la Sécurité sociale : échec de la commission mixte paritaire (26 novembre 2026)", href: "https://www.publicsenat.fr/actualites/politique/budget-2027-de-la-securite-sociale-echec-de-la-tentative-de-compromis-entre-deputes-et-senateurs" },
     { label: "Projet de loi de finances pour 2027, n° 3210 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi.pdf" },
     { label: "Projet de loi de financement de la Sécurité sociale pour 2027, n° 3211 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3211_projet-loi" },
-    { label: "Revue fiduciaire — le plafond de la Sécurité sociale pour 2027 pourrait s'établir à 4 075 € par mois", href: "https://www.revue-fiduciaire.com/actualite/article/le-plafond-de-la-securite-sociale-pour-2027-pourrait-s-etablir-a-4-075-par-mois" },
     { label: "impots.gouv.fr — le régime simplifié de TVA est supprimé à compter du 1er janvier 2027", href: "https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027" },
     { label: "Légifrance — Journal officiel (décrets et arrêtés de fin d'année)", href: "https://www.legifrance.gouv.fr/" },
     { label: "URSSAF — taux et barèmes", href: "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes.html" },
@@ -80,11 +86,11 @@ const meta: GuideMeta = {
 
 export const metadata: Metadata = {
   title: "Ce qui change au 1er janvier 2027 : impôt, retraites, PASS, PPV, micro",
-  description: "Le récapitulatif de ce qui bouge au 1er janvier 2027, mis à jour avec le budget déposé le 1er octobre : barème de l'impôt +2,1 %, retraites +1,8 % (gel au-delà de 1 260 € supprimé par le Sénat), PASS estimé à 4 075 €, indemnités de rupture plafonnées à 1 PASS, PPV, titres-restaurant, micro-entreprise. Ce qui est acquis, ce qui n'est qu'un projet.",
+  description: "Le récapitulatif de ce qui bouge au 1er janvier 2027, d'après les textes adoptés le 18 décembre : barème de l'impôt +2,2 %, retraites +1,8 % pour tous, abattement des retraités limité à 1 000 €, PASS à 4 075 €, SMIC inchangé hors Mayotte, indemnités de rupture, micro-entreprise. Ce qui est acquis, ce qui est voté, ce qui reste à publier.",
   alternates: { canonical: `/guides/${meta.slug}` },
   openGraph: {
     title: "Ce qui change pour votre argent au 1er janvier 2027",
-    description: "Impôt, retraites, PASS, PPV, micro : ce que prévoit le budget 2027, et ce qui est déjà acquis.",
+    description: "Impôt, retraites, PASS, SMIC, micro : ce que disent les textes adoptés le 18 décembre, et ce qui est déjà acquis.",
     url: `/guides/${meta.slug}`,
   },
 };
@@ -155,23 +161,23 @@ export default function Page() {
             quoi: "SMIC",
             statut: "acquis",
             actuel: `${EUR2.format(smicDecembre2026.mensuel)} bruts/mois (${EUR2.format(smicDecembre2026.horaire)}/h) depuis le 1er décembre 2026, décret du 25 novembre`,
-            prevu: "Hausse de 1,6 % avancée au 1er décembre 2026, qui anticipe la revalorisation de janvier (formule légale et coup de pouce, selon la notice du décret). Pas de seconde hausse attendue au 1er janvier, sauf si le minimum légal dépasse ce niveau.",
+            prevu: `Inchangé au 1er janvier 2027 : la hausse de 1,6 % du 1er décembre a dépassé la revalorisation légale de janvier (communiqué du conseil des ministres du 18 décembre 2026). Seule Mayotte est relevée, à ${EUR2.format(SMIC_JANVIER_2027.HORAIRE_MAYOTTE)} de l'heure.`,
             href: "/guides/smic-2027",
             lien: "Notre analyse SMIC 2027",
           },
           {
             quoi: "Plafond de la Sécurité sociale",
-            statut: "estimation",
+            statut: "acquis",
             actuel: `${EUR.format(SALAIRE_2026.PASS_MENSUEL)}/mois — ${EUR.format(SALAIRE_2026.PASS_ANNUEL)}/an`,
-            prevu: `${EUR.format(PASS_2027_M)}/mois et ${EUR.format(PASS_2027_A)}/an (+1,7 %), selon l'estimation de la Commission des comptes de la Sécurité sociale d'octobre 2026. Arrêté attendu fin décembre.`,
+            prevu: `${EUR.format(PASS_2027_M)}/mois et ${EUR.format(PASS_2027_A)}/an au 1er janvier 2027, fixés par l'arrêté du 18 novembre 2026 (JO du 28 novembre). Nos simulateurs brut/net et portage basculent le 1er janvier.`,
             href: "/guides/plafond-securite-sociale-2027",
             lien: "Notre analyse PASS 2027",
           },
           {
             quoi: "Indemnités de rupture",
-            statut: "projet",
+            statut: "vote",
             actuel: "Exonérées de cotisations jusqu'à 2 PASS et d'impôt jusqu'à 6 PASS (selon conditions) ; CSG due au-delà du montant légal",
-            prevu: "Plafond unique d'exonération égal à 1 PASS pour les cotisations, la CSG et l'impôt (PLFSS art. 6, PLF art. 2), pour les ruptures à compter du 1er janvier 2027 — l'impôt dès les revenus 2026 dans la version déposée.",
+            prevu: "Impôt : seule la part au-delà du plafond de la Sécurité sociale en vigueur au versement devient imposable (loi de finances adoptée, art. 2, avec des exceptions). Cotisations et CSG : le projet de loi de financement (art. 6) prévoyait le même plafond unique ; nous n'avons pas encore relu sa version définitive.",
             href: "/guides/indemnite-rupture-conventionnelle",
             lien: "Notre guide rupture conventionnelle",
           },
@@ -253,27 +259,35 @@ export default function Page() {
         <Tableau lignes={[
           {
             quoi: "Barème de l'impôt sur le revenu",
-            statut: "projet",
+            statut: "vote",
             actuel: "Tranches à 0/11/30/41/45 % : 11 600 € / 29 579 € / 84 577 € / 181 917 €",
-            prevu: "PLF (art. 2) : +2,1 % sur toutes les tranches — 11 844 € / 30 200 € / 86 353 € / 185 737 € ; décote à 915 € (personne seule) et 1 513 € (couple) ; grilles du taux neutre relevées.",
+            prevu: "Loi de finances adoptée le 18 décembre (art. 2) : +2,2 % sur toutes les tranches — 11 855 € / 30 230 € / 86 438 € / 185 919 € ; décote à 915 € (personne seule) et 1 513 € (couple) ; quotient familial à 1 847 € par demi-part ; grilles du taux neutre relevées.",
             href: "/guides/bareme-impot-2027",
             lien: "Le barème proposé, chiffré",
           },
           {
             quoi: "Abattement de 10 % des retraités",
-            statut: "projet",
+            statut: "vote",
             actuel: "Plafonné à 4 439 € par foyer",
-            prevu: "PLF (art. 3) : plafond ramené à 3 000 € pour les pensions de retraite, dès les revenus 2026. Sans effet sous environ 30 000 € de pensions annuelles ; 4,6 millions de foyers concernés.",
+            prevu: "Loi de finances adoptée (art. 7) : 1 000 € au maximum au titre des pensions de retraite, dès les revenus 2026 (3 000 € dans le projet). Le plafond est atteint dès 10 000 € de pensions par an. Les foyers retraités non imposables sur 2025 gardent l'ancienne règle pour 2026.",
             href: "/guides/revalorisation-retraites-2027",
             lien: "Retraites : ce qui change en 2027",
           },
           {
             quoi: "Pensions de retraite de base",
-            statut: "projet",
+            statut: "vote",
             actuel: "Revalorisation annuelle automatique sur l'inflation (novembre à octobre)",
-            prevu: "Inflation de référence : +1,8 % (calcul Salairia sur les indices INSEE). Le gel prévu par le gouvernement au-dessus de 1 260 €/mois a été supprimé par le Sénat le 16 novembre ; budget pas encore définitif. L'Agirc-Arrco a décidé +1,4 % au 1er novembre 2026.",
+            prevu: "+1,8 % pour toutes les pensions de base selon la règle légale (calcul Salairia sur les indices INSEE) : le gel prévu au-dessus de 1 260 €/mois a été supprimé du texte définitif. Coefficient officiel attendu de la CNAV. L'Agirc-Arrco a décidé +1,4 % au 1er novembre 2026.",
             href: "/guides/revalorisation-retraites-2027",
             lien: "Les deux revalorisations",
+          },
+          {
+            quoi: "ASPA (minimum vieillesse)",
+            statut: "vote",
+            actuel: "Sommes versées récupérables sur la succession au-delà d'un seuil",
+            prevu: "Loi de financement adoptée (art. 59) : la récupération sur succession est remplacée par une réduction forfaitaire de l'allocation pour les bénéficiaires propriétaires de leur logement ou logés gratuitement, à une date fixée par décret, au plus tard neuf mois après la promulgation. Les bénéficiaires actuels pourront choisir de garder l'ancien régime.",
+            href: "/guides/aspa-2027",
+            lien: "Notre guide ASPA 2027",
           },
           {
             quoi: "Prime d'activité",
@@ -317,8 +331,10 @@ export default function Page() {
                 ["26 novembre 2026 ✓", "SMIC : décret n° 2026-1082 publié au Journal officiel, 12,51 € de l'heure et 1 897,35 € par mois au 1er décembre."],
                 ["Fin novembre 2026", "Rapport du groupe d'experts sur le SMIC : chiffrage de la revalorisation mécanique de janvier."],
                 ["1er décembre 2026", "Entrée en vigueur du nouveau SMIC."],
-                ["Mi-décembre 2026", "Arrêté PASS au Journal officiel. Date limite pour moduler l'avance de crédits d'impôt."],
-                ["Fin décembre 2026", "Date visée pour la promulgation des lois de finances 2027 — les budgets 2025 et 2026 ne l'avaient été qu'en février."],
+                ["28 novembre 2026 ✓", "Arrêté PASS au Journal officiel : 4 075 € par mois en 2027."],
+                ["Mi-décembre 2026", "Date limite pour moduler l'avance de crédits d'impôt."],
+                ["18 décembre 2026 ✓", "Lois de finances et de financement de la Sécurité sociale 2027 définitivement adoptées par l'Assemblée nationale. SMIC : communiqué du conseil des ministres, pas de hausse au 1er janvier hors Mayotte."],
+                ["Fin décembre – janvier", "Promulgation des deux lois, après un éventuel contrôle du Conseil constitutionnel ; circulaire CNAV sur la revalorisation des pensions."],
                 ["1er janvier 2027", "Entrée en vigueur. Cette page bascule des « prévus » aux montants définitifs, et les constantes de nos simulateurs sont mises à jour le même jour."],
               ].map(([d, t]) => (
                 <tr key={d} className="border-b border-border last:border-b-0">

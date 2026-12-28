@@ -18,7 +18,9 @@ import { calculerBrutVersNet, type Statut } from "@/lib/calculators/salaire-brut
 import { SMIC_DEC_2026 } from "@/lib/smic-annonce";
 
 export const PERIODES_SMIC = [
-  { id: "2026-12", label: "Décembre 2026", horaire: SMIC_DEC_2026.HORAIRE_DECEMBRE },
+  // Inchangé au 1er janvier 2027 hors Mayotte (voir SMIC_JANVIER_2027) : la
+  // même période couvre décembre 2026 et les mois de 2027.
+  { id: "2026-12", label: "Depuis décembre 2026 (2027 compris)", horaire: SMIC_DEC_2026.HORAIRE_DECEMBRE },
   { id: "2026-06", label: "Juin à novembre 2026", horaire: SMIC_DEC_2026.HORAIRE_JUIN },
   { id: "2026-01", label: "Janvier à mai 2026", horaire: SMIC_DEC_2026.HORAIRE_JANVIER_2026 },
 ] as const;
