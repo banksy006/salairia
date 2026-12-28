@@ -45,16 +45,17 @@ const EX_SUCC = recuperationSuccession("seul", 130_000, 6);
 
 const meta: GuideMeta = {
   slug: "aspa-2027",
-  titre: "ASPA 2027 : montant du minimum vieillesse, plafonds et calcul",
+  titre: "ASPA 2027 : montant, calcul, et la fin de la récupération sur succession",
   sousTitre: `${EUR2.format(ASPA_2026.SEUL_MENSUEL)} par mois pour une personne seule, ${EUR2.format(ASPA_2026.COUPLE_MENSUEL)} pour un couple en 2026 — et +${PCT1(REVALO_2027 * 100)} % au 1er janvier 2027 selon la règle légale`,
-  chapo: `L'allocation de solidarité aux personnes âgées, l'ex-minimum vieillesse, complète les ressources des retraités de 65 ans et plus jusqu'à un plafond. Elle n'est pas automatique, elle se calcule par différence, et elle peut être reprise sur la succession au-delà d'un certain patrimoine. Cette page donne les montants 2026, un calcul dans votre situation, la règle de la succession chiffrée, et ce que 2027 réserve : la revalorisation de janvier, et la raison pour laquelle le gel des pensions prévu par le budget de la Sécurité sociale ne devrait pas s'appliquer à l'ASPA.`,
+  chapo: `L'allocation de solidarité aux personnes âgées, l'ex-minimum vieillesse, complète les ressources des retraités de 65 ans et plus jusqu'à un plafond. Elle n'est pas automatique, elle se calcule par différence, et elle peut être reprise sur la succession au-delà d'un certain patrimoine. Cette page donne les montants 2026, un calcul dans votre situation, la règle de la succession chiffrée, et ce que 2027 réserve : la revalorisation de janvier et, surtout, la réforme votée le 18 décembre 2026 : la récupération sur succession disparaît, remplacée par une réduction forfaitaire de l'allocation pour les bénéficiaires propriétaires de leur logement ou logés gratuitement. Elle s'appliquera à une date fixée par décret, au plus tard neuf mois après la promulgation de la loi.`,
   filAriane: "ASPA 2027",
   datePublished: "2026-10-24",
-  dateModified: "2026-11-20",
+  dateModified: "2026-12-28",
   tocItems: [
     { id: "montants", label: "Montants et plafonds 2026" },
     { id: "calcul", label: "Dans votre situation" },
     { id: "conditions", label: "Conditions et ressources" },
+    { id: "reforme", label: "La réforme : fin de la succession" },
     { id: "succession", label: "La récupération sur succession" },
     { id: "2027", label: "Ce qui change en 2027" },
     { id: "evolution", label: "Évolution depuis 2023" },
@@ -65,16 +66,24 @@ const meta: GuideMeta = {
       r: `L'ASPA est revalorisée chaque 1er janvier comme les pensions de base, sur l'inflation hors tabac des douze mois arrêtés en octobre. Le dernier indice a été publié par l'INSEE le ${DATE_PUBLICATION_INSEE} : appliquée à ces indices, la règle légale donne +${PCT1(REVALO_2027 * 100)} %, soit environ ${EUR2.format(mensuel2027(ASPA_2026.SEUL_ANNUEL, REVALO_2027))} par mois pour une personne seule et ${EUR2.format(mensuel2027(ASPA_2026.COUPLE_ANNUEL, REVALO_2027))} pour un couple. C'est notre calcul : le montant officiel sera fixé par la CNAV.`,
     },
     {
+      q: "La récupération de l'ASPA sur la succession est-elle supprimée ?",
+      r: "Oui, d'après le texte définitif de la loi de financement de la Sécurité sociale pour 2027, adopté le 18 décembre 2026 (article 59). La section du code qui organise la récupération sur succession est abrogée. En contrepartie, l'allocation des bénéficiaires qui sont propriétaires de leur logement ou logés gratuitement est réduite d'un montant forfaitaire, fixé par décret, qui dépend de l'avantage en nature et de la composition du foyer. La réforme s'appliquera à une date fixée par décret, au plus tard neuf mois après la promulgation de la loi, qui n'est pas encore intervenue. D'ici là, l'ancienne règle s'applique.",
+    },
+    {
+      q: "Je touche déjà l'ASPA : qu'est-ce qui change pour moi ?",
+      r: "Si l'allocation vous a été attribuée avant l'entrée en vigueur de la loi, le texte vous laisse le choix entre la réduction forfaitaire et l'ancien régime, la récupération sur succession. Ce choix se fait dans les six mois qui suivent la notification que vous adressera votre caisse. Attention au silence : sans réponse dans ce délai, vous êtes réputé avoir renoncé à l'ancien régime, et la réduction s'applique si vous êtes propriétaire de votre logement ou logé gratuitement. Les modalités de l'option seront fixées par un décret en Conseil d'État. Votre caisse de retraite ou un point d'accès au droit peut vous aider à comparer les deux régimes dans votre situation.",
+    },
+    {
       q: "L'ASPA est-elle concernée par le gel des retraites prévu en 2027 ?",
-      r: "A priori non. L'article 35 du projet de loi de financement de la Sécurité sociale pour 2027 déroge à la revalorisation des « pensions de vieillesse servies par les régimes obligatoires de base » au-dessus de 1 260 € par mois. L'ASPA n'est pas une pension : c'est une allocation différentielle, revalorisée par un autre article du code, et le texte ne la cite nulle part. Le ministre a indiqué que le minimum vieillesse n'était pas visé. Surtout, le Sénat a supprimé cet article le 16 novembre 2026, à l'unanimité des votants, après son retrait par les députés en commission. Le budget n'est pas encore définitif.",
+      r: "Non, et la question ne se pose plus : l'article qui gelait une partie des pensions de base a été supprimé du texte définitif adopté le 18 décembre 2026. Il ne visait de toute façon que les « pensions de vieillesse servies par les régimes obligatoires de base », et l'ASPA, allocation différentielle, est revalorisée par un autre article du code.",
     },
     {
       q: "Comment est calculée l'ASPA ?",
       r: `Par différence : plafond moins ressources. Pour une personne seule, ${EUR2.format(ASPA_2026.SEUL_MENSUEL)} moins le total des pensions et autres ressources retenues. Un retraité qui perçoit 720 € de pension touche donc ${EUR2.format(EX_SEUL.allocationMensuelle)} d'ASPA, et ses ressources atteignent exactement le plafond. Les revenus d'activité bénéficient d'un abattement, le patrimoine hors résidence principale est compté pour 3 % de sa valeur par an, et plusieurs prestations (APL, AAH, prestations familiales) sont exclues du calcul.`,
     },
     {
-      q: "L'ASPA est-elle récupérée sur la succession ?",
-      r: `Oui, mais seulement si l'actif net de la succession dépasse ${EUR2.format(ASPA_2026.SEUIL_SUCCESSION)} en métropole (150 000 € outre-mer), et dans la limite de ${EUR2.format(ASPA_2026.RECUPERABLE_PAR_AN_SEUL)} par année de versement pour une personne seule. Seule la part de l'actif au-dessus du seuil est reprise. La résidence principale compte dans cet actif. Pour une succession de 130 000 € après six ans d'ASPA, la caisse reprend ${EUR.format(EX_SUCC)}.`,
+      q: "Jusqu'à la réforme, comment l'ASPA est-elle récupérée sur la succession ?",
+      r: `Tant que la réforme n'est pas entrée en vigueur, et ensuite pour les bénéficiaires actuels qui choisiront de garder l'ancien régime : seulement si l'actif net de la succession dépasse ${EUR2.format(ASPA_2026.SEUIL_SUCCESSION)} en métropole (150 000 € outre-mer), et dans la limite de ${EUR2.format(ASPA_2026.RECUPERABLE_PAR_AN_SEUL)} par année de versement pour une personne seule. Seule la part de l'actif au-dessus du seuil est reprise. La résidence principale compte dans cet actif. Pour une succession de 130 000 € après six ans d'ASPA, la caisse reprend ${EUR.format(EX_SUCC)}.`,
     },
     {
       q: "Faut-il demander l'ASPA ou est-elle versée automatiquement ?",
@@ -85,6 +94,7 @@ const meta: GuideMeta = {
     { label: "Cnav — circulaire 2025-29 du 22 décembre 2025 : montants et plafonds au 1er janvier 2026", href: "https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2025_29_22122025.pdf" },
     { label: "service-public.gouv.fr — Allocation de solidarité aux personnes âgées (F16871)", href: "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871" },
     { label: "L'Assurance retraite — Améliorer ses ressources à la retraite", href: "https://www.lassuranceretraite.fr/portail-info/home/retraite/vie-retraite-bien-vieillir/ameliorer-ressources-retraite.html" },
+    { label: "Loi de financement de la Sécurité sociale pour 2027 — texte définitif adopté le 18 décembre 2026, T.A. n° 412, article 59 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0412_texte-adopte-provisoire.pdf" },
     { label: "Assemblée nationale — PLFSS 2027 (n° 3211), article 35", href: "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17B3211.pdf" },
     { label: "Assemblée nationale — Dossier législatif PLFSS 2027, rejet du 23 octobre 2026", href: "https://www.assemblee-nationale.fr/dyn/17/dossiers/plfss_2027" },
     { label: "INSEE — Indice des prix à la consommation, septembre 2026", href: "https://www.insee.fr/fr/statistiques/9080209" },
@@ -94,12 +104,12 @@ const meta: GuideMeta = {
 };
 
 export const metadata: Metadata = {
-  title: "ASPA 2027 : montant du minimum vieillesse, plafonds, calcul et succession",
-  description: `ASPA (minimum vieillesse) : ${EUR2.format(ASPA_2026.SEUL_MENSUEL)} par mois pour une personne seule et ${EUR2.format(ASPA_2026.COUPLE_MENSUEL)} pour un couple en 2026, revalorisation estimée à 1,7-1,8 % en janvier 2027, calcul par différence dans votre situation, ressources prises en compte, récupération sur succession au-delà de ${EUR.format(ASPA_2026.SEUIL_SUCCESSION)}.`,
+  title: "ASPA 2027 : montant, calcul, fin de la récupération sur succession",
+  description: `ASPA (minimum vieillesse) : ${EUR2.format(ASPA_2026.SEUL_MENSUEL)} par mois pour une personne seule et ${EUR2.format(ASPA_2026.COUPLE_MENSUEL)} pour un couple en 2026, revalorisation estimée à 1,8 % en janvier 2027, calcul dans votre situation. La loi votée le 18 décembre 2026 supprime la récupération sur succession et la remplace par une réduction forfaitaire pour les propriétaires : ce qui change et pour qui.`,
   alternates: { canonical: `/guides/${meta.slug}` },
   openGraph: {
-    title: "ASPA 2027 : montant, plafonds, calcul et succession",
-    description: "Le minimum vieillesse en 2026 et 2027, calculé dans votre situation.",
+    title: "ASPA 2027 : la récupération sur succession supprimée",
+    description: "Montants, calcul, et la réforme votée le 18 décembre : réduction forfaitaire pour les propriétaires, option pour les bénéficiaires actuels.",
     url: `/guides/${meta.slug}`,
   },
 };
@@ -234,14 +244,88 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="succession" className="scroll-mt-24">
+      <section id="reforme" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">
-          <IconBadge><FileTextIcon className="w-4 h-4" /></IconBadge>
-          La récupération sur succession, chiffrée
+          <IconBadge><AlertTriangleIcon className="w-4 h-4" /></IconBadge>
+          La réforme votée : la récupération sur succession disparaît
         </h2>
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
-            C&apos;est la raison pour laquelle beaucoup de retraités éligibles
+            La loi de financement de la Sécurité sociale pour 2027, adoptée
+            définitivement par l&apos;Assemblée nationale le 18 décembre 2026,
+            change la contrepartie de l&apos;ASPA (article 59 du texte
+            adopté). <strong>La récupération sur succession est
+            abrogée</strong>. À la place, l&apos;allocation est{" "}
+            <strong>réduite d&apos;un montant forfaitaire</strong>{" "}lorsque le
+            bénéficiaire est propriétaire du logement qu&apos;il occupe ou
+            qu&apos;il est logé gratuitement.
+          </p>
+          <ul className="mt-4 space-y-3 text-base leading-relaxed text-foreground/80">
+            <li className="flex gap-3">
+              <span aria-hidden className="text-primary">•</span>
+              <span>
+                <strong>Le montant de la réduction</strong>{" "}n&apos;est pas encore
+                connu : il sera fixé par décret, varie selon l&apos;avantage en
+                nature (propriété ou logement gratuit) et selon que vous vivez
+                seul ou en couple, et ne peut dépasser un montant défini pour
+                le RSA (article L. 262-3 du code de l&apos;action sociale et des
+                familles). Il sera revalorisé chaque 1er janvier comme les
+                pensions.
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <span aria-hidden className="text-primary">•</span>
+              <span>
+                <strong>Les locataires</strong>{" "}ne sont pas visés par la
+                réduction : selon notre lecture du texte, ceux dont
+                l&apos;allocation est attribuée après la réforme ne subissent
+                ni réduction ni récupération sur succession.
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <span aria-hidden className="text-primary">•</span>
+              <span>
+                <strong>Les bénéficiaires actuels</strong>{" "}peuvent choisir de
+                garder l&apos;ancien régime, la récupération sur succession, dans
+                les six mois qui suivent la notification de leur caisse.{" "}
+                <strong>Sans réponse dans ce délai, ils sont réputés y avoir
+                renoncé</strong>{" "}: la réduction s&apos;applique alors s&apos;ils
+                sont propriétaires ou logés gratuitement. Les modalités de
+                cette option seront fixées par un décret en Conseil d&apos;État.
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <span aria-hidden className="text-primary">•</span>
+              <span>
+                <strong>La date d&apos;effet</strong>{" "}sera fixée par décret, au
+                plus tard neuf mois après la promulgation de la loi. Celle-ci
+                n&apos;est pas encore promulguée : d&apos;ici là, et jusqu&apos;au
+                décret, la règle de succession décrite ci-dessous continue de
+                s&apos;appliquer.
+              </span>
+            </li>
+          </ul>
+          <div className="mt-6 rounded-r-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
+            Le choix entre les deux régimes dépend de votre patrimoine, de votre
+            logement et de vos héritiers : aucun n&apos;est meilleur pour tout le
+            monde. Nous ne pouvons pas faire ce choix à votre place. Votre caisse
+            de retraite, un point-justice ou un notaire peuvent vous aider à
+            comparer, une fois connus le montant de la réduction et la
+            notification de votre caisse.
+          </div>
+        </div>
+      </section>
+
+      <section id="succession" className="scroll-mt-24">
+        <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">
+          <IconBadge><FileTextIcon className="w-4 h-4" /></IconBadge>
+          La récupération sur succession, jusqu&apos;à la réforme
+        </h2>
+        <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
+          <p className="text-base leading-relaxed text-foreground/80">
+            Cette règle s&apos;applique jusqu&apos;à l&apos;entrée en vigueur de
+            la réforme, puis aux bénéficiaires actuels qui choisiront de la
+            garder. C&apos;est la raison pour laquelle beaucoup de retraités éligibles
             renoncent à l&apos;ASPA, souvent à tort. La règle : au décès
             du bénéficiaire, la caisse peut reprendre les sommes versées{" "}
             <strong>uniquement si l&apos;actif net de la succession dépasse{" "}
@@ -339,17 +423,12 @@ export default function Page() {
           <p className="mt-6 text-base leading-relaxed text-foreground/80">
             Le projet de budget de la Sécurité sociale pour 2027 prévoyait, à
             son article 35, une revalorisation réduite ou nulle des pensions de
-            base au-dessus de 1 260 € par mois. Le Sénat l&apos;a supprimé le 16
-            novembre 2026 ; le budget n&apos;est pas encore définitif. <strong>L&apos;ASPA ne devrait pas
-            être touchée</strong>{" "}: l&apos;article ne vise que « les pensions de
-            vieillesse servies par les régimes obligatoires de base », et
-            l&apos;allocation, qui n&apos;est pas une pension, est revalorisée
-            par un autre article du code que le texte ne modifie pas. Le
-            ministre l&apos;a confirmé oralement. Il s&apos;agit toutefois
-            d&apos;une lecture du périmètre, pas d&apos;une exclusion écrite.
-            Et le débat est suspendu : l&apos;Assemblée nationale a rejeté le
-            projet en première lecture le 23 octobre 2026, sans examiner la
-            partie dépenses ; le Sénat l&apos;examine à partir du 9 novembre.
+            base au-dessus de 1 260 € par mois. Cet article a été supprimé du
+            texte définitif adopté le 18 décembre 2026. Il ne visait de toute
+            façon que les pensions, pas l&apos;ASPA, revalorisée par un autre
+            article du code. La vraie nouveauté du texte pour l&apos;ASPA est
+            ailleurs : la{" "}
+            <a href="#reforme" className="text-primary underline-offset-4 hover:underline">fin de la récupération sur succession</a>.
             Pour les pensions elles-mêmes, notre guide sur la{" "}
             <Link href="/guides/revalorisation-retraites-2027" className="text-primary underline-offset-4 hover:underline">
               revalorisation des retraites 2027
@@ -361,7 +440,7 @@ export default function Page() {
           <NewsletterForm
             categorie="retraite"
             titre="Reçois le montant 2027 de l'ASPA dès sa publication"
-            texte="Le coefficient officiel de janvier, le nouveau plafond et le seuil de succession, envoyés le jour de la circulaire."
+            texte="Le coefficient officiel de janvier, le nouveau plafond, puis le montant de la réduction pour les propriétaires et la date de la réforme dès la parution du décret."
             page="/guides/aspa-2027"
           />
         </div>

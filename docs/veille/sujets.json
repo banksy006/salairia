@@ -77,6 +77,22 @@
       ]
     },
     {
+      "id": "aspa-reforme-succession",
+      "libelle": "ASPA : décret de la réduction forfaitaire (fin de la récupération sur succession, LFSS 2027 art. 59)",
+      "requete": "ASPA réduction forfaitaire propriétaire décret récupération succession",
+      "motsCles": [
+        "aspa",
+        "minimum vieillesse",
+        "récupération sur succession",
+        "réduction forfaitaire"
+      ],
+      "pages": [
+        "/guides/aspa-2027",
+        "/guides/ce-qui-change-1er-janvier-2027",
+        "src/lib/calculators/aspa.ts"
+      ]
+    },
+    {
       "id": "agirc-arrco",
       "libelle": "Agirc-Arrco",
       "requete": "Agirc-Arrco valeur du point accord",
