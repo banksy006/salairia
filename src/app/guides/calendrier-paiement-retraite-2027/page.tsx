@@ -312,6 +312,7 @@ export default function Page() {
         liens={[
           { href: "/guides/portage-salarial-retraite", label: "Portage salarial et retraite", desc: "Cumuler une mission et sa pension", icon: <BriefcaseIcon className="h-4 w-4" /> },
           { href: "/simulateurs/auto-entrepreneur", label: "Auto-entrepreneur retraité", desc: "Ce que rapporte un complément d'activité", icon: <RocketIcon className="h-4 w-4" /> },
+          { href: "/guides/mutuelle-retraite", label: "Mutuelle à la retraite", desc: "Les trois options et leur prix selon l'âge", icon: <CoinIcon className="h-4 w-4" /> },
         ]}
       />
     </GuideShell>

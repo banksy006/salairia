@@ -62,7 +62,7 @@ const meta: GuideMeta = {
   chapo: `Le jour du départ à la retraite, la mutuelle d'entreprise s'arrête et la part payée par l'employeur disparaît avec elle. Trois solutions existent. La loi Évin permet de conserver le contrat de l'entreprise, à un tarif plafonné pendant trois ans, à condition de le demander dans les ${EVIN.DELAI_DEMANDE_MOIS} mois. La complémentaire santé solidaire couvre les retraités aux revenus modestes, gratuitement ou pour ${EUR.format(C2S.PARTICIPATION_60_69)} à ${EUR.format(C2S.PARTICIPATION_70_PLUS)} par mois selon l'âge. Reste le contrat individuel, dont la prime moyenne passe de ${EUR2.format(prime60)} par mois à 60 ans à ${EUR2.format(prime85)} à 85 ans selon la DREES. Ce guide donne les règles, les plafonds en vigueur et l'ordre dans lequel examiner ces trois options.`,
   filAriane: "Mutuelle à la retraite",
   datePublished: "2026-11-25",
-  dateModified: "2026-11-25",
+  dateModified: "2026-12-29",
   tocItems: [
     { id: "trois-options", label: "Les trois options" },
     { id: "loi-evin", label: "Garder la mutuelle d'entreprise" },
@@ -104,6 +104,7 @@ const meta: GuideMeta = {
     { label: "DREES — enquête auprès des organismes complémentaires, primes selon l'âge (données 2023)", href: "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/enquete-oc-depuis-2019/information/" },
     { label: "Mutualité française — communiqué du 16 décembre 2025 sur les cotisations 2026", href: "https://www.mutualite.fr/communiques-de-presse/depenses-de-sante-en-hausse-constante-et-nouvelle-taxe-des-contraintes-fortes-pour-les-mutuelles-et-leurs-adherents/" },
     { label: "Sénat — rapport n° 144 (2026-2027) sur le PLFSS 2027, article 12 (contribution des organismes complémentaires)", href: "https://www.senat.fr/rap/l26-144-2/l26-144-2_mono.html" },
+    { label: "Loi de financement de la Sécurité sociale pour 2027 — texte définitif, T.A. n° 412, annexe (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0412_texte-adopte-provisoire.pdf" },
   ],
 };
 
@@ -393,10 +394,11 @@ export default function Page() {
         <div className="mt-4 flex gap-3 rounded-r-lg border-l-4 border-amber-500 bg-amber-50 p-4 text-sm text-amber-900">
           <InfoIcon className="mt-0.5 h-5 w-5 shrink-0" />
           <p>
-            Budget 2027 : le projet de loi de financement de la Sécurité
-            sociale prévoyait de prolonger en 2027 la contribution
-            exceptionnelle des organismes complémentaires, au taux de 2,05 %.
-            Le texte n&apos;est pas définitif, et le gel des cotisations
+            Budget 2027 : la loi de financement de la Sécurité sociale
+            adoptée le 18 décembre 2026 compte sur la reconduction de la
+            contribution des organismes complémentaires, pour 1,1 milliard
+            d&apos;euros. Elle est soumise au Conseil constitutionnel et pas
+            encore publiée. Le gel des cotisations
             voté pour 2026 a été déclaré contraire à la Constitution le
             23 octobre 2026. Aucune règle n&apos;encadre donc, à ce jour, les
             hausses de 2027.
