@@ -175,6 +175,8 @@ export default function VerificationReleveCarrierePage() {
             <li><strong className="text-foreground">RSA :</strong> il ne valide aucun trimestre.</li>
           </ul>
           <p className="mt-5 text-base leading-relaxed text-foreground/80">
+            Ton âge de départ selon ces trimestres se calcule dans le guide{" "}
+            <Link href="/guides/age-depart-retraite" className="text-primary underline-offset-4 hover:underline">âge de départ à la retraite</Link>.
             Ces règles sont celles du régime général. Pour l&apos;effet d&apos;une activité en portage,
             vois le guide{" "}
             <Link href="/guides/portage-salarial-retraite" className="text-primary underline-offset-4 hover:underline">portage salarial et retraite</Link>

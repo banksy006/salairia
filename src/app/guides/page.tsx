@@ -218,6 +218,30 @@ const guides = [
     lecture: "9 min",
   },
   {
+    titre: "Âge de départ à la retraite",
+    desc:
+      "De 62 à 64 ans et de 167 à 172 trimestres selon la date de naissance. Un calculateur avec votre propre nombre de trimestres, un curseur pour voir l'effet de chaque mois d'attente sur la pension de base, et les règles expliquées : décote, 67 ans, enfants, carrière longue, trimestres manquants.",
+    href: "/guides/age-depart-retraite",
+    audience: "Salariés du privé, à partir de 50 ans",
+    lecture: "8 min",
+  },
+  {
+    titre: "Indemnité de licenciement",
+    desc:
+      "Un quart de mois de salaire par année jusqu'à dix ans, un tiers ensuite : le calculateur du minimum légal, les montants de 1 à 30 ans d'ancienneté, le salaire de référence, les absences qui comptent, l'inaptitude et le régime d'impôt voté pour 2027.",
+    href: "/guides/indemnite-licenciement",
+    audience: "Salariés en CDI, RH, petites entreprises",
+    lecture: "8 min",
+  },
+  {
+    titre: "Droits de succession",
+    desc:
+      "Rien pour un conjoint, 100 000 € d'abattement par enfant et par parent, 60 % sans lien de parenté. Le calcul par tranche dans votre situation, un exemple complet avec une maison, le rappel des donations de moins de quinze ans, les délais et les frais de notaire.",
+    href: "/guides/droits-de-succession",
+    audience: "Héritiers, familles qui préparent une transmission",
+    lecture: "8 min",
+  },
+  {
     titre: "ASPA 2027 (minimum vieillesse)",
     desc:
       "1 043,59 € par mois pour une personne seule, 1 620,18 € pour un couple en 2026, et une hausse estimée entre 1,7 et 1,8 % au 1er janvier 2027. Le calcul par différence dans votre situation, les ressources comptées et exclues, la récupération sur succession chiffrée au-delà de 108 585 €, et pourquoi le gel des pensions prévu par le budget ne devrait pas s'appliquer à l'ASPA.",
@@ -324,7 +348,7 @@ const guides = [
   {
     titre: "Indemnité de rupture conventionnelle",
     desc:
-      "Un quart de mois de salaire par année d'ancienneté jusqu'à dix ans, un tiers au-delà : la formule exacte du minimum légal, cinq cas chiffrés de 3 à 15 ans d'ancienneté, la fiscalité de chaque tranche — et le différé France Travail que déclenche toute indemnité supra-légale, jusqu'à 150 jours sans ARE. Avec le plafond unique d'exonération d'1 PASS prévu par le budget 2027, chiffré sur deux départs.",
+      "Un quart de mois de salaire par année d'ancienneté jusqu'à dix ans, un tiers au-delà : la formule exacte du minimum légal, cinq cas chiffrés de 3 à 15 ans d'ancienneté, la fiscalité de chaque tranche — et le différé France Travail que déclenche toute indemnité supra-légale, jusqu'à 150 jours sans ARE. Avec le plafond unique d'exonération d'1 PASS voté dans le budget 2027, chiffré sur deux départs.",
     href: "/guides/indemnite-rupture-conventionnelle",
     audience: "Salariés en négociation de départ, RH",
     lecture: "8 min",

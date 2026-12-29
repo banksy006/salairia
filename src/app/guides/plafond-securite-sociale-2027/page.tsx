@@ -146,7 +146,7 @@ export default function Page() {
               {[
                 ["Vieillesse plafonnée (6,90 % salarié)", "cotisée uniquement sur la part du brut ≤ 1 plafond mensuel"],
                 ["AGIRC-ARRCO tranche 1 / tranche 2", "T1 jusqu'à 1 plafond (3,15 % salarié), T2 de 1 à 8 plafonds (8,64 %)"],
-                ["Indemnités de rupture", "exonérées de cotisations jusqu'à 2 PASS, d'impôt jusqu'à 6 PASS — le budget 2027 propose un plafond unique d'1 PASS"],
+                ["Indemnités de rupture", "exonérées de cotisations jusqu'à 2 PASS, d'impôt jusqu'à 6 PASS — le budget 2027 adopté le 18 décembre pose un plafond unique d'1 PASS"],
                 ["Prime de partage de la valeur", "le PLFSS 2027 propose de plafonner son exonération de cotisations à 1/15 du PASS au maximum, fixé par décret"],
                 ["Minima du portage salarial", `70 / 75 / 85 % du plafond mensuel selon le statut (${EUR.format(MIN_JUNIOR)} à ${EUR.format(MIN_FORFAIT)} en 2026)`],
                 ["Indemnités journalières, épargne salariale, stage…", "assiettes maximales et gratifications exprimées en fractions de PASS"],
@@ -235,7 +235,7 @@ export default function Page() {
             </li>
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">→</span>
-              <span><strong>Négociations de départ</strong> : le budget 2027 propose de remplacer les plafonds actuels (2 PASS pour les cotisations, jusqu&apos;à 6 PASS pour l&apos;impôt) par un plafond unique d&apos;1 PASS, soit {EUR.format(PASS_2027_A)} avec la valeur estimée — un changement qui vaut des milliers d&apos;euros sur les grosses transactions, détaillé dans notre guide <Link href="/guides/indemnite-rupture-conventionnelle" className="text-primary underline-offset-4 hover:underline">rupture conventionnelle</Link>.</span>
+              <span><strong>Négociations de départ</strong> : le budget 2027, adopté le 18 décembre 2026 et soumis au Conseil constitutionnel, remplace les plafonds actuels (2 PASS pour les cotisations, jusqu&apos;à 6 PASS pour l&apos;impôt) par un plafond unique d&apos;1 PASS, soit {EUR.format(PASS_2027_A)} — un changement qui vaut des milliers d&apos;euros sur les grosses transactions, détaillé dans notre guide <Link href="/guides/indemnite-rupture-conventionnelle" className="text-primary underline-offset-4 hover:underline">rupture conventionnelle</Link>.</span>
             </li>
             <li className="flex gap-3">
               <span aria-hidden className="text-primary">→</span>

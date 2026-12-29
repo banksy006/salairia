@@ -160,7 +160,7 @@ export default function Page() {
         intro="Les dates, c'est une chose ; le montant qui arrive sur le compte en est une autre."
         liens={[
           { href: "/guides/retraite-brut-net", label: "Pension brute en net", desc: "CSG, CRDS, Casa : les prélèvements sur ta retraite", icon: <CalculatorIcon className="h-4 w-4" /> },
-          { href: "/simulateurs/net-apres-impot", label: "Net après impôt", desc: "Ce qui reste après le prélèvement à la source", icon: <PercentIcon className="h-4 w-4" /> },
+          { href: "/guides/age-depart-retraite", label: "Âge de départ", desc: "Pas encore parti ? Ton âge légal et tes trimestres", icon: <PercentIcon className="h-4 w-4" /> },
           { href: "/guides/revalorisation-retraites-2027", label: "Revalorisation 2027", desc: "Base et Agirc-Arrco : qui est concerné, de combien", icon: <CoinIcon className="h-4 w-4" /> },
         ]}
       />

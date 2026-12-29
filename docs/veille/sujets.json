@@ -239,6 +239,51 @@
         "/guides/mutuelle-retraite",
         "/guides/frais-bancaires"
       ]
+    },
+    {
+      "id": "age-retraite",
+      "libelle": "Âge légal et trimestres",
+      "requete": "âge légal retraite trimestres réforme décret loi 2027",
+      "motsCles": [
+        "âge légal",
+        "trimestres",
+        "réforme des retraites",
+        "suspension de la réforme"
+      ],
+      "pages": [
+        "/guides/age-depart-retraite",
+        "src/lib/calculators/age-depart-retraite.ts",
+        "/services/verification-releve-de-carriere"
+      ]
+    },
+    {
+      "id": "rupture-contrat",
+      "libelle": "Indemnités de rupture du contrat",
+      "requete": "indemnité de licenciement rupture conventionnelle plafond exonération 2027 loi publiée",
+      "motsCles": [
+        "indemnité de licenciement",
+        "indemnités de rupture",
+        "rupture conventionnelle"
+      ],
+      "pages": [
+        "/guides/indemnite-licenciement",
+        "/guides/indemnite-rupture-conventionnelle",
+        "src/lib/calculators/indemnite-licenciement.ts"
+      ]
+    },
+    {
+      "id": "succession",
+      "libelle": "Succession et donations",
+      "requete": "droits de succession abattement barème donation loi de finances 2027",
+      "motsCles": [
+        "succession",
+        "donation",
+        "don familial"
+      ],
+      "pages": [
+        "/guides/droits-de-succession",
+        "src/lib/calculators/droits-succession.ts"
+      ]
     }
   ],
   "fluxOfficiels": [

@@ -1,15 +1,15 @@
 # STATUS — état du site
 
 > Référence factuelle de ce qui existe. À relire avant toute tâche qui touche la structure du site, et à mettre à jour à chaque ajout de route.
-> **Dernière mise à jour : 9 décembre 2026.**
+> **Dernière mise à jour : 29 décembre 2026.**
 
 ## En un coup d'œil
 
 | | |
 |---|---|
-| Routes publiées | 185 |
+| Routes publiées | 188 |
 | URLs au sitemap | 177 |
-| Calculateurs | 11 |
+| Calculateurs | 14 |
 | Domaine | `salairia.com` (le `.fr` renvoie une erreur Vercel 436, non traité) |
 | Analytics | Plausible, sans cookie |
 | Newsletter | Capture d'email en ligne sur 4 pages 2027 + `/newsletter` (Supabase + Resend, double opt-in) — ajoutée le 21 octobre 2026, voir CLAUDE.md « Newsletter » |
@@ -118,6 +118,8 @@ Règle produit : sous le plafond de la Sécurité sociale, le net cadre est iden
 `/services` (hub) · controle-fiche-de-paie · veille-paie · verification-releve-de-carriere
 
 Un seul moule (`src/lib/services.ts` + `ServiceShell` + `DemandeForm` + `POST /api/services/demande`) : questionnaire → mail à l'équipe et accusé au demandeur (Resend, aucune base) → confirmation manuelle → paiement → livraison. Le paiement n'est pas branché (`lienPaiement: null`) : aucune somme n'est demandée en ligne. Deux outils gratuits calculés dans le navigateur servent d'entrée : pré-contrôle de fiche de paie (`controle-paie.ts`) et repérage du relevé de carrière (`releve-carriere.ts`). Maillage : menu, pied de page, home, `SondageProfil`, et un `ServiceBouton` sur 8 guides. Remplace le test `/veille-paie` du 7 décembre (jamais mis en ligne) et sa catégorie newsletter `paie`. Benchmark et point juridique : `docs/services-benchmark.md`. Décision en janvier 2027 : on automatise une offre à partir de 5 ventes, on la retire à zéro.
+
+Batch « toute l'année » du 29 décembre 2026 (3 guides sans millésime, chacun ouvre sur un outil) : **age-depart-retraite** (`calculators/age-depart-retraite.ts`, tableau service-public F14044 vérifié le 14 août 2026 ; avancer `ANNEE_RELEVE` chaque janvier) · **indemnite-licenciement** (`calculators/indemnite-licenciement.ts`, art. R1234-2 et R1234-4 ; régime 2027 des lois adoptées le 18 décembre 2026, à relire à leur publication) · **droits-de-succession** (`calculators/droits-succession.ts`, F35794 et F14198 ; dons 2027 de l'art. 9 de la loi de finances, à relire à la publication). Les trois calculateurs redonnent les exemples chiffrés des fiches officielles. Volumes Semrush France au 29 décembre : « indemnité de licenciement » 12 100, « frais de succession » 9 900, « combien de trimestres pour la retraite » 2 400. Aucun lien d'affiliation.
 
 Batch « dates de paiement » du 7 décembre 2026, sur le modèle du calendrier retraites (2e page du site) : **calendrier-paiement-caf-2027** (13 dates officielles reprises du calendrier Cnaf relayé par service-public A19160, aucune calculée) · **calendrier-paiement-france-travail-2027** (date officielle du 4 janvier 2027 ; dates 2027 **estimées** au premier jour ouvré, régularité vérifiée sur les 13 dates officielles 2026, à remplacer par le calendrier officiel dès parution).
 

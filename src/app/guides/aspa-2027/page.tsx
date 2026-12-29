@@ -493,7 +493,7 @@ export default function Page() {
         liens={[
           { href: "/guides/portage-salarial-retraite", label: "Portage salarial et retraite", desc: "Cumuler une mission et sa pension", icon: <BriefcaseIcon className="h-4 w-4" /> },
           { href: "/simulateurs/auto-entrepreneur", label: "Auto-entrepreneur retraité", desc: "Ce que rapporte un complément d'activité", icon: <CalculatorIcon className="h-4 w-4" /> },
-          { href: "/guides/retraite-brut-net", label: "Pension brute en net", desc: "Les prélèvements selon ton revenu fiscal", icon: <CoinIcon className="h-4 w-4" /> },
+          { href: "/guides/droits-de-succession", label: "Droits de succession", desc: "Ce que paient les héritiers, selon leur lien", icon: <CoinIcon className="h-4 w-4" /> },
         ]}
       />
     </GuideShell>

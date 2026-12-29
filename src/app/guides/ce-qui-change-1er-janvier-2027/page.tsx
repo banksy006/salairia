@@ -177,7 +177,7 @@ export default function Page() {
             quoi: "Indemnités de rupture",
             statut: "vote",
             actuel: "Exonérées de cotisations jusqu'à 2 PASS et d'impôt jusqu'à 6 PASS (selon conditions) ; CSG due au-delà du montant légal",
-            prevu: "Impôt : seule la part au-delà du plafond de la Sécurité sociale en vigueur au versement devient imposable (loi de finances adoptée, art. 2, avec des exceptions). Cotisations et CSG : le projet de loi de financement (art. 6) prévoyait le même plafond unique ; nous n'avons pas encore relu sa version définitive.",
+            prevu: "Impôt : seule la part au-delà du plafond de la Sécurité sociale en vigueur au versement devient imposable (loi de finances adoptée, art. 2, avec des exceptions). Cotisations et CSG : même plafond unique pour les ruptures prenant effet à compter du 1er janvier 2027 (loi de financement adoptée, art. 8), sauf certains plans de sauvegarde de l'emploi validés avant.",
             href: "/guides/indemnite-rupture-conventionnelle",
             lien: "Notre guide rupture conventionnelle",
           },

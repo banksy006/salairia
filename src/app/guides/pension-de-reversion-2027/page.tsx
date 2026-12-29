@@ -411,7 +411,7 @@ export default function Page() {
         intro="La réversion n'est pas le seul chiffre qui bouge au 1er janvier pour les retraités."
         liens={[
           { href: "/guides/aspa-2027", label: "ASPA 2027", desc: "Le minimum vieillesse : montants et plafonds", icon: <CoinIcon className="h-4 w-4" /> },
-          { href: "/guides/smic-2027", label: "Le SMIC 2027", desc: "Le chiffre dont dépend le plafond de la réversion", icon: <TargetIcon className="h-4 w-4" /> },
+          { href: "/guides/droits-de-succession", label: "Droits de succession", desc: "Rien pour le conjoint, un abattement par enfant", icon: <TargetIcon className="h-4 w-4" /> },
           { href: "/guides/mutuelle-retraite", label: "Mutuelle à la retraite", desc: "Loi Évin, C2S ou contrat individuel", icon: <CompassIcon className="h-4 w-4" /> },
         ]}
       />

@@ -3,6 +3,7 @@ import Link from "next/link";
 import GuideShell, { type GuideMeta } from "@/components/GuideShell";
 import { IconBadge, CalculatorIcon, ScaleIcon, CalendarIcon, AlertTriangleIcon, InfoIcon } from "@/components/icons";
 import { SALAIRE_2026 } from "@/lib/calculators/salaire-brut-net";
+import { PASS_2027 } from "@/lib/pass-2027";
 
 // Indemnité légale de licenciement (plancher de la rupture conventionnelle) :
 // 1/4 de mois de salaire par année jusqu'à 10 ans, 1/3 au-delà (C. trav. R1234-2).
@@ -24,12 +25,13 @@ const EUR = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR",
 const CONTRIBUTION_PATRONALE = 0.4;
 const CSG_CRDS = 0.097;
 const PASS = SALAIRE_2026.PASS_ANNUEL;
-// Budget 2027 (projets déposés le 1er octobre 2026) : plafond unique
+// Budget 2027 (textes définitifs adoptés le 18 décembre 2026) : plafond unique
 // d'exonération égal à 1 PASS pour les cotisations, la CSG et l'impôt —
-// PLFSS 2027, art. 6, pour les ruptures prenant effet à compter du 1er janvier
-// 2027 ; PLF 2027, art. 2, pour l'impôt. PASS 2027 estimé à 48 900 € par la
-// Commission des comptes de la Sécurité sociale (octobre 2026).
-const PASS_2027_ESTIME = 48_900;
+// LFSS 2027 (T.A. n° 412), art. 8, pour les ruptures prenant effet à compter
+// du 1er janvier 2027 ; LF 2027 (T.A. n° 413), art. 2, pour l'impôt, sans date
+// d'effet propre. Conseil constitutionnel saisi, lois non publiées au
+// 29 décembre 2026.
+const PASS_2027_ANNUEL = PASS_2027.ANNUEL;
 
 // Deux départs négociés. Règles actuelles simplifiées (rupture conventionnelle
 // hors PSE) : impôt exonéré jusqu'au plus élevé du montant légal, de 2 ans de
@@ -46,7 +48,7 @@ const CAS_2027 = [
   const csgAujourdhui = Math.max(0, c.indemnite - legal);
   const cotisAujourdhui = Math.max(0, c.indemnite - exoCotis);
   const impotAujourdhui = Math.max(0, c.indemnite - exoImpot);
-  const soumis2027 = Math.max(0, c.indemnite - PASS_2027_ESTIME);
+  const soumis2027 = Math.max(0, c.indemnite - PASS_2027_ANNUEL);
   return { ...c, legal, csgAujourdhui, cotisAujourdhui, impotAujourdhui, soumis2027 };
 });
 
@@ -57,7 +59,7 @@ const meta: GuideMeta = {
   chapo: "La rupture conventionnelle est le seul mode de départ négocié qui cumule une indemnité minimale garantie et le droit au chômage. Son plancher est l'indemnité légale de licenciement : un quart de mois de salaire par année d'ancienneté jusqu'à dix ans, un tiers au-delà. Voici la formule exacte, les subtilités d'assiette qui changent le résultat, et la fiscalité de ce que vous touchez.",
   filAriane: "Rupture conventionnelle",
   datePublished: "2026-08-23",
-  dateModified: "2026-10-08",
+  dateModified: "2026-12-29",
   tocItems: [
     { id: "formule", label: "La formule légale" },
     { id: "exemples", label: "Cinq cas chiffrés" },
@@ -76,11 +78,11 @@ const meta: GuideMeta = {
     },
     {
       q: "L'indemnité de rupture conventionnelle est-elle imposable ?",
-      r: "La part correspondant à l'indemnité légale ou conventionnelle de licenciement est exonérée d'impôt sur le revenu. Au-delà, l'exonération continue dans la limite du plus élevé de : 2 fois la rémunération annuelle brute de l'année précédente, ou 50 % de l'indemnité totale — le tout plafonné à 6 fois le plafond annuel de la Sécurité sociale. Côté cotisations sociales, l'exonération est plafonnée à 2 PASS, et la CSG-CRDS reprend dès que l'indemnité dépasse le montant légal. Une contribution patronale de 40 % (30 % avant 2026) s'applique par ailleurs sur la part exonérée — elle pèse sur le coût employeur, donc sur votre marge de négociation. Attention : le budget 2027 propose de remplacer tous ces plafonds par une limite unique égale au plafond annuel de la Sécurité sociale, pour l'impôt comme pour les cotisations et la CSG.",
+      r: "La part correspondant à l'indemnité légale ou conventionnelle de licenciement est exonérée d'impôt sur le revenu. Au-delà, l'exonération continue dans la limite du plus élevé de : 2 fois la rémunération annuelle brute de l'année précédente, ou 50 % de l'indemnité totale — le tout plafonné à 6 fois le plafond annuel de la Sécurité sociale. Côté cotisations sociales, l'exonération est plafonnée à 2 PASS, et la CSG-CRDS reprend dès que l'indemnité dépasse le montant légal. Une contribution patronale de 40 % (30 % avant 2026) s'applique par ailleurs sur la part exonérée — elle pèse sur le coût employeur, donc sur votre marge de négociation. Attention : le budget 2027, adopté le 18 décembre 2026, remplace tous ces plafonds par une limite unique égale au plafond annuel de la Sécurité sociale, pour l'impôt comme pour les cotisations et la CSG.",
     },
     {
       q: "Qu'est-ce que le budget 2027 change pour les indemnités de rupture ?",
-      r: "Le projet de loi de financement de la Sécurité sociale (article 6) et le projet de loi de finances (article 2), déposés le 1er octobre 2026, remplacent les règles actuelles par un plafond unique : l'indemnité serait exonérée de cotisations, de CSG-CRDS et d'impôt dans la limite d'un plafond annuel de la Sécurité sociale — 48 060 € en 2026, environ 48 900 € en 2027 — et soumise à tout au-delà. Le volet social viserait les ruptures prenant effet à compter du 1er janvier 2027. Le volet fiscal, dans la version déposée, s'appliquerait dès l'imposition des revenus 2026 ; des amendements proposent de l'aligner sur la même date. Selon le gouvernement, 95 % des salariés ne seraient pas pénalisés.",
+      r: "La loi de financement de la Sécurité sociale (article 8) et la loi de finances (article 2), adoptées le 18 décembre 2026, remplacent les règles actuelles par un plafond unique : l'indemnité est exonérée de cotisations, de CSG-CRDS et d'impôt dans la limite d'un plafond annuel de la Sécurité sociale, soit 48 900 € en 2027, et soumise à tout au-delà. Le volet social vise les ruptures prenant effet à compter du 1er janvier 2027. Le volet fiscal ne fixe pas de date propre dans le texte adopté. Le Conseil constitutionnel a été saisi : au 29 décembre 2026, ces lois ne sont pas encore publiées.",
     },
     {
       q: "La rupture conventionnelle ouvre-t-elle droit au chômage ?",
@@ -98,14 +100,14 @@ const meta: GuideMeta = {
     { label: "Code du travail numérique — simulateur officiel d'indemnité", href: "https://code.travail.gouv.fr/outils/indemnite-licenciement" },
     { label: "Unédic — différé d'indemnisation", href: "https://www.unedic.org/la-reglementation/fiches-thematiques/differes-dindemnisation-et-delai-dattente" },
     { label: "France Travail — rupture conventionnelle en 2026 : contribution patronale portée à 40 % (LFSS 2026)", href: "https://www.francetravail.org/accueil/actualites/2026/rupture-conventionnelle-en-2026-quelles-nouvelles-regles-et-impacts-pour-employeurs-et-salaries.html?type=article" },
-    { label: "Projet de loi de financement de la Sécurité sociale pour 2027, n° 3211, art. 6 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3211_projet-loi" },
-    { label: "Projet de loi de finances pour 2027, n° 3210, art. 2 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3210_projet-loi.pdf" },
+    { label: "Loi de financement de la Sécurité sociale pour 2027 — texte définitif, T.A. n° 412, art. 8 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0412_texte-adopte-provisoire.pdf" },
+    { label: "Loi de finances pour 2027 — texte définitif, T.A. n° 413, art. 2 (Assemblée nationale)", href: "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0413_texte-adopte-provisoire.pdf" },
   ],
 };
 
 export const metadata: Metadata = {
   title: "Indemnité rupture conventionnelle : calcul, fiscalité et plafond 2027",
-  description: `1/4 de mois par année jusqu'à 10 ans, 1/3 au-delà : la formule exacte du minimum légal avec 5 cas chiffrés — de ${EUR.format(indemniteLegale(2000, 3))} pour 3 ans à ${EUR.format(indemniteLegale(4000, 15))} pour 15 ans. Fiscalité actuelle, contribution patronale à 40 %, plafond unique d'1 PASS prévu par le budget 2027, différé France Travail.`,
+  description: `1/4 de mois par année jusqu'à 10 ans, 1/3 au-delà : la formule exacte du minimum légal avec 5 cas chiffrés — de ${EUR.format(indemniteLegale(2000, 3))} pour 3 ans à ${EUR.format(indemniteLegale(4000, 15))} pour 15 ans. Fiscalité actuelle, contribution patronale à 40 %, plafond unique d'1 PASS voté dans le budget 2027, différé France Travail.`,
   alternates: { canonical: `/guides/${meta.slug}` },
   openGraph: {
     title: "Indemnité de rupture conventionnelle : le calcul exact",
@@ -226,23 +228,23 @@ export default function Page() {
       <section id="budget-2027" className="scroll-mt-24">
         <h2 className="flex items-center text-2xl font-bold text-foreground sm:text-3xl">
           <IconBadge><InfoIcon className="w-4 h-4" /></IconBadge>
-          Ce que le budget 2027 changerait : un plafond unique d&apos;1 PASS
+          Ce que le budget 2027 change : un plafond unique d&apos;1 PASS
         </h2>
         <div className="mt-4 rounded-2xl border border-border bg-white p-6 shadow-md sm:p-8">
           <p className="text-base leading-relaxed text-foreground/80">
-            Les projets de lois de finances et de financement de la Sécurité
-            sociale déposés le 1er octobre 2026 balaient le régime actuel :
-            l&apos;indemnité serait exonérée de cotisations, de CSG-CRDS et
+            Les lois de finances et de financement de la Sécurité sociale
+            adoptées le 18 décembre 2026 remplacent le régime actuel :
+            l&apos;indemnité est exonérée de cotisations, de CSG-CRDS et
             d&apos;impôt <strong>dans la limite d&apos;un plafond annuel de la
-            Sécurité sociale</strong> — {EUR.format(PASS)} en 2026, environ{" "}
-            {EUR.format(PASS_2027_ESTIME)} en 2027 — et soumise à tout
+            Sécurité sociale</strong>, soit{" "}
+            {EUR.format(PASS_2027_ANNUEL)} en 2027, et soumise à tout
             au-delà, y compris pour la part correspondant au minimum légal.
-            Une indemnité supérieure à 10 PASS resterait soumise dès le premier
+            Une indemnité supérieure à 10 PASS est soumise dès le premier
             euro.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             Effet sur deux départs négociés, en montants soumis à prélèvements
-            (règles actuelles simplifiées, PASS 2027 estimé) :
+            (règles de 2026 simplifiées) :
           </p>
         </div>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-white shadow-md">
@@ -251,7 +253,7 @@ export default function Page() {
               <tr>
                 <th className="px-5 py-4">Cas</th>
                 <th className="px-5 py-4 text-right">Indemnité</th>
-                <th className="px-5 py-4">Aujourd&apos;hui, soumis à</th>
+                <th className="px-5 py-4">Règles 2026, soumis à</th>
                 <th className="px-5 py-4">Budget 2027, soumis à tout sur</th>
               </tr>
             </thead>
@@ -278,27 +280,24 @@ export default function Page() {
           </table>
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Lecture : pour la plupart des départs, la réforme serait neutre, voire
-          favorable — dans le premier cas, la CSG-CRDS due aujourd&apos;hui sur
-          la part supra-légale disparaîtrait. Elle pénalise en revanche les
+          Lecture : pour la plupart des départs, la réforme est neutre, voire
+          favorable — dans le premier cas, la CSG-CRDS due en 2026 sur
+          la part supra-légale disparaît. Elle pénalise en revanche les
           indemnités au-delà d&apos;un PASS, typiquement les cadres à forte
-          ancienneté : la fraction excédentaire supporterait cotisations,
-          CSG-CRDS et impôt, alors qu&apos;elle est aujourd&apos;hui largement
-          exonérée.
+          ancienneté : la fraction excédentaire supporte cotisations,
+          CSG-CRDS et impôt, alors qu&apos;elle était largement exonérée.
         </p>
         <div className="mt-6 rounded-r-lg border-l-4 border-amber-500 bg-amber-50 p-5 text-amber-900">
           <p className="flex items-start gap-3 text-sm leading-relaxed">
             <AlertTriangleIcon className="mt-0.5 h-5 w-5 flex-shrink-0" />
             <span>
-              Ce sont des <strong>projets de loi</strong>. Le volet social
-              viserait les ruptures prenant effet à compter du 1er janvier
-              2027 ; le volet fiscal, dans la version déposée, s&apos;appliquerait
-              dès l&apos;imposition des revenus 2026, selon l&apos;évaluation
-              préalable du gouvernement — des amendements proposent de le
-              réserver aux ruptures de 2027. Si vous négociez un départ
-              important d&apos;ici la fin de l&apos;année, faites vérifier la
-              date de rupture et de versement par un professionnel : cette page
-              sera mise à jour à chaque étape du vote.
+              Au 29 décembre 2026, ces lois sont <strong>votées mais pas
+              publiées</strong>{" "}: le Conseil constitutionnel a été saisi. Le
+              volet social vise les ruptures prenant effet à compter du 1er
+              janvier 2027 ; le volet fiscal ne fixe pas de date propre dans le
+              texte adopté, et l&apos;administration devra la préciser. Pour un
+              départ important autour de cette date, faites vérifier la date de
+              rupture et de versement par un professionnel.
             </span>
           </p>
         </div>

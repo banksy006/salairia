@@ -198,8 +198,12 @@ export default function Page() {
             <Link href="/guides/indemnite-rupture-conventionnelle" className="text-primary underline-offset-4 hover:underline">
               guide du calcul de l&apos;indemnité
             </Link>{" "}
-            détaille le montant minimum qui doit figurer dans votre solde — et
-            si vous envisagez de basculer vers l&apos;indépendance, notre{" "}
+            détaille le montant minimum qui doit figurer dans votre solde. Après
+            un licenciement, le calcul est dans le guide{" "}
+            <Link href="/guides/indemnite-licenciement" className="text-primary underline-offset-4 hover:underline">
+              indemnité de licenciement
+            </Link>
+            . Et si vous envisagez de basculer vers l&apos;indépendance, notre{" "}
             <Link href="/simulateurs/salarie-ou-freelance" className="text-primary underline-offset-4 hover:underline">
               comparateur salarié ou freelance
             </Link>{" "}
